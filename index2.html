@@ -73,7 +73,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .find.gone b{background:radial-gradient(circle,#c9b98f,#8a7a55);border:3px dashed #8a7a55;box-shadow:none;opacity:.6}
 .find.gone{text-decoration:line-through}
 .dstats{font-size:14px;color:var(--ink);margin-bottom:14px}
-@media (max-width:600px){.hint{font-size:13px}.qa{font-size:14px}.card h2{font-size:26px}.test{top:calc(100% - 150px)}}
+@media (max-width:600px){.hint{font-size:13px;padding:6px 10px;max-width:calc(100% - 150px)}.qa{font-size:14px;padding:6px 12px;min-height:44px}.qa small{font-size:11px}.bottom{align-items:flex-end;flex-wrap:nowrap}.card h2{font-size:26px}.test{top:calc(100% - 150px)}}
 </style>
 <div id="dive">
   <canvas id="c" aria-label="Side view of the dive site with your diver"></canvas>
@@ -178,10 +178,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div id="bench" class="scr">
   <header class="top">
     <h1 class="brand">Salvage <span>&amp;</span> Shine</h1>
-        <nav class="tabs" aria-label="Places"><button data-go="bench">Workbench<em hidden></em></button><button data-go="shop">Shop<em hidden></em></button><button data-go="gear">Upgrades<em hidden></em></button></nav>
+        <nav class="tabs" aria-label="Places"><button data-go="bench">Workbench<em hidden></em></button><button data-go="shop">Shop<em hidden></em></button><button data-go="gear">Upgrades<em hidden></em></button><button data-book>Book</button></nav>
     <div class="rstats">
       <div class="pill" title="Coins"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#f0b84a"/><circle cx="10" cy="10" r="5.5" fill="none" stroke="#a8741c" stroke-width="1.6"/></svg><span data-coins>0</span><span class="sr">coins</span></div>
-      <div class="pill">Found <span id="found">0</span>/7</div>
+      <button class="pill" data-book style="cursor:pointer;color:inherit">Found <span><span id="found">0</span>/<span id="foundn">7</span></span></button>
       <button class="big godive" id="godive">Dive</button>
     </div>
   </header>
@@ -342,6 +342,27 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   #bench .dock{padding:4px 12px 6px;gap:4px}#bench .dock .row{flex-wrap:nowrap;overflow-x:auto}
   #bench .seg button,#bench .btn{min-height:36px;padding:4px 10px;font-size:13px;white-space:nowrap}
 }
+.desk{position:absolute;left:88px;bottom:16px;width:150px;height:80px;border:2px dashed #ffffff40;border-radius:10px;background:#00000018;color:#ffffffaa;font:700 12px/1.25 Nunito,sans-serif;padding:8px;cursor:pointer;text-align:center}
+.desk.won{border:0;background:none;padding:0}
+.desk.won .deskart{position:absolute;inset:0}
+.deskart{background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 80'%3E%3Cellipse cx='75' cy='76' rx='70' ry='4' fill='%23000' opacity='.35'/%3E%3Crect x='8' y='22' width='134' height='14' rx='3' fill='%23b0743d' stroke='%23432611' stroke-width='2'/%3E%3Crect x='14' y='36' width='38' height='38' rx='3' fill='%238a5529' stroke='%23432611' stroke-width='2'/%3E%3Crect x='98' y='36' width='38' height='38' rx='3' fill='%238a5529' stroke='%23432611' stroke-width='2'/%3E%3Crect x='19' y='42' width='28' height='12' rx='2' fill='%23a56a35'/%3E%3Crect x='19' y='58' width='28' height='12' rx='2' fill='%23a56a35'/%3E%3Crect x='103' y='42' width='28' height='12' rx='2' fill='%23a56a35'/%3E%3Crect x='103' y='58' width='28' height='12' rx='2' fill='%23a56a35'/%3E%3Ccircle cx='33' cy='48' r='2' fill='%23f0b84a'/%3E%3Ccircle cx='33' cy='64' r='2' fill='%23f0b84a'/%3E%3Ccircle cx='117' cy='48' r='2' fill='%23f0b84a'/%3E%3Ccircle cx='117' cy='64' r='2' fill='%23f0b84a'/%3E%3Cpath d='M56 40 q19 10 38 0' stroke='%23f0b84a' stroke-width='2' fill='none'/%3E%3Crect x='96' y='8' width='20' height='14' rx='2' fill='%23e9dfcd' stroke='%238a7963'/%3E%3Ccircle cx='40' cy='16' r='6' fill='%23f0b84a' stroke='%237a4e0f'/%3E%3Cpath d='M28 20 l10 -14 l4 3 z' fill='%23f4efe4'/%3E%3C/svg%3E")}
+.big-desk{height:110px;margin:6px 0 10px}
+#depth.over{color:#ff9a7a;font-weight:800}
+.wheelart{background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='97' rx='34' ry='3' fill='%23000' opacity='.35'/%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M50 5V95M5 50H95M18 18L82 82M82 18L18 82' stroke='%23432611' stroke-width='7'/%3E%3Cpath d='M50 5V95M5 50H95M18 18L82 82M82 18L18 82' stroke='%23b0743d' stroke-width='4'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='31' fill='none' stroke='%23432611' stroke-width='10'/%3E%3Ccircle cx='50' cy='50' r='31' fill='none' stroke='%23a56a35' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='31' fill='none' stroke='%23f0b84a' stroke-width='1.2' stroke-dasharray='3 5'/%3E%3Ccircle cx='50' cy='50' r='11' fill='%23f0b84a' stroke='%237a4e0f' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%237a4e0f'/%3E%3C/svg%3E")}
+.wheel{position:absolute;left:250px;bottom:18px;width:84px;height:84px;border:2px dashed #ffffff40;border-radius:50%;background:#00000018;color:#ffffffaa;font:700 11px/1.2 Nunito,sans-serif;padding:8px;cursor:pointer;text-align:center}
+.wheel.won{border:0;background:none;padding:0}
+.wheel.won .wheelart{position:absolute;inset:0}
+.bsite{grid-column:1/-1;margin:10px 0 0;font:400 20px/1.1 'Lilita One',sans-serif;color:var(--brass)}
+.bsite small{display:block;font:700 13px/1.3 Nunito,sans-serif;color:var(--soft);margin-top:2px}
+.bookin{width:min(620px,100%);max-height:calc(100vh - 32px);overflow-y:auto}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 14px;text-align:left}
+.bent{background:#0a2328;border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center}
+.bent img{width:52px;height:52px;object-fit:contain}
+.bent.miss img{filter:brightness(0) opacity(.45)}
+.bent b{display:block;font-size:14px;line-height:1.2}
+.bent span{display:block;font-size:12px;color:var(--soft);line-height:1.3}
+.bent .bst{color:var(--brass);letter-spacing:1px}
+@media (max-height:520px){.desk{left:62px;width:110px;height:56px;bottom:8px;font-size:10px;padding:4px}.wheel{left:180px;width:56px;height:56px;bottom:8px;font-size:9px;padding:4px}}
 /* upgrades */
 .gwrap{overflow-y:auto;padding:14px max(14px,3vw) 24px}
 .gwrap h2{font:400 24px/1.1 'Lilita One',sans-serif;margin:8px 0 10px}
@@ -365,21 +386,25 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .site{display:flex;gap:12px;align-items:center}
 .site .dot{width:42px;height:42px;border-radius:12px;flex:none;background:linear-gradient(#2c6c7a,#123a44);border:2px solid var(--line)}
 .site.soon{opacity:.55}
+.site .buy{margin-top:6px}
+.site .cur{color:#5fd39a;font-weight:800;font-size:14px}
+.s-sloop .dot{background:linear-gradient(#4a2f3d,#1b1220)}
+.site.flash{animation:ready 1s ease-in-out 2}
 </style>
 <div id="shop" class="scr">
   <header class="top">
     <h1 class="brand">Salvage <span>&amp;</span> Shine</h1>
-    <nav class="tabs" aria-label="Places"><button data-go="bench">Workbench<em hidden></em></button><button data-go="shop">Shop<em hidden></em></button><button data-go="gear">Upgrades<em hidden></em></button></nav>
+    <nav class="tabs" aria-label="Places"><button data-go="bench">Workbench<em hidden></em></button><button data-go="shop">Shop<em hidden></em></button><button data-go="gear">Upgrades<em hidden></em></button><button data-book>Book</button></nav>
     <div class="rstats">
       <div class="pill" title="Coins"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#f0b84a"/><circle cx="10" cy="10" r="5.5" fill="none" stroke="#a8741c" stroke-width="1.6"/></svg><span data-coins>0</span><span class="sr">coins</span></div>
       <button class="big godive" data-dive>Dive</button>
     </div>
   </header>
   <main class="scene" id="scene">
-    <div class="sign" id="sign">Your shop<small>Seafront curios, freshly salvaged</small></div>
+    <div class="sign" id="sign">Your shop<small id="signsub">Seafront curios, freshly salvaged</small></div>
     <div class="shelves" id="shelves" aria-label="Shelves"></div>
     <section class="case" aria-label="Display case"><h3>Display case</h3><div class="boost" id="boost"></div><div class="cs" id="cases"></div></section>
-    <div class="floor"><div class="door"></div><div class="counter"><div class="till"></div></div>
+    <div class="floor"><div class="door"></div><button class="desk" id="desk" data-book></button><button class="wheel" id="wheel" data-book hidden></button><div class="counter"><div class="till"></div></div>
       <div class="cust" id="cust" hidden><div class="bubble" id="bub"></div><svg viewBox="0 0 74 120" id="custsvg" aria-hidden="true"></svg></div>
     </div>
     <div class="soldout" id="soldout" hidden><h2 id="soh">Sold out!</h2><p id="sop"></p><div class="btns"><button class="big" data-go="gear" id="sogear">Spend it in Upgrades</button><button class="ghost" data-dive>Dive for more</button></div></div>
@@ -396,6 +421,23 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
     <div class="stock" id="stock"></div>
   </footer>
 </div>
+<div class="modal scr" id="book" role="dialog" aria-modal="true" aria-labelledby="bookh">
+  <div class="cardin bookin">
+    <h2 id="bookh">Collection book</h2>
+    <p class="e" id="booksub"></p>
+    <div class="bgrid" id="bgrid"></div>
+    <div class="btns"><button class="big" id="bookx">Close</button></div>
+  </div>
+</div>
+<div class="modal scr" id="master" role="dialog" aria-modal="true" aria-labelledby="masterh">
+  <div class="cardin">
+    <span class="tag" style="background:#ffc93c">Wreck complete</span>
+    <h2 id="masterh">Master of the Merchant Brig</h2>
+    <div class="deskart big-desk" id="masterart" aria-hidden="true"></div>
+    <p class="e" id="masterp">You restored every find from the Merchant Brig. The captain's carved desk now stands in your shop and adds +10% to every sale.</p>
+    <div class="btns"><button class="big" id="masterx" data-go="shop">See it in the shop</button></div>
+  </div>
+</div>
 <div class="modal scr" id="namer" role="dialog" aria-modal="true" aria-labelledby="nameh">
   <div class="cardin">
     <h2 id="nameh">Your first customer!</h2>
@@ -410,7 +452,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div id="gear" class="scr">
   <header class="top">
     <h1 class="brand">Salvage <span>&amp;</span> Shine</h1>
-    <nav class="tabs" aria-label="Places"><button data-go="bench">Workbench<em hidden></em></button><button data-go="shop">Shop<em hidden></em></button><button data-go="gear">Upgrades<em hidden></em></button></nav>
+    <nav class="tabs" aria-label="Places"><button data-go="bench">Workbench<em hidden></em></button><button data-go="shop">Shop<em hidden></em></button><button data-go="gear">Upgrades<em hidden></em></button><button data-book>Book</button></nav>
     <div class="rstats">
       <div class="pill" title="Coins"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#f0b84a"/><circle cx="10" cy="10" r="5.5" fill="none" stroke="#a8741c" stroke-width="1.6"/></svg><span data-coins>0</span><span class="sr">coins</span></div>
       <button class="big godive" data-dive>Dive</button>
@@ -419,13 +461,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   <main class="gwrap" id="gwrap">
     <h2>Gear and shop<small id="gsub"></small></h2>
     <div class="ugrid" id="ugrid"></div>
+    <h2>Wreck sites<small>each site has its own finds and its own trophy</small></h2>
+    <div class="ugrid" id="sitegrid"></div>
     <h2>Supplies for your next dive<small>prices follow what you earn per dive</small></h2>
     <div class="ugrid" id="sgrid"></div>
-    <h2>Wreck sites</h2>
-    <div class="ugrid">
-      <div class="uc site"><div class="dot"></div><div><b>The Merchant Brig</b><div class="what">Your first wreck. Owned.</div></div></div>
-      <div class="uc site soon"><div class="dot"></div><div><b>The Pirate Sloop</b><div class="what">Coming in an update.</div></div></div>
-    </div>
   </main>
   <div></div>
 </div>
@@ -442,24 +481,51 @@ window.CFG = {
     { name: 'Shallows', y1: 700, odds: [80, 20, 0, 0] },
     { name: 'Wreck', y1: 1100, odds: [64, 31, 5, 0] },
     { name: 'Deep trench', y1: 1700, odds: [45, 36, 16, 3] },
-    { name: 'Abyss', y1: 99999, odds: [28, 37, 26, 9] }
+    { name: 'Abyss', y1: 99999, odds: [30, 38, 26, 6] }
   ],
   airPerMetre: 0.01,                         // air drains 1% faster per metre of depth: x1.5 at 50 m, x2 at 100 m
+  overDepthAir: 4,                           // below the tank's rated depth (CFG.upgrades tank.depth) air drains 4x faster on top
   mapSpots: [                                // Treasure Map find lands in the deepest zone the tank can reach
-    { tank: 0, x: [1150, 1500] }, { tank: 115, x: [1700, 2350] }, { tank: 170, x: [2500, 3400] }
+    { tank: 0, x: [1150, 1500] }, { tank: 115, x: [1700, 2350] }, { tank: 170, x: [2500, 2800] }, { tank: 200, x: [2800, 3400] }
   ],
   coralHit: 5, eelHit: 8,                    // seconds of air lost
   finds: [[420, 820, 1], [860, 990, 1], [1030, 1580, 2], [1640, 2380, 4], [2450, 3550, 7]], // lumps per zone [x from, x to, count]: shallows, pit, wreck, trench, abyss
   findSpacing: 200,                          // lumps sit at least this far apart
   swimSpeed: 160, swimAccel: 520,            // top speed and acceleration before fins
-  seeRange: 170,                             // buried lumps show only this close, or for a moment after a sonar ping
-  sonarEvery: 4.5,                           // seconds between sonar pings
+  seeRange: 170,                             // buried lumps show only this close (in dark water: the Headlamp's range)
+  sonarEvery: 3,                             // seconds between sonar pings
+  sonarRange: 300,                           // how far a ping reaches
+  sonarShow: 1.2,                            // seconds a pinged lump's outline stays visible
   digTime: { Common: 0.8, Rare: 1.2, Epic: 1.7, Legendary: 2.3 }, // seconds to dig a lump out
   mapLegendaryChance: 0.15,                  // Treasure Map find: legendary instead of epic
   spareTankBoost: 0.5,                       // Spare tank: +50% air for one dive
 
+  /* ---- wreck sites: the Brig uses the dive numbers above; other sites override bands, finds and mapSpots ---- */
+  sites: {
+    brig: {
+      name: 'The Merchant Brig', cost: 0, recTank: 90, flag: 'desk', boost: 0.10,
+      reward: "the captain's carved desk", blurb: 'A merchant ship in the bay, where your aunt used to dive.',
+      pool: { Common: ['pipe', 'bell'], Rare: ['spoon', 'spyglass'], Epic: ['watch', 'dagger'], Legendary: ['crown'] }
+    },
+    sloop: {
+      name: 'The Pirate Sloop', cost: 2500, recTank: 140, flag: 'wheel', boost: 0.08,
+      reward: "the sloop's wheel", blurb: 'A small pirate wreck. Its captain\'s cabin is smashed open, and a current in the gully comes and goes.',
+      pool: { Common: ['doubloon'], Rare: ['horn'], Epic: ['compass'], Legendary: ['goblet'] },
+      bands: [
+        { name: 'Reef shelf', y1: 700, odds: [75, 25, 0, 0] },
+        { name: 'Cabin', y1: 1100, odds: [55, 35, 10, 0] },
+        { name: 'Gully', y1: 1700, odds: [40, 36, 20, 4] },
+        { name: 'Blue hole', y1: 99999, odds: [26, 37, 30, 7] }
+      ],
+      finds: [[300, 800, 2], [1000, 1240, 1], [1270, 1720, 2], [1760, 2300, 3], [2400, 3350, 6]],
+      mapSpots: [{ tank: 0, x: [1300, 1700] }, { tank: 140, x: [1800, 2250] }, { tank: 170, x: [2350, 2500] }, { tank: 200, x: [2500, 3300] }],
+      tide: [8, 4]                           // gully current: an 8 s cycle, strong for the first 4 s, then calm
+    }
+  },
+
   /* ---- restore ---- */
-  itemValue: { pipe: 18, bell: 34, spoon: 72, spyglass: 96, watch: 260, dagger: 310, crown: 1200 },
+  itemValue: { pipe: 18, bell: 34, spoon: 72, spyglass: 96, watch: 260, dagger: 310, crown: 1200,
+               doubloon: 45, horn: 140, compass: 450, goblet: 1900 },   // second line: Pirate Sloop finds
   valueBase: 0.45, valuePerStar: 0.14,       // shop value = base value x (0.45 + 0.14 x stars)
   perfectBonus: 0.20,                        // all barnacles perfect: +20%
   detailBonus: 0.25,                         // hidden detail found: +25%
@@ -487,9 +553,10 @@ window.CFG = {
 
   /* ---- upgrades: value per level (index 0 = what you start with) and cost to reach each next level ---- */
   upgrades: [
-    { key: 'tank',  name: 'Oxygen tank',   what: 'Longer dives, so you can reach the deep trench.', vals: [90, 115, 140, 170, 200],     unit: ' s of air', cost: [120, 260, 520, 1000] },
+    { key: 'tank',  name: 'Oxygen tank',   what: 'Longer dives, so you can reach the deep trench.', vals: [90, 115, 140, 170, 200],     unit: ' s of air', cost: [120, 260, 520, 1000], depth: [60, 70, 80, 100, 115] }, // depth = rated metres; abyss starts at 79 m
     { key: 'bag',   name: 'Dive bag',      what: 'More finds per dive.',                            vals: [4, 6, 8, 10],               unit: ' slots',    cost: [100, 300, 800] },
     { key: 'fins',  name: 'Fins',          what: 'Swim faster and push through currents.',          vals: [1, 1.18, 1.36],              unit: 'x speed',   cost: [150, 420], current: [1, 0.75, 0.55] },
+    { key: 'lamp',  name: 'Headlamp',      what: 'See further in the dark water below the trench.', vals: [100, 150, 210],             unit: '',          cost: [250, 800] },
     { key: 'line',  name: 'Padded Lining', what: 'Fewer finds crumble on a quick ascent.',          vals: [10, 8, 6, 4, 2],            unit: '% crumble', cost: [80, 200, 450, 900] },
     { key: 'radar', name: 'Radar',         what: 'Shifts odds from common finds to rarer ones.',    vals: [0, 1, 2, 3, 4, 5],          unit: ' pt rarer', cost: [200, 380, 700, 1300, 2400] },
     { key: 'tools', name: 'Restore tools', what: 'Bigger brush, faster polishing, fewer taps.',     vals: [1, 2, 3],                   unit: '',          cost: [180, 700] },
@@ -512,15 +579,17 @@ window.CFG = {
 window.SS = (() => {
   const C = window.CFG;
   const KEY = 'salvage-shine-v2';
-  const POOL = { Common: ['pipe', 'bell'], Rare: ['spoon', 'spyglass'], Epic: ['watch', 'dagger'], Legendary: ['crown'] };
+  const POOL = C.sites.brig.pool;
+  const allIds = r => Object.values(C.sites).flatMap(st => st.pool[r] || []);
   const fresh = () => ({
     coins: 0, restored: 0, found: {}, details: {}, queue: [], dives: 0,
     up: Object.fromEntries(C.upgrades.map(u => [u.key, 0])),
     stock: [], shelf: [], display: [], shopName: '', sold: 0, earned: 0, earnLog: [], earnSince: 0,
-    supplies: { map: 0, tank: 0 }, autoOn: true, uid: 1
+    supplies: { map: 0, tank: 0 }, autoOn: true, uid: 1, desk: false,
+    wheel: false, site: 'brig', owned: { brig: true }, sloopSeen: false
   });
   const S = fresh();
-  const okItem = q => q && POOL[q.rar] && POOL[q.rar].includes(q.id);
+  const okItem = q => q && allIds(q.rar).includes(q.id);
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (s && typeof s.coins === 'number') {
@@ -528,6 +597,7 @@ window.SS = (() => {
       S.up = Object.assign(fresh().up, s.up || {});
       S.supplies = Object.assign({ map: 0, tank: 0 }, s.supplies || {});
       ['queue', 'stock', 'shelf', 'display'].forEach(k => { S[k] = Array.isArray(S[k]) ? S[k].filter(okItem) : []; });
+      S.owned = Object.assign({ brig: true }, s.owned || {}); if (!C.sites[S.site] || !S.owned[S.site]) S.site = 'brig';
     }
   } catch (e) {}
   let AC = null;
@@ -537,7 +607,10 @@ window.SS = (() => {
     DEALER: C.dealer,
     GLINT: { Common: 'dull', Rare: 'blue glint', Epic: 'violet glint', Legendary: 'golden glint' },
     COL: { Common: '#c3ccd3', Rare: '#4fb3ff', Epic: '#c08bff', Legendary: '#ffc93c' },
-    pickId: r => { const p = POOL[r] || POOL.Common; return p[Math.floor(Math.random() * p.length)]; },
+    pickId: r => { const pl = SS.siteCfg().pool, p = pl[r] || pl.Common; return p[Math.floor(Math.random() * p.length)]; },
+    siteCfg: k => C.sites[k || S.site] || C.sites.brig,
+    siteItems: k => { const ids = Object.values(SS.siteCfg(k).pool).flat(); return (SS.ITEMS || []).filter(i => ids.includes(i.id)); },
+    trophyBoost: () => Object.values(C.sites).reduce((t, st) => t + (S[st.flag] ? st.boost : 0), 0),
     save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} },
     wipe() { Object.assign(S, fresh()); SS.save(); ['wiped', 'wipedShop'].forEach(h => SS.hooks[h] && SS.hooks[h]()); },
     show(name) {
@@ -563,11 +636,13 @@ window.SS = (() => {
     supplyPrice(k) { const s = C.supplies[k]; return Math.max(s.min, Math.round(SS.avgEarn() * s.dives / 5) * 5); },
     /* shop value of a restored item, before display boost and haggling */
     itemValue(id, stars, perf, det) { return Math.round(C.itemValue[id] * (C.valueBase + C.valuePerStar * stars) * (1 + (perf || 0)) * (det ? 1 + C.detailBonus : 1)); },
-    displayBoost() { const m = SS.U('case').boost[Math.min(SS.lvl('case'), 3)]; return S.display.reduce((t, it) => t + C.displayBoost[it.rar], 0) * m; },
+    displayBoost() { const m = SS.U('case').boost[Math.min(SS.lvl('case'), 3)]; return S.display.reduce((t, it) => t + C.displayBoost[it.rar], 0) * m + SS.trophyBoost(); },
     /* move restored items from the back room onto free shelf spots */
     fillShelves() { const n = SS.val('shelf'); while (S.shelf.length < n && S.stock.length) S.shelf.push(S.stock.shift()); },
     addStock(it) { it.uid = S.uid++; S.stock.push(it); SS.fillShelves(); },
-    affordable() { return C.upgrades.filter(u => { const c = SS.nextCost(u.key); return c !== null && c <= S.coins; }).length; },
+    nextGoal() { let g = null; for (const u of C.upgrades) { const c = SS.nextCost(u.key); if (c !== null && (!g || c < g.cost)) g = { name: u.name, cost: c }; } if (g) g.need = Math.max(0, g.cost - S.coins); return g; },
+    goalText() { const a = SS.affordable(), g = SS.nextGoal(); return a ? `You can afford ${a} upgrade${a > 1 ? 's' : ''}.` : g ? `${g.need} more coins for ${g.name}.` : ''; },
+    affordable() { return C.upgrades.filter(u => { const c = SS.nextCost(u.key); return c !== null && c <= S.coins; }).length + Object.entries(C.sites).filter(([k, st]) => !S.owned[k] && st.cost <= S.coins).length; },
     /* navigation shared by every screen header */
     nav() {
       document.querySelectorAll('[data-coins]').forEach(e => { const v = S.coins.toLocaleString(); if (e.textContent !== v) { if (+e.dataset.v < S.coins) { e.parentNode.classList.remove('bump'); void e.offsetWidth; e.parentNode.classList.add('bump'); } e.textContent = v; e.dataset.v = S.coins; } });
@@ -592,12 +667,30 @@ window.SS = (() => {
 /* ---------- the dive ---------- */
 (() => {
 const SS = window.SS;
-const WW = 3600, WH = 2500, SURF = 120, BOAT = { x0: 190, x1: 330 };
+let WW = 3600, WH = 2500;
+const SURF = 120, BOAT = { x0: 190, x1: 330 };
 const RK = ['Common', 'Rare', 'Epic', 'Legendary'];
-const CFG = window.CFG, BANDS = CFG.bands;
-const FLOOR = [[0, 540], [160, 520], [330, 560], [500, 600], [650, 700], [760, 820], [860, 1020], [960, 1060], [992, 1052], [1012, 872], [1598, 872], [1622, 1060], [1700, 1120], [1820, 1260], [1980, 1380], [2150, 1420], [2400, 1480], [2560, 1700], [2700, 1980], [2860, 2200], [3050, 2320], [3300, 2350], [3450, 2300], [3600, 2280]];
-const CURRENTS = [{ x: 1680, y: 930, w: 440, h: 340, fx: -95, fy: -30 }, { x: 1060, y: 640, w: 460, h: 170, fx: 110, fy: 0 }, { x: 2480, y: 1650, w: 420, h: 420, fx: -85, fy: -55 }];
-const CORAL = [[420, 520], [1750, 1830], [2060, 2125], [700, 745], [2950, 3010], [3380, 3440]];
+const CFG = window.CFG;
+let BANDS = CFG.bands, SITE = 'brig', SC = CFG.sites.brig;
+/* seabed shapes per site (art, not tuning: odds and finds live in CFG.sites) */
+const GEO = { brig: { ww: 3600, wh: 2500, floor: [[0, 540], [160, 520], [330, 560], [500, 600], [650, 700], [760, 820], [860, 1020], [960, 1060], [992, 1052], [1012, 872], [1598, 872], [1622, 1060], [1700, 1120], [1820, 1260], [1980, 1380], [2150, 1420], [2400, 1480], [2560, 1700], [2700, 1980], [2860, 2200], [3050, 2320], [3300, 2350], [3450, 2300], [3600, 2280]],
+  currents: [{ x: 1680, y: 930, w: 440, h: 340, fx: -95, fy: -30 }, { x: 1060, y: 640, w: 460, h: 170, fx: 110, fy: 0 }, { x: 2480, y: 1650, w: 420, h: 420, fx: -85, fy: -55 }],
+  coral: [[420, 520], [1750, 1830], [2060, 2125], [700, 745], [2950, 3010], [3380, 3440]],
+  eels: [[1930, 1290, 0], [2230, 1335, 2], [3150, 2250, 1], [2780, 1940, 3]] },
+  sloop: { ww: 3400, wh: 2400,
+  floor: [[0, 520], [220, 505], [420, 560], [640, 660], [820, 760], [980, 900], [1100, 1000], [1200, 1012], [1236, 1004], [1262, 892], [1540, 892], [1558, 782], [1714, 782], [1742, 1040], [1790, 1070], [1900, 1200], [2000, 1300], [2100, 1360], [2200, 1700], [2350, 2050], [2600, 2180], [2900, 2200], [3150, 2150], [3400, 2120]],
+  currents: [{ x: 1930, y: SURF, w: 300, h: 1660, fx: -230, fy: -170, tide: true }, { x: 820, y: 560, w: 380, h: 160, fx: 90, fy: 0 }],
+  coral: [[500, 560], [1820, 1880], [2650, 2720], [3000, 3060]],
+  eels: [[1440, 846, 0], [2560, 2120, 2], [3060, 2110, 1]] } };
+let FLOOR, CURRENTS, CORAL;
+function loadSite() {
+  SITE = CFG.sites[SS.S.site] ? SS.S.site : 'brig'; SC = CFG.sites[SITE]; const g = GEO[SITE];
+  WW = g.ww; WH = g.wh; FLOOR = g.floor; CURRENTS = g.currents; CORAL = g.coral; BANDS = SC.bands || CFG.bands;
+}
+loadSite();
+/* the Sloop's gully current runs strong, then calm, on CFG.sites.sloop.tide */
+const tideOn = () => { const t = SC.tide; return !t || !G || (G.t % t[0]) < t[1]; };
+const cOn = c => !c.tide || tideOn();
 const $ = id => document.getElementById(id);
 const rnd = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -610,7 +703,12 @@ function floorY(x) {
   return FLOOR[FLOOR.length - 1][1];
 }
 const bandAt = y => BANDS.find(b => y < b.y1);
-const airUse = () => 1 + Math.max(0, (G.y - SURF) / 20) * CFG.airPerMetre;
+const TOUCH = matchMedia('(pointer: coarse)').matches;
+const depthM = () => Math.max(0, (G.y - SURF) / 20);
+const rated = () => SS.U('tank').depth[SS.lvl('tank')];
+const overDepth = () => depthM() > rated();
+const airUse = () => (1 + depthM() * CFG.airPerMetre) * (overDepth() ? CFG.overDepthAir : 1);
+const darkY = () => BANDS[2].y1;   // dark water: below the trench (abyss, blue hole)
 
 /* ---------- upgrades come from the save (see CFG.upgrades) ---------- */
 const finsIdx = () => SS.lvl('fins');
@@ -629,28 +727,31 @@ function showOdds() {
 /* ---------- dive state ---------- */
 let G = null;
 function newDive() {
-  const lumps = [], first = SS.S.dives === 0;
+  loadSite();
+  const lumps = [], first = SS.S.dives === 0, firstSloop = SITE === 'sloop' && !SS.S.sloopSeen;
+  if (firstSloop) SS.S.sloopSeen = true;
   const place = (x0, x1, n) => { for (let i = 0; i < n; i++) { let x, tries = 0; do { x = rnd(x0, x1); tries++; } while (tries < 30 && lumps.some(l => Math.abs(l.x - x) < CFG.findSpacing)); const y = floorY(x) - 11; lumps.push(mkLump(x, y, rollRarity(bandAt(y)))); } };
   if (first) { const l = mkLump(300, floorY(300) - 11, 'Rare'); l.starter = true; lumps.push(l); }
-  CFG.finds.forEach(([x0, x1, n]) => place(x0, x1, n));
+  (SC.finds || CFG.finds).forEach(([x0, x1, n]) => place(x0, x1, n));
   if (SS.S.dives > 0) { SS.S.earnLog.push(SS.S.earnSince); SS.S.earnLog = SS.S.earnLog.slice(-20); SS.S.earnSince = 0; }
   const useMap = SS.S.supplies.map > 0, useTank = SS.S.supplies.tank > 0;
   if (useMap) SS.S.supplies.map--; if (useTank) SS.S.supplies.tank--;
   const air = Math.round(SS.val('tank') * (useTank ? 1 + CFG.spareTankBoost : 1));
   if (useMap) {
-    const spot = CFG.mapSpots.filter(m => SS.val('tank') >= m.tank).pop(), x = rnd(...spot.x), r = Math.random() < CFG.mapLegendaryChance ? 'Legendary' : 'Epic';
+    const spot = (SC.mapSpots || CFG.mapSpots).filter(m => SS.val('tank') >= m.tank).pop(), x = rnd(...spot.x), r = Math.random() < CFG.mapLegendaryChance ? 'Legendary' : 'Epic';
     const l = mkLump(x, floorY(x) - 11, r); l.map = true; lumps.push(l);
   }
   G = {
     phase: 'dive', t: 0, x: 262, y: SURF + 24, vx: 0, vy: 0, face: 1, kick: 0, first,
     o2: air, o2max: air, bag: [], bagMax: SS.val('bag'), lumps, spare: useTank,
-    ping: first ? .6 : 2.2, ringR: -1, hurtCD: 0, deepest: 0, eels: [{ hx: 1930, hy: 1290, a: 0 }, { hx: 2230, hy: 1335, a: 2 }, { hx: 3150, hy: 2250, a: 1 }, { hx: 2780, hy: 1940, a: 3 }],
+    ping: first ? .6 : 2.2, ringR: -1, hurtCD: 0, deepest: 0, eels: GEO[SITE].eels.map(([hx, hy, a]) => ({ hx, hy, a })),
     usedMap: useMap, msg: ''
   };
   SS.save();
   $('sum').classList.remove('on'); hud(true); showOdds();
   const intro = $('intro');
   if (first) { intro.textContent = "Your aunt left you her boat and a shabby little shop on the seafront. Time to see what's down there."; intro.classList.add('on'); }
+  else if (firstSloop) { intro.textContent = "The Pirate Sloop. Treasure lies past the gully, where a current comes and goes: wait for it to go calm, then swim through."; intro.classList.add('on'); }
   else if (useMap || useTank) { intro.textContent = [useMap ? 'Treasure Map: an epic-or-better find is marked on your sonar.' : '', useTank ? 'Spare tank: +50% air this dive.' : ''].join(' ').trim(); intro.classList.add('on'); }
   else intro.classList.remove('on');
 }
@@ -731,11 +832,11 @@ function summary() {
   const kept = G.bag.filter(i => !i.gone), gone = G.bag.filter(i => i.gone), q = SS.S.queue.length;
   $('sumh').textContent = G.end === 'boat' ? 'Back on the boat' : G.end === 'quick' ? 'Hauled up fast' : 'You blacked out';
   $('sump').textContent = G.end === 'boat' ? 'A safe climb up the ladder. Every find made it.' :
-    G.end === 'quick' ? (gone.length ? `${gone.length === 1 ? 'A lump' : gone.length + ' lumps'} crumbled to sand on the way up.` : 'Lucky: nothing crumbled on the way up.') :
+    G.end === 'quick' ? (gone.length ? `${gone.length === 1 ? 'A lump' : gone.length + ' lumps'} crumbled to sand on the way up.` : G.bag.length ? 'Lucky: nothing crumbled on the way up.' : 'Back aboard. Your bag was empty.') :
     'The crew pulled you up, but half your bag drifted away.';
   $('haul').innerHTML = G.bag.length ? G.bag.map(i => `<div class="find${i.gone ? ' gone' : ''}" style="--g:${i.gone ? '#8a7a55' : SS.COL[i.rar]}"><b></b>${i.gone ? (G.end === 'quick' ? 'Crumbled to sand' : 'Lost') : 'Crusted lump, ' + SS.GLINT[i.rar]}</div>`).join('') : '<p>No finds this time.</p>';
   const waiting = q - kept.length;
-  $('dstats').textContent = `${kept.length} find${kept.length === 1 ? '' : 's'} for the workbench${waiting > 0 ? ` (${waiting} already waiting)` : ''} · deepest ${Math.round(G.deepest / 20)} m · ${Math.round(G.t)} s underwater`;
+  $('dstats').textContent = `${kept.length} find${kept.length === 1 ? '' : 's'} for the workbench${waiting > 0 ? ` (${waiting} already waiting)` : ''} · deepest ${Math.round(G.deepest / 20)} m · ${Math.round(G.t)} s underwater` + (SS.S.sold ? ` · ${SS.goalText()}` : '');
   const st = SS.S.shelf.length + SS.S.stock.length;
   $('tobench').style.display = q || st ? '' : 'none';
   $('tobench').textContent = q ? `To the workbench (${q})` : `To the shop (${st})`;
@@ -748,7 +849,7 @@ function hud(full) {
   if (!G) return;
   const p = G.o2 / G.o2max;
   $('o2').style.width = (p * 100) + '%'; $('o2t').textContent = Math.ceil(G.o2) + ' s'; $('o2b').classList.toggle('low', p < .25);
-  const m = Math.max(0, Math.round((G.y - SURF) / 20)); $('depth').textContent = G.y < SURF + 30 ? `${m} m · Surface` : `${m} m · ${bandAt(G.y).name} · air use ×${airUse().toFixed(1)}`;
+  const m = Math.max(0, Math.round((G.y - SURF) / 20)); $('depth').textContent = G.y < SURF + 30 ? `${m} m · Surface` : `${m} m · ${bandAt(G.y).name} · air use ×${airUse().toFixed(1)}${overDepth() ? ` · past tank depth (${rated()} m)` : ''}`; $('depth').classList.toggle('over', G.phase === 'dive' && overDepth());
   $('bagt').textContent = `Bag ${G.bag.length}/${G.bagMax}`;
   if (full || $('slots').children.length !== G.bagMax || $('slots').dataset.n !== String(G.bag.length)) {
     $('slots').dataset.n = G.bag.length;
@@ -760,13 +861,14 @@ function hud(full) {
   else if (p < .25) h = 'Air is low! Swim back to the boat, or use quick ascent.';
   else if (G.msg === 'full') h = 'Bag full. Head back to the boat, or tap a find in your bag to drop it.';
   else if (G.dig) h = 'Digging it out… stay close.';
-  else if (G.near) h = 'Tap the lump, or press Space, to dig it up.';
+  else if (G.near) h = TOUCH ? 'Tap the lump to dig it up.' : 'Press Space or click the lump to dig it up.';
   else if (G.first && G.gotStarter && G.bag.length === 1 && G.t < 40) h = 'Nice find! Swim up to the ladder to restore it now, or keep looking.';
-  else if (G.first && !G.gotStarter && G.t < 20) h = 'See the glinting lump under the boat? Swim down and grab it.';
+  else if (G.first && !G.gotStarter) h = TOUCH ? 'See the glint under the boat? Hold and drag down to it, then tap it to dig.' : 'See the glint under the boat? Hold ↓ (or S) to swim down to it, then press Space to dig.';
   else if (G.y < SURF + 40 && G.bag.length && !(G.x > BOAT.x0 && G.x < BOAT.x1)) h = 'Swim to the boat ladder to end the dive.';
-  else if (G.t < 8) h = 'Swim down: hold and drag toward where you want to go, or use WASD or the arrow keys. Sonar pings show nearby finds.';
+  else if (SS.S.dives >= 2) h = '';   /* experienced divers: keep the seabed clear */
+  else if (G.t < 8) h = (TOUCH ? 'Hold and drag toward where you want to swim.' : 'Swim with the arrow keys or WASD, or hold and drag.') + ' Sonar pings show buried finds nearby.';
   else if (G.bag.length && G.y > SURF + 60) h = 'Brighter glints hint at rarer finds. Return to the boat ladder when you are ready.';
-  else h = 'Look for crusted lumps on the seabed and in the wreck. Deeper finds are rarer.';
+  else h = 'Follow the sonar pings to buried finds. Deeper finds are rarer.';
   if ($('hint').textContent !== h) $('hint').textContent = h;
   $('hint').style.visibility = h ? 'visible' : 'hidden';
 }
@@ -817,16 +919,35 @@ function lumpPath(l) {
 }
 function drawDiver(x, y, face, kick, hurt) {
   cx.save(); cx.translate(x, y); cx.scale(face, 1);
-  const k = Math.sin(kick) * .45;
-  cx.strokeStyle = '#25677a'; cx.lineWidth = 7; cx.lineCap = 'round';
-  [[-1, k], [1, -k]].forEach(([s, a]) => { cx.save(); cx.translate(-22, 3 + s * 2); cx.rotate(a); cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(-20, 0); cx.stroke(); cx.fillStyle = '#ff7a59'; cx.beginPath(); cx.moveTo(-18, -5); cx.lineTo(-36, -9); cx.lineTo(-36, 9); cx.lineTo(-18, 5); cx.fill(); cx.restore(); });
-  cx.fillStyle = '#f0b84a'; cx.beginPath(); cx.roundRect(-18, -17, 28, 9, 4); cx.fill();
-  cx.fillStyle = hurt ? '#c0412c' : '#2f7d90'; cx.strokeStyle = '#0b1f26'; cx.lineWidth = 1.5; cx.beginPath(); cx.roundRect(-26, -9, 50, 19, 9); cx.fill(); cx.stroke();
-  cx.fillStyle = '#ff7a59'; cx.fillRect(-14, -9, 5, 19);
-  cx.strokeStyle = '#2f7d90'; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(14, 4); cx.lineTo(30, 10 + Math.sin(kick * .5) * 3); cx.stroke();
-  cx.fillStyle = '#2f7d90'; cx.strokeStyle = '#0b1f26'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(28, -3, 10, 0, 7); cx.fill(); cx.stroke();
-  cx.fillStyle = '#9fe3ee'; cx.beginPath(); cx.roundRect(28, -9, 9, 9, 3); cx.fill();
-  cx.fillStyle = '#fff3c4'; cx.beginPath(); cx.arc(27, -12, 2.5, 0, 7); cx.fill();
+  const k = Math.sin(kick), k2 = Math.sin(kick + Math.PI);
+  cx.lineCap = 'round'; cx.lineJoin = 'round';
+  // legs and long fins, scissor kick with a flexing blade
+  [[k, '#1f5866'], [k2, '#25677a']].forEach(([a, col], i) => {
+    cx.save(); cx.translate(-20, 3 + i * 3); cx.rotate(a * .35);
+    cx.strokeStyle = col; cx.lineWidth = 8; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(-18, 1); cx.stroke();
+    cx.translate(-18, 1); cx.rotate(a * .25);
+    cx.fillStyle = i ? '#ff7a59' : '#e0603f'; cx.beginPath(); cx.moveTo(0, -4); cx.quadraticCurveTo(-14, -6 - a * 4, -28, -9 - a * 7); cx.lineTo(-28, 9 - a * 7); cx.quadraticCurveTo(-14, 6 - a * 4, 0, 4); cx.fill();
+    cx.restore();
+  });
+  // air tank on the back
+  cx.fillStyle = '#f0b84a'; cx.strokeStyle = '#7a4e0f'; cx.lineWidth = 1.5; cx.beginPath(); cx.roundRect(-20, -19, 32, 11, 5.5); cx.fill(); cx.stroke();
+  cx.fillStyle = '#3c4a52'; cx.fillRect(12, -17, 5, 7);
+  cx.strokeStyle = '#2a3540'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(16, -14); cx.quadraticCurveTo(26, -20, 31, -8); cx.stroke();
+  // body: wetsuit with a coral stripe
+  cx.fillStyle = hurt ? '#c0412c' : '#2f7d90'; cx.strokeStyle = '#0b1f26'; cx.lineWidth = 1.5; cx.beginPath(); cx.roundRect(-24, -9, 46, 19, 9.5); cx.fill(); cx.stroke();
+  cx.fillStyle = '#ff7a59'; cx.fillRect(-12, -9, 5, 19); cx.fillStyle = '#ffffff30'; cx.fillRect(-20, -7, 38, 4);
+  // reaching arm
+  const r = Math.sin(kick * .5) * 3;
+  cx.strokeStyle = hurt ? '#c0412c' : '#2f7d90'; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(12, 3); cx.lineTo(24, 9 + r); cx.lineTo(34, 7 + r); cx.stroke();
+  cx.fillStyle = '#e8b48c'; cx.beginPath(); cx.arc(35, 7 + r, 3, 0, 7); cx.fill();
+  // head, hood, mask and snorkel
+  cx.fillStyle = '#21606f'; cx.strokeStyle = '#0b1f26'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(28, -4, 10, 0, 7); cx.fill(); cx.stroke();
+  cx.fillStyle = '#0b1f26'; cx.beginPath(); cx.roundRect(26, -11, 13, 10, 4); cx.fill();
+  cx.fillStyle = '#9fe3ee'; cx.beginPath(); cx.roundRect(28, -9.5, 9.5, 7, 3); cx.fill();
+  cx.fillStyle = '#ffffffaa'; cx.fillRect(30, -8.5, 2.5, 3);
+  cx.strokeStyle = '#ff7a59'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(22, -6); cx.lineTo(22, -18); cx.quadraticCurveTo(22, -21, 25, -21); cx.stroke();
+  // headlamp
+  cx.fillStyle = '#fff3c4'; cx.beginPath(); cx.arc(30, -14, 2.5, 0, 7); cx.fill();
   cx.restore();
 }
 
@@ -847,7 +968,7 @@ function step(dt, now) {
     const il = Math.hypot(ix, iy); if (il > 1) { ix /= il; iy /= il; }
     const spd = SS.val('fins'), acc = CFG.swimAccel * spd;
     G.vx += ix * acc * dt; G.vy += iy * acc * dt;
-    for (const c of CURRENTS) if (G.x > c.x && G.x < c.x + c.w && G.y > c.y && G.y < c.y + c.h) { const res = SS.U('fins').current[finsIdx()]; G.vx += c.fx * 2.2 * res * dt; G.vy += c.fy * 2.2 * res * dt; }
+    for (const c of CURRENTS) if (cOn(c) && G.x > c.x && G.x < c.x + c.w && G.y > c.y && G.y < c.y + c.h) { const res = SS.U('fins').current[finsIdx()]; G.vx += c.fx * 2.2 * res * dt; G.vy += c.fy * 2.2 * res * dt; }
     const drag = Math.pow(.08, dt); G.vx *= drag; G.vy *= drag;
     const mx = CFG.swimSpeed * spd, v = Math.hypot(G.vx, G.vy); if (v > mx) { G.vx *= mx / v; G.vy *= mx / v; }
     G.x += G.vx * dt; G.y += G.vy * dt;
@@ -858,13 +979,15 @@ function step(dt, now) {
     G.deepest = Math.max(G.deepest, G.y - SURF);
     G.o2 -= dt * airUse() * (G.y < SURF + 30 ? 0 : 1);
     G.hurtCD -= dt;
+    const od = overDepth(); if (od && !G.over) { say(G.x, G.y - 50, `Past your tank's depth (${rated()} m): air drains fast!`, '#ff9a7a'); blip(180, .3, 'square', .05); blip(150, .3, 'square', .05, .2); } G.over = od;
     if (G.hurtCD <= 0) {
       for (const [a, b] of CORAL) if (G.x > a && G.x < b && G.y > floorY(G.x) - 44) { hurt(CFG.coralHit, 0, -140, `Sharp coral! −${CFG.coralHit} s air`); break; }
       for (const e of G.eels) { if (Math.hypot(e.x - G.x, e.y - G.y) < 34) { hurt(CFG.eelHit, (G.x - e.x) * 6, (G.y - e.y) * 6, `Eel bite! −${CFG.eelHit} s air`); break; } }
     }
     if (Math.random() < dt * 1.8) bubble(G.x + G.face * 30, G.y - 6);
     G.ping -= dt; if (G.ping <= 0) { G.ping = CFG.sonarEvery; G.ringR = 0; blip(1250, .6, 'sine', .05); blip(1250, .5, 'sine', .02, .25); }
-    if (G.ringR >= 0) { G.ringR += dt * 560; for (const l of G.lumps) if (Math.abs(Math.hypot(l.x - G.x, l.y - G.y) - G.ringR) < 30) l.mark = now; if (G.ringR > 540) G.ringR = -1; }
+    if (G.ringR >= 0) { G.ringR += dt * 420; for (const l of G.lumps) if (Math.abs(Math.hypot(l.x - G.x, l.y - G.y) - G.ringR) < 30) l.mark = now; if (G.ringR > CFG.sonarRange) G.ringR = -1; }
+    if (SC.tide) { const on = tideOn(); if (on !== G.tide) { if (G.tide !== undefined && Math.abs(G.x - 2080) < 900) { if (on) burst(.8, 500, .14); else blip(660, .25, 'sine', .05); } G.tide = on; } }
     G.near = nearest(); if (G.msg === 'full' && G.bag.length < G.bagMax) G.msg = '';
     if (G.dig) {
       const d = G.dig;
@@ -891,16 +1014,18 @@ function draw(now, dt) {
   if (G) { const tx = clamp(G.x - vw / 2, 0, Math.max(0, WW - vw)), ty = clamp(G.y - vh * .45, 0, Math.max(0, WH - vh)); camX += (tx - camX) * Math.min(1, dt * 4); camY += (ty - camY) * Math.min(1, dt * 4); }
   cx.setTransform(dpr * sc, 0, 0, dpr * sc, -camX * dpr * sc, -camY * dpr * sc);
   const sky = cx.createLinearGradient(0, 0, 0, SURF); sky.addColorStop(0, '#bfe9f5'); sky.addColorStop(1, '#8fd6e8'); cx.fillStyle = sky; cx.fillRect(0, 0, WW, SURF);
-  const sea = cx.createLinearGradient(0, SURF, 0, WH); sea.addColorStop(0, '#3aa6c0'); sea.addColorStop(.33, '#1f6f8c'); sea.addColorStop(.7, '#123f5c'); sea.addColorStop(1, '#071a2b');
+  const sea = cx.createLinearGradient(0, SURF, 0, WH); const SEA = SITE === 'sloop' ? ['#45b8b4', '#1d6a80', '#17375e', '#0b1230'] : ['#3aa6c0', '#1f6f8c', '#123f5c', '#071a2b']; [0, .33, .7, 1].forEach((k, i) => sea.addColorStop(k, SEA[i]));
   cx.fillStyle = sea; cx.fillRect(0, SURF, WW, WH - SURF);
   cx.save(); cx.globalAlpha = .07; cx.fillStyle = '#e8fbff';
   for (let i = 0; i < 14; i++) { const x = i * 190 + Math.sin(now / 3000 + i) * 30; cx.beginPath(); cx.moveTo(x, SURF); cx.lineTo(x + 70, SURF); cx.lineTo(x + 260, 820); cx.lineTo(x + 150, 820); cx.fill(); }
   cx.restore();
   cx.fillStyle = '#0d3347'; cx.globalAlpha = .55; cx.beginPath(); cx.moveTo(0, WH);
   for (let x = 0; x <= WW; x += 60) cx.lineTo(x, floorY(x) - 90 - 60 * Math.sin(x / 210)); cx.lineTo(WW, WH); cx.fill(); cx.globalAlpha = 1;
-  const sand = cx.createLinearGradient(0, 500, 0, WH); sand.addColorStop(0, '#c9b07a'); sand.addColorStop(.5, '#8a7650'); sand.addColorStop(1, '#3d3424');
+  const sand = cx.createLinearGradient(0, 500, 0, WH); const SAND = SITE === 'sloop' ? ['#d9b98e', '#8f6c58', '#33262a'] : ['#c9b07a', '#8a7650', '#3d3424']; SAND.forEach((c, i) => sand.addColorStop(i / 2, c));
   cx.fillStyle = sand; cx.beginPath(); cx.moveTo(0, WH); for (let x = 0; x <= WW; x += 12) cx.lineTo(x, floorY(x)); cx.lineTo(WW, WH); cx.fill();
   cx.fillStyle = '#00000022'; for (let x = 30; x < WW; x += 97) { cx.beginPath(); cx.ellipse(x, floorY(x) + 18, 26, 8, 0, 0, 7); cx.fill(); }
+  if (SITE === 'sloop') drawSloop(now);
+  else {
   // wreck
   cx.fillStyle = '#4a3322'; cx.beginPath(); cx.moveTo(985, 1090); cx.lineTo(1006, 868); cx.quadraticCurveTo(1300, 850, 1604, 868); cx.lineTo(1660, 900); cx.lineTo(1628, 1090); cx.fill();
   cx.strokeStyle = '#2e2016'; cx.lineWidth = 3; for (let y = 900; y < 1090; y += 26) { cx.beginPath(); cx.moveTo(1000, y); cx.lineTo(1630, y); cx.stroke(); }
@@ -909,11 +1034,39 @@ function draw(now, dt) {
   cx.strokeStyle = '#3b2a1b'; cx.lineWidth = 12; cx.beginPath(); cx.moveTo(1250, 870); cx.lineTo(1190, 640); cx.stroke();
   cx.lineWidth = 6; cx.beginPath(); cx.moveTo(1205, 700); cx.lineTo(1290, 690); cx.stroke();
   cx.fillStyle = '#5c4a36aa'; cx.beginPath(); cx.moveTo(1210, 700); cx.quadraticCurveTo(1250, 760, 1285, 694); cx.fill();
+  // the Merchant Brig's broken foremast, leaning from the seabed toward the ladder and the first glint
+  {
+    const bx = 610, by = floorY(610) + 6, tx = 372, ty = 300, sway = Math.sin(now / 1400) * 4;
+    cx.save(); cx.lineCap = 'round';
+    cx.strokeStyle = '#2a1c11'; cx.lineWidth = 22; cx.beginPath(); cx.moveTo(bx, by); cx.lineTo(tx, ty); cx.stroke();
+    cx.strokeStyle = '#5a3d25'; cx.lineWidth = 16; cx.beginPath(); cx.moveTo(bx, by); cx.lineTo(tx, ty); cx.stroke();
+    cx.strokeStyle = '#7a5434'; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(bx - 4, by - 4); cx.lineTo(tx - 4, ty - 2); cx.stroke();
+    // splintered top
+    cx.fillStyle = '#5a3d25'; cx.beginPath(); cx.moveTo(tx - 9, ty + 6); cx.lineTo(tx - 16, ty - 14); cx.lineTo(tx - 4, ty - 4); cx.lineTo(tx, ty - 20); cx.lineTo(tx + 6, ty - 2); cx.lineTo(tx + 9, ty + 4); cx.fill();
+    // yard (crossbeam) and torn sail moving in the current
+    const yx = bx + (tx - bx) * .55, yy = by + (ty - by) * .55, ax = yx - 70, ay = yy - 64, bx2 = yx + 78, by2 = yy + 58;
+    cx.strokeStyle = '#4a3220'; cx.lineWidth = 9; cx.beginPath(); cx.moveTo(ax, ay); cx.lineTo(bx2, by2); cx.stroke();
+    cx.fillStyle = '#d9cfb4'; cx.globalAlpha = .82; cx.beginPath(); cx.moveTo(ax + 8, ay + 8);
+    cx.quadraticCurveTo(ax + 60 + sway * 3, ay + 70, ax + 30 + sway * 2, ay + 130);
+    cx.lineTo(ax + 52 + sway, ay + 118); cx.lineTo(ax + 66 + sway * 2, ay + 140); cx.lineTo(ax + 92 + sway, ay + 116); cx.lineTo(ax + 120 + sway * 2, ay + 132);
+    cx.quadraticCurveTo(bx2 - 30 + sway * 3, by2 + 30, bx2 - 8, by2 - 6); cx.closePath(); cx.fill();
+    cx.globalAlpha = .5; cx.strokeStyle = '#a89c7c'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(ax + 40, ay + 40); cx.quadraticCurveTo(ax + 70 + sway * 2, ay + 80, ax + 70 + sway, ay + 120); cx.stroke();
+    cx.globalAlpha = .85; cx.fillStyle = '#123f5c'; cx.beginPath(); cx.ellipse(ax + 84 + sway * 2, ay + 74, 13, 9, .6, 0, 7); cx.fill(); cx.globalAlpha = 1;
+    // trailing rope toward the ladder
+    cx.strokeStyle = '#c9b07a'; cx.lineWidth = 2.5; cx.setLineDash([6, 4]); cx.beginPath(); cx.moveTo(tx + 4, ty + 6); cx.quadraticCurveTo(tx - 40 + sway * 2, ty + 120, 318, floorY(318) - 20); cx.stroke(); cx.setLineDash([]);
+    cx.restore();
+  }
+  }
   // kelp and coral
   for (let x = 40; x < 900; x += 37) { const b = floorY(x), h = 60 + (x * 7 % 50); cx.strokeStyle = x % 3 ? '#2e7d4f' : '#3d9460'; cx.lineWidth = 5; cx.beginPath(); cx.moveTo(x, b); cx.quadraticCurveTo(x + Math.sin(now / 900 + x) * 14, b - h / 2, x + Math.sin(now / 700 + x) * 18, b - h); cx.stroke(); }
-  for (const [a, b] of CORAL) for (let x = a; x < b; x += 11) { const y = floorY(x); cx.fillStyle = x % 22 ? '#ff6b57' : '#ff9a5a'; cx.beginPath(); cx.moveTo(x - 6, y + 2); cx.lineTo(x, y - 24 - (x % 13)); cx.lineTo(x + 6, y + 2); cx.fill(); }
+  for (const [a, b] of CORAL) for (let x = a; x < b; x += 11) { const y = floorY(x); cx.fillStyle = SITE === 'sloop' ? (x % 22 ? '#e0588f' : '#ffa0c0') : (x % 22 ? '#ff6b57' : '#ff9a5a'); cx.beginPath(); cx.moveTo(x - 6, y + 2); cx.lineTo(x, y - 24 - (x % 13)); cx.lineTo(x + 6, y + 2); cx.fill(); }
   // currents
-  for (const c of CURRENTS) { cx.strokeStyle = '#d8f6ff'; cx.lineWidth = 1.5; for (let i = 0; i < 16; i++) { const ph = ((now / 1000 * .6 + i * .13) % 1), y = c.y + (i * 47 % c.h), x = c.fx > 0 ? c.x + ph * c.w : c.x + c.w - ph * c.w; cx.globalAlpha = .35 * Math.sin(ph * Math.PI); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + Math.sign(c.fx) * 40, y + c.fy * .3); cx.stroke(); } cx.globalAlpha = 1; }
+  for (const c of CURRENTS) {
+    const on = cOn(c), n = c.tide ? 70 : 16, sp = c.tide ? (on ? 1.3 : .25) : .6, al = c.tide ? (on ? .6 : .1) : .35;
+    cx.strokeStyle = '#d8f6ff'; cx.lineWidth = c.tide && on ? 2.2 : 1.5;
+    for (let i = 0; i < n; i++) { const ph = ((now / 1000 * sp + i * .13) % 1), y = c.y + (c.tide ? i * 263 % c.h : i * 47 % c.h), x = c.fx > 0 ? c.x + ph * c.w : c.x + c.w - ph * c.w; if (c.tide && y > floorY(x) - 8) continue; cx.globalAlpha = al * Math.sin(ph * Math.PI); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + Math.sign(c.fx) * (c.tide ? 60 : 40), y + c.fy * .3); cx.stroke(); }
+    cx.globalAlpha = 1;
+  }
   if (G) {
     for (const l of G.lumps) {
       const v = vis(l, now); if (v < .02) continue; cx.globalAlpha = v;
@@ -939,11 +1092,11 @@ function draw(now, dt) {
   cx.fillStyle = '#f4efe4'; cx.fillRect(170, SURF - 32, 180, 7); cx.fillStyle = '#0c2a31'; cx.fillRect(240, SURF - 70, 6, 40); cx.fillStyle = '#f4efe4'; cx.beginPath(); cx.moveTo(246, SURF - 68); cx.lineTo(300, SURF - 40); cx.lineTo(246, SURF - 38); cx.fill();
   // darkness and headlamp
   if (G) {
-    const a = clamp((G.y - 300) / 1000, 0, .9);
+    const inDark = G.y > darkY() - 60, a = inDark ? .95 : clamp((G.y - 300) / 1000, 0, .9);
     if (a > 0) {
       dx.setTransform(1, 0, 0, 1, 0, 0); dx.globalCompositeOperation = 'source-over'; dx.clearRect(0, 0, dark.width, dark.height);
       dx.fillStyle = `rgba(2,10,20,${a})`; dx.fillRect(0, 0, dark.width, dark.height);
-      const sx = (G.x - camX + G.face * 40) * sc * dpr, sy = (G.y - camY) * sc * dpr, R = 260 * sc * dpr;
+      const sx = (G.x - camX + G.face * 40) * sc * dpr, sy = (G.y - camY) * sc * dpr, R = (inDark ? SS.val('lamp') * 1.6 : 260) * sc * dpr;
       dx.globalCompositeOperation = 'destination-out';
       const g = dx.createRadialGradient(sx, sy, R * .15, sx, sy, R); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.6, 'rgba(0,0,0,.75)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       dx.fillStyle = g; dx.fillRect(sx - R, sy - R, R * 2, R * 2);
@@ -955,26 +1108,74 @@ function draw(now, dt) {
       const lv = vis(l, now);
       if (ph < .22 && lv > .05) { const k = Math.sin(ph / .22 * Math.PI) * lv, s = { Common: 4, Rare: 6, Epic: 8, Legendary: 11 }[l.rar] * k, gx = l.x + 4, gy = l.y - 5;
         cx.fillStyle = SS.COL[l.rar]; cx.globalAlpha = k; cx.beginPath(); cx.moveTo(gx, gy - s * 1.8); cx.lineTo(gx + s * .35, gy); cx.lineTo(gx, gy + s * 1.8); cx.lineTo(gx - s * .35, gy); cx.closePath(); cx.moveTo(gx - s * 1.8, gy); cx.lineTo(gx, gy + s * .35); cx.lineTo(gx + s * 1.8, gy); cx.lineTo(gx, gy - s * .35); cx.fill(); cx.globalAlpha = 1; }
-      const m = (now - l.mark) / 1000; if (m < 3.5) { cx.strokeStyle = '#9ff0f8'; cx.globalAlpha = (1 - m / 3.5) * .8; cx.lineWidth = 2; cx.beginPath(); cx.arc(l.x, l.y, 22 + m * 3, 0, 7); cx.stroke(); cx.globalAlpha = 1; }
+      const m = (now - l.mark) / 1000; if (m < CFG.sonarShow && lv < .6) { cx.save(); cx.strokeStyle = '#9ff0f8'; cx.globalAlpha = (1 - m / CFG.sonarShow) * .9; cx.lineWidth = 2.5; cx.shadowColor = '#9ff0f8'; cx.shadowBlur = 8; lumpPath(l); cx.stroke(); cx.restore(); }
       if (l.map) { const pu = 1 + Math.sin(now / 250) * .15; cx.strokeStyle = '#ffc93c'; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(l.x - 12 * pu, l.y - 44 - 12 * pu); cx.lineTo(l.x + 12 * pu, l.y - 44 + 12 * pu); cx.moveTo(l.x + 12 * pu, l.y - 44 - 12 * pu); cx.lineTo(l.x - 12 * pu, l.y - 44 + 12 * pu); cx.stroke(); }
       if (l.starter) { const b = Math.sin(now / 300) * 5; cx.fillStyle = '#9ff0f8'; cx.beginPath(); cx.moveTo(l.x, l.y - 26 + b); cx.lineTo(l.x - 9, l.y - 40 + b); cx.lineTo(l.x + 9, l.y - 40 + b); cx.fill(); }
     }
     drawDiver(G.x, G.y, G.face, G.kick, G.hurtCD > .8);
-    if (G.ringR >= 0) { cx.strokeStyle = '#9ff0f8'; cx.globalAlpha = .5 * (1 - G.ringR / 540); cx.lineWidth = 3; cx.beginPath(); cx.arc(G.x, G.y, G.ringR, 0, 7); cx.stroke(); cx.globalAlpha = 1; }
+    if (G.ringR >= 0) { cx.strokeStyle = '#9ff0f8'; cx.globalAlpha = .5 * (1 - G.ringR / CFG.sonarRange); cx.lineWidth = 3; cx.beginPath(); cx.arc(G.x, G.y, G.ringR, 0, 7); cx.stroke(); cx.globalAlpha = 1; }
     if (G.phase === 'dive' && G.near) { const l = G.near; cx.strokeStyle = '#fff3c4'; cx.lineWidth = 2.5; cx.setLineDash([5, 4]); cx.beginPath(); cx.arc(l.x, l.y, l.r + 9, 0, 7); cx.stroke(); cx.setLineDash([]); label(l.x, l.y + l.r + 26, G.dig && G.dig.l === l ? 'Digging…' : 'Tap to dig'); }
     if (G.dig) { const d = G.dig, l = d.l; cx.strokeStyle = SS.COL[l.rar]; cx.lineWidth = 5; cx.lineCap = 'round'; cx.beginPath(); cx.arc(l.x, l.y, l.r + 16, -Math.PI / 2, -Math.PI / 2 + 6.283 * Math.min(1, d.t / d.dur)); cx.stroke(); }
     if (G.y < SURF + 140) label(260, SURF + 96, G.bag.length ? 'Ladder: end dive' : 'Ladder');
+    if (SC.tide && G.phase === 'dive' && Math.abs(G.x - 2080) < 700) { const on = tideOn(), left = Math.ceil(on ? SC.tide[1] - G.t % SC.tide[0] : SC.tide[0] - G.t % SC.tide[0]); label(2080, clamp(G.y - 90, SURF + 60, floorY(2080) - 40), on ? `Current: strong (calm in ${left})` : `Current: calm, swim through! (${left})`); }
     if (G.usedMap && G.lumps.some(l => l.map)) { const l = G.lumps.find(l => l.map); label(l.x, l.y - 66, 'Treasure Map'); }
   }
   cx.font = '20px "Lilita One", sans-serif'; cx.textAlign = 'center';
   for (let i = texts.length - 1; i >= 0; i--) { const t = texts[i]; t.life += dt; if (t.life > 1.3) { texts.splice(i, 1); continue; } cx.globalAlpha = 1 - t.life / 1.3; cx.lineWidth = 5; cx.strokeStyle = '#04121c'; cx.strokeText(t.t, t.x, t.y - t.life * 26); cx.fillStyle = t.col; cx.fillText(t.t, t.x, t.y - t.life * 26); }
   cx.globalAlpha = 1;
 }
+/* the Pirate Sloop: a black-hulled wreck on the reef shelf, its captain's cabin smashed open */
+function drawSloop(now) {
+  cx.save();
+  // hull
+  cx.fillStyle = '#2a211d'; cx.beginPath(); cx.moveTo(1226, 1060); cx.lineTo(1262, 892); cx.lineTo(1540, 892); cx.lineTo(1558, 782); cx.lineTo(1714, 782); cx.lineTo(1748, 1044); cx.quadraticCurveTo(1500, 1120, 1226, 1060); cx.fill();
+  cx.save(); cx.clip(); cx.strokeStyle = '#171210'; cx.lineWidth = 3; for (let y = 920; y < 1100; y += 24) { cx.beginPath(); cx.moveTo(1240, y); cx.lineTo(1740, y + 4); cx.stroke(); }
+  cx.fillStyle = '#7a2a22'; cx.beginPath(); cx.moveTo(1252, 930); cx.lineTo(1736, 934); cx.lineTo(1736, 948); cx.lineTo(1250, 944); cx.fill(); cx.restore();
+  // gun ports, one cannon still poking out
+  cx.fillStyle = '#0d0907'; [1300, 1400, 1500].forEach(x => { cx.fillRect(x - 12, 958, 24, 20); });
+  cx.fillStyle = '#3a3f44'; cx.save(); cx.translate(1400, 968); cx.rotate(-.18); cx.beginPath(); cx.roundRect(-46, -7, 46, 14, 5); cx.fill(); cx.fillStyle = '#23272b'; cx.beginPath(); cx.arc(-46, 0, 8, 0, 7); cx.fill(); cx.restore();
+  // a hole in the hull
+  cx.fillStyle = '#0b0806'; cx.beginPath(); cx.moveTo(1590, 1062); cx.lineTo(1610, 1000); cx.lineTo(1640, 1018); cx.lineTo(1668, 990); cx.lineTo(1690, 1056); cx.fill();
+  // captain's cabin: gilded trim, three stern windows, one smashed with a lantern still glowing inside
+  cx.strokeStyle = '#c9a24a'; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(1556, 792); cx.lineTo(1712, 792); cx.moveTo(1552, 880); cx.lineTo(1726, 880); cx.stroke();
+  const fl = .75 + Math.sin(now / 130) * .08 + Math.sin(now / 370) * .07;
+  [[1590, 0], [1636, 1], [1682, 0]].forEach(([x, broken]) => {
+    cx.fillStyle = broken ? '#140c06' : '#1d3b48'; cx.beginPath(); cx.moveTo(x - 15, 862); cx.lineTo(x - 15, 826); cx.arc(x, 826, 15, Math.PI, 0); cx.lineTo(x + 15, 862); cx.closePath(); cx.fill();
+    cx.strokeStyle = '#c9a24a'; cx.lineWidth = 3; cx.stroke();
+    if (broken) {
+      const g = cx.createRadialGradient(x, 842, 2, x, 842, 60); g.addColorStop(0, `rgba(255,190,90,${fl})`); g.addColorStop(.35, `rgba(255,150,60,${fl * .35})`); g.addColorStop(1, 'rgba(255,150,60,0)');
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, 842, 60, 0, 7); cx.fill();
+      cx.fillStyle = '#ffd88a'; cx.beginPath(); cx.arc(x, 846, 4, 0, 7); cx.fill();
+      cx.strokeStyle = '#2a211d'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x - 15, 832); cx.lineTo(x - 4, 838); cx.lineTo(x - 10, 852); cx.moveTo(x + 15, 828); cx.lineTo(x + 6, 834); cx.lineTo(x + 12, 846); cx.stroke();
+    } else { cx.strokeStyle = '#c9a24a88'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(x, 812); cx.lineTo(x, 862); cx.moveTo(x - 15, 838); cx.lineTo(x + 15, 838); cx.stroke(); }
+  });
+  // the cabin roof is caved in at the stern, planks sticking up
+  cx.fillStyle = '#2a211d'; cx.beginPath(); cx.moveTo(1650, 784); cx.lineTo(1662, 748); cx.lineTo(1672, 778); cx.lineTo(1686, 736); cx.lineTo(1694, 776); cx.lineTo(1706, 752); cx.lineTo(1714, 784); cx.fill();
+  cx.strokeStyle = '#4a3a30'; cx.lineWidth = 6; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(1600, 782); cx.lineTo(1574, 744); cx.moveTo(1720, 790); cx.lineTo(1758, 760); cx.stroke();
+  // snapped mast and a tattered black flag drifting in the swell
+  const sw = Math.sin(now / 1100) * 6;
+  cx.strokeStyle = '#3b2a1b'; cx.lineWidth = 13; cx.beginPath(); cx.moveTo(1404, 892); cx.lineTo(1420, 664); cx.stroke();
+  cx.fillStyle = '#3b2a1b'; cx.beginPath(); cx.moveTo(1412, 670); cx.lineTo(1416, 646); cx.lineTo(1424, 662); cx.lineTo(1430, 640); cx.lineTo(1428, 672); cx.fill();
+  cx.fillStyle = '#141114'; cx.globalAlpha = .92; cx.beginPath(); cx.moveTo(1422, 690);
+  cx.quadraticCurveTo(1470 + sw, 676, 1520 + sw * 1.6, 694); cx.lineTo(1506 + sw, 712); cx.lineTo(1522 + sw * 1.4, 728); cx.lineTo(1496 + sw, 738); cx.quadraticCurveTo(1460 + sw * .6, 746, 1422, 744); cx.closePath(); cx.fill();
+  cx.globalAlpha = .85; cx.fillStyle = '#e9e2d0'; cx.beginPath(); cx.arc(1462 + sw * .7, 712, 8, 0, 7); cx.fill();
+  cx.strokeStyle = '#e9e2d0'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(1448 + sw * .7, 724); cx.lineTo(1476 + sw * .7, 734); cx.moveTo(1476 + sw * .7, 724); cx.lineTo(1448 + sw * .7, 734); cx.stroke();
+  cx.globalAlpha = 1;
+  // a cannon and a spilled chest on the seabed
+  cx.fillStyle = '#3a3f44'; cx.save(); cx.translate(1130, floorY(1130) - 6); cx.rotate(.22); cx.beginPath(); cx.roundRect(-38, -8, 76, 16, 6); cx.fill(); cx.restore();
+  cx.fillStyle = '#5a3b22'; cx.save(); cx.translate(1820, floorY(1820) - 10); cx.rotate(.5); cx.fillRect(-20, -12, 40, 24); cx.fillStyle = '#c9a24a'; cx.fillRect(-20, -3, 40, 4); cx.restore();
+  // the blue hole: a darker pool at the bottom of the gully
+  const bh = cx.createRadialGradient(2800, 2260, 40, 2800, 2260, 520); bh.addColorStop(0, 'rgba(6,30,70,.55)'); bh.addColorStop(1, 'rgba(6,30,70,0)');
+  cx.fillStyle = bh; cx.beginPath(); cx.arc(2800, 2260, 520, 0, 7); cx.fill();
+  // rope from the ladder down to the reef, so a new site still has a guide line
+  cx.strokeStyle = '#c9b07a'; cx.lineWidth = 2.5; cx.setLineDash([6, 4]); cx.beginPath(); cx.moveTo(268, SURF + 74); cx.quadraticCurveTo(300 + sw, 340, 330, floorY(330) - 12); cx.stroke(); cx.setLineDash([]);
+  cx.restore();
+}
 /* buried lumps: seen up close, or briefly after a sonar ping finds them */
 function vis(l, now) {
   if (l.starter || l.map) return 1;
-  const near = clamp((CFG.seeRange - Math.hypot(l.x - G.x, l.y - G.y)) / 60, 0, 1), m = (now - l.mark) / 1000;
-  return Math.max(near, m < 3.5 ? (1 - m / 3.5) * .8 : 0);
+  const rng = l.y >= darkY() ? SS.val('lamp') : CFG.seeRange;
+  return clamp((rng - Math.hypot(l.x - G.x, l.y - G.y)) / 60, 0, 1);
 }
 function label(x, y, t) {
   cx.font = '800 13px Nunito, sans-serif'; cx.textAlign = 'center'; const w = cx.measureText(t).width + 16;
@@ -1074,9 +1275,70 @@ function drawCrown(x) {
   [[162, 198], [300, 164], [438, 198]].forEach(([px, py]) => gem(x, px, py, 13, '#f4f0e6'));
   gem(x, 226, 300, 8, '#e0283c'); gem(x, 374, 300, 8, '#e0283c');
 }
+/* Pirate Sloop finds */
+function drawDoubloon(x) {
+  const coin = (cx0, cy0, r, a) => {
+    x.save(); x.translate(cx0, cy0); x.rotate(a);
+    const edge = t => r * (1 + .035 * Math.sin(t * 5) + .02 * Math.sin(t * 11 + 1));
+    x.fillStyle = grad(x, -r, -r, r, r, PAL.gold); x.beginPath(); for (let i = 0; i <= 48; i++) { const t = i / 48 * 6.283; x.lineTo(Math.cos(t) * edge(t), Math.sin(t) * edge(t)); } x.fill();
+    x.fillStyle = grad(x, r, r, -r, -r, PAL.gold); x.beginPath(); x.arc(0, 0, r * .8, 0, 7); x.fill();
+    x.fillStyle = PAL.gold[4]; for (let i = 0; i < 28; i++) { const t = i / 28 * 6.283; x.beginPath(); x.arc(Math.cos(t) * r * .9, Math.sin(t) * r * .9, r * .025, 0, 7); x.fill(); }
+    x.strokeStyle = PAL.gold[4]; x.lineCap = 'round'; x.lineWidth = r * .13; x.beginPath(); x.moveTo(0, -r * .55); x.lineTo(0, r * .55); x.moveTo(-r * .55, 0); x.lineTo(r * .55, 0); x.stroke();
+    x.lineWidth = r * .07; [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(([dx, dy]) => { x.beginPath(); x.moveTo(dx * r * .55 - dy * r * .14, dy * r * .55 - dx * r * .14); x.lineTo(dx * r * .55 + dy * r * .14, dy * r * .55 + dx * r * .14); x.stroke(); });
+    x.fillStyle = PAL.gold[4]; [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([dx, dy]) => { x.beginPath(); x.arc(dx * r * .32, dy * r * .32, r * .06, 0, 7); x.fill(); });
+    x.strokeStyle = '#ffffff70'; x.lineWidth = r * .06; x.beginPath(); x.arc(0, 0, r * .86, 3.7, 4.7); x.stroke();
+    x.restore();
+  };
+  coin(222, 236, 118, .5); coin(338, 350, 150, -.2);
+}
+function drawHorn(x) {
+  const P = t => { const u = 1 - t; return [u * u * 150 + 2 * u * t * 360 + t * t * 470, u * u * 230 + 2 * u * t * 150 + t * t * 420]; };
+  const top = [], bot = [];
+  for (let i = 0; i <= 30; i++) { const t = i / 30, [px, py] = P(t), [qx, qy] = P(Math.min(1, t + .01)), [ox, oy] = P(Math.max(0, t - .01)), dx = qx - ox, dy = qy - oy, d = Math.hypot(dx, dy) || 1, w = 66 - 52 * t; top.push([px - dy / d * w, py + dx / d * w]); bot.push([px + dy / d * w, py - dx / d * w]); }
+  x.strokeStyle = '#5a3420'; x.lineWidth = 9; x.beginPath(); x.moveTo(150, 290); x.bezierCurveTo(170, 470, 400, 500, 462, 410); x.stroke();
+  x.fillStyle = grad(x, 150, 160, 470, 440, ['#7d6a55', '#efe4cc', '#fffaf0', '#d8c7a6', '#6e5a44']); x.beginPath(); top.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); bot.slice().reverse().forEach(([a, b]) => x.lineTo(a, b)); x.closePath(); x.fill();
+  x.strokeStyle = '#a8957a'; x.lineWidth = 2; for (let k = 4; k < 28; k += 4) { x.beginPath(); x.moveTo(...top[k]); x.lineTo(...bot[k]); x.stroke(); }
+  [6, 18].forEach(k => { x.strokeStyle = grad(x, top[k][0], top[k][1], bot[k][0], bot[k][1], PAL.brass); x.lineWidth = 12; x.beginPath(); x.moveTo(...top[k]); x.lineTo(...bot[k]); x.stroke(); });
+  x.fillStyle = grad(x, 100, 200, 190, 280, PAL.brass); x.save(); x.translate(150, 230); x.rotate(-.62); x.beginPath(); x.ellipse(0, 0, 18, 70, 0, 0, 7); x.fill(); x.fillStyle = '#6b4a12'; x.beginPath(); x.ellipse(-4, 0, 7, 40, 0, 0, 7); x.fill(); x.restore();
+  x.fillStyle = grad(x, 455, 400, 500, 450, PAL.brass); x.save(); x.translate(474, 426); x.rotate(.95); x.beginPath(); x.roundRect(-8, -4, 16, 40, 5); x.fill(); x.beginPath(); x.arc(0, 40, 10, 0, 7); x.fill(); x.restore();
+}
+function drawCompass(x) {
+  x.lineWidth = 12; x.strokeStyle = grad(x, 280, 120, 320, 160, PAL.brass); x.beginPath(); x.arc(300, 150, 20, 0, 7); x.stroke();
+  x.fillStyle = grad(x, 285, 160, 315, 190, PAL.brass); x.fillRect(286, 164, 28, 22);
+  x.fillStyle = grad(x, 150, 160, 450, 460, PAL.brass); x.beginPath(); x.arc(300, 330, 150, 0, 7); x.fill();
+  x.fillStyle = grad(x, 450, 460, 150, 160, PAL.brass); x.beginPath(); x.arc(300, 330, 132, 0, 7); x.fill();
+  const f = x.createRadialGradient(285, 310, 10, 300, 330, 120); f.addColorStop(0, '#fffdf6'); f.addColorStop(1, '#e3d4b2');
+  x.fillStyle = f; x.beginPath(); x.arc(300, 330, 118, 0, 7); x.fill();
+  x.strokeStyle = '#6b5638'; x.lineWidth = 2; x.beginPath(); x.arc(300, 330, 104, 0, 7); x.stroke();
+  for (let i = 0; i < 32; i++) { const a = i / 32 * 6.283, l = i % 4 ? 6 : 12; x.lineWidth = i % 4 ? 1.5 : 3; x.beginPath(); x.moveTo(300 + Math.sin(a) * 104, 330 - Math.cos(a) * 104); x.lineTo(300 + Math.sin(a) * (104 - l), 330 - Math.cos(a) * (104 - l)); x.stroke(); }
+  const star = (a, len, w, col) => { x.fillStyle = col; x.beginPath(); x.moveTo(300 + Math.sin(a) * len, 330 - Math.cos(a) * len); x.lineTo(300 + Math.sin(a + 1.57) * w, 330 - Math.cos(a + 1.57) * w); x.lineTo(300, 330); x.lineTo(300 + Math.sin(a - 1.57) * w, 330 - Math.cos(a - 1.57) * w); x.closePath(); x.fill(); };
+  for (let i = 0; i < 4; i++) star(i * 1.571 + .785, 58, 12, PAL.brass[3]);
+  for (let i = 0; i < 4; i++) star(i * 1.571, 86, 16, i % 2 ? '#2f4a66' : '#1f3550');
+  x.fillStyle = '#3a2e1f'; x.textAlign = 'center'; x.font = '700 22px Georgia, serif'; [['N', 0], ['E', 1.571], ['S', 3.142], ['W', 4.712]].forEach(([t, a]) => x.fillText(t, 300 + Math.sin(a) * 74, 338 - Math.cos(a) * 74 + (a ? 0 : 0)));
+  x.save(); x.translate(300, 330); x.rotate(.18);
+  x.fillStyle = '#c8302a'; x.beginPath(); x.moveTo(0, -78); x.lineTo(9, 0); x.lineTo(-9, 0); x.fill();
+  x.fillStyle = '#d9dee3'; x.beginPath(); x.moveTo(0, 78); x.lineTo(9, 0); x.lineTo(-9, 0); x.fill(); x.restore();
+  gem(x, 300, 330, 9, '#e3b54f');
+  x.strokeStyle = '#ffffff88'; x.lineWidth = 8; x.beginPath(); x.arc(300, 330, 112, 3.7, 4.5); x.stroke();
+}
+function drawGoblet(x) {
+  x.fillStyle = grad(x, 190, 0, 410, 0, PAL.gold);
+  x.beginPath(); x.moveTo(186, 150); x.lineTo(414, 150); x.bezierCurveTo(414, 260, 380, 318, 300, 326); x.bezierCurveTo(220, 318, 186, 260, 186, 150); x.fill();
+  x.fillStyle = '#5a3a0c'; x.beginPath(); x.ellipse(300, 150, 114, 20, 0, 0, 7); x.fill();
+  x.strokeStyle = grad(x, 186, 0, 414, 0, PAL.gold); x.lineWidth = 8; x.beginPath(); x.ellipse(300, 150, 114, 20, 0, 0, 7); x.stroke();
+  x.fillStyle = grad(x, 190, 0, 410, 0, ['#8a5a12', '#d9a336', '#f6d36b', '#d9a336', '#8a5a12']); x.beginPath(); x.moveTo(194, 200); x.quadraticCurveTo(300, 222, 406, 200); x.lineTo(402, 232); x.quadraticCurveTo(300, 254, 198, 232); x.fill();
+  [[222, 214, '#e0283c'], [262, 224, '#18b36b'], [300, 228, '#2f6bff'], [338, 224, '#18b36b'], [378, 214, '#e0283c']].forEach(([gx0, gy0, c]) => gem(x, gx0, gy0, 10, c));
+  x.fillStyle = grad(x, 280, 0, 320, 0, PAL.gold); x.fillRect(286, 322, 28, 104);
+  x.fillStyle = grad(x, 262, 0, 338, 0, PAL.gold); x.beginPath(); x.ellipse(300, 368, 30, 18, 0, 0, 7); x.fill(); gem(x, 300, 368, 9, '#c08bff');
+  x.fillStyle = grad(x, 190, 0, 410, 0, PAL.gold); x.beginPath(); x.moveTo(290, 420); x.quadraticCurveTo(220, 436, 196, 456); x.lineTo(404, 456); x.quadraticCurveTo(380, 436, 310, 420); x.fill();
+  x.beginPath(); x.ellipse(300, 458, 104, 16, 0, 0, 7); x.fill();
+  x.strokeStyle = '#ffffff77'; x.lineWidth = 7; x.beginPath(); x.moveTo(214, 180); x.quadraticCurveTo(212, 260, 260, 300); x.stroke();
+}
 const DETAILS = {
   watch: { text: "Engraved on the face: 'To E., come home safe. M.'", draw: x => { x.fillStyle = '#5a4220'; x.textAlign = 'center'; x.font = 'italic 600 14px Georgia, serif'; x.fillText('To E., come home safe', 300, 362); x.fillText('M.', 300, 379); } },
   dagger: { text: "Maker's mark: a tiny anchor, the sign of the Harbour Forge.", draw: x => rot(x, -.6, () => { x.strokeStyle = '#3d454e'; x.lineWidth = 2.4; x.lineCap = 'round'; x.beginPath(); x.moveTo(268, 290); x.lineTo(268, 310); x.moveTo(262, 294); x.lineTo(274, 294); x.moveTo(259, 303); x.quadraticCurveTo(268, 316, 277, 303); x.stroke(); x.beginPath(); x.arc(268, 287, 3, 0, 7); x.stroke(); }) },
+  compass: { text: "Scratched under the needle: the sloop's name, 'Kestrel'.", draw: x => { x.fillStyle = '#5a4220'; x.textAlign = 'center'; x.font = 'italic 700 13px Georgia, serif'; x.fillText('Kestrel', 300, 372); } },
+  goblet: { text: "Engraved under the rim: the crew's pact, 'Share alike'.", draw: x => { x.fillStyle = '#6b4510'; x.textAlign = 'center'; x.font = '700 11px Georgia, serif'; x.fillText('· SHARE · ALIKE ·', 300, 186); } },
   crown: { text: "Inscribed on the band: 'Regina Maris', queen of the sea.", draw: x => { x.fillStyle = '#6b4510'; x.textAlign = 'center'; x.font = '700 10px Georgia, serif'; x.fillText('· REGINA · MARIS ·', 300, 391); } }
 };
 const ITEMS = [
@@ -1086,7 +1348,11 @@ const ITEMS = [
   { id: 'spyglass', name: 'Brass spyglass', rar: 'Rare', val: 96, draw: drawSpyglass, story: "The lookout's glass. The lens still catches the light." },
   { id: 'watch', name: "Captain's pocket watch", rar: 'Epic', val: 260, draw: drawWatch, story: 'Stopped at 4:12, the hour the brig went down.' },
   { id: 'dagger', name: 'Jewelled dagger', rar: 'Epic', val: 310, draw: drawDagger, story: 'A gift from a trader in the southern seas, never used in anger.' },
-  { id: 'crown', name: "The figurehead's crown", rar: 'Legendary', val: 1200, draw: drawCrown, story: "Worn by the carved queen at the brig's prow." }
+  { id: 'crown', name: "The figurehead's crown", rar: 'Legendary', val: 1200, draw: drawCrown, story: "Worn by the carved queen at the brig's prow." },
+  { id: 'doubloon', name: 'Gold doubloons', rar: 'Common', val: 45, draw: drawDoubloon, story: "Two coins the sea fused together, from the crew's shared purse." },
+  { id: 'horn', name: 'Powder horn', rar: 'Rare', val: 140, draw: drawHorn, story: 'Carved from an ox horn and capped in brass to keep the powder dry.' },
+  { id: 'compass', name: "Captain's brass compass", rar: 'Epic', val: 450, draw: drawCompass, story: 'It still points true, if a little stubbornly.' },
+  { id: 'goblet', name: 'Jewelled goblet', rar: 'Legendary', val: 1900, draw: drawGoblet, story: 'The captain drank from it the night the Kestrel took a treasure ship.' }
 ];
 ITEMS.forEach(i => { i.val = CFG.itemValue[i.id]; });
 SS.ITEMS = ITEMS;
@@ -1300,7 +1566,7 @@ function finish(quick) {
   if (gotDet) S.details[it.id] = true;
   S.restored++; S.found[it.id] = Math.max(prev, stars);
   SS.addStock({ id: it.id, rar: it.rar, stars, det: !!gotDet, val: value });
-  takeOffBench(cur.q); SS.save();
+  takeOffBench(cur.q); SS.save(); if (!prev && SS.checkMaster) SS.checkMaster();
   $('cbest').textContent = !prev ? 'Added to your collection' : stars > prev ? `New best! Up from ${prev}★` : `Your best: ${prev}★`;
   $('cbest').className = 'best' + (!prev || stars > prev ? ' new' : '');
   const extras = [];
@@ -1347,7 +1613,7 @@ function renderTray() {
   $('trayn').textContent = q.length ? `On the bench: ${q.length}` : 'Bench clear';
   $('lumps').innerHTML = q.map((e, i) => `<button class="lump" data-i="${i}" style="--g:${SS.COL[e.rar]}" aria-current="${i === on}" title="Crusted lump, ${SS.GLINT[e.rar]}" aria-label="Crusted lump, ${SS.GLINT[e.rar]}${i === on ? ', on the mat' : ''}"></button>`).join('');
 }
-function stats() { $('found').textContent = Object.keys(S.found).length; renderTray(); SS.nav(); }
+function stats() { const own = SS.ITEMS.filter(i => Object.keys(S.owned).some(k => SS.siteItems(k).includes(i))); $('found').textContent = own.filter(i => S.found[i.id]).length; $('foundn').textContent = own.length; renderTray(); SS.nav(); }
 function ui(light) {
   stats();
   if (!cur) {
@@ -1574,16 +1840,16 @@ function render() {
   }
   $('cases').innerHTML = h;
   const b = SS.displayBoost();
-  $('boost').textContent = b ? `+${Math.round(b * 1000) / 10}% on every sale` : 'Show a find here to raise every sale';
+  $('boost').textContent = b ? `+${Math.round(b * 1000) / 10}% on every sale${SS.trophyBoost() ? ' (trophies included)' : ''}` : 'Show a find here to raise every sale';
   $('stock').innerHTML = S.stock.length ? S.stock.map(it => spotHTML(it, 'stock')).join('') : '<span class="none">Nothing waiting. Extra restored finds wait here when the shelves are full.</span>';
   $('roomh').textContent = `Back room (${S.stock.length})`;
-  $('sign').firstChild.textContent = S.shopName || 'Your shop';
+  $('sign').firstChild.textContent = S.shopName || 'Your shop'; deskUi();
   const out = !S.shelf.length && !S.stock.length && !cust && SS.screen === 'shop';
   $('soldout').hidden = !out;
   if (out) {
     const a = SS.affordable(), q = S.queue.length;
     $('soh').textContent = visitCoins ? 'Sold out!' : 'Nothing on the shelves';
-    $('sop').textContent = (visitCoins ? `You made ${visitCoins} coins this visit. ` : '') + (q ? `${q} find${q > 1 ? 's' : ''} still wait on the workbench.` : a ? `You can afford ${a} upgrade${a > 1 ? 's' : ''}.` : 'Dive for more treasure to sell.');
+    $('sop').textContent = (visitCoins ? `You made ${visitCoins} coins this visit. ` : '') + (q ? `${q} find${q > 1 ? 's' : ''} still wait on the workbench.` : SS.goalText() || 'Dive for more treasure to sell.');
     $('sogear').textContent = q ? 'To the workbench' : a ? `Upgrades (${a} to buy)` : 'See upgrades';
     $('sogear').dataset.go = q ? 'bench' : 'gear';
   }
@@ -1612,7 +1878,7 @@ function hint() {
   if (!S.shelf.length && !S.stock.length) return S.sold ? 'All sold. Restored finds from your next dive land on these shelves.' : 'Nothing to sell yet. Restore finds at the workbench and they come here.';
   if (!S.shelf.length) return 'Put something on a shelf so customers have something to buy.';
   if (!S.display.length && S.sold >= 1) return 'Tap a find to move it into the display case: it raises the price of every other sale.';
-  return 'Customers come in while you have items on the shelves. Tap a find to move it.';
+  return S.sold ? `Next goal: ${SS.goalText()}` : 'Customers come in while you have items on the shelves. Tap a find to move it.';
 }
 const autoPrice = it => Math.max(1, Math.round(priceFor(it) * (1 - C.autoSellCut)));
 const sellable = () => [...S.shelf, ...S.stock].filter(it => !(cust && cust.uid === it.uid));
@@ -1691,7 +1957,7 @@ function dealText(say) {
   $('dacc').textContent = `Accept ${cust.offer}`;
   $('dask').hidden = !left; $('dcnt').hidden = !left;
   if (left) {
-    const r = $('drange'); r.min = lo; r.max = hi; r.value = Math.min(hi, Math.max(lo, Math.round(cust.base * 1.1)));
+    const r = $('drange'); r.min = lo; r.max = hi; r.value = Math.min(hi, Math.max(lo, Math.min(cust.base, Math.round(cust.offer * 1.15))));
     $('dout').textContent = r.value; $('dcnt').textContent = `Counter ${r.value}`;
     $('dleft').textContent = S.sold < 3 && cust.counters === 0 ? 'Tip: customers usually pay a bit more than they offer. Counter a little higher, but push too far and they walk out.' : `${left} counteroffer${left > 1 ? 's' : ''} left. Push too far and they walk out.`;
   }
@@ -1750,6 +2016,56 @@ $('namekeep').onclick = () => {
 };
 $('namein').addEventListener('keydown', e => { if (e.key === 'Enter') $('namekeep').click(); });
 
+/* ---------- collection book, captain's desk, wreck complete ---------- */
+function clue(rar, site) {
+  const bands = SS.siteCfg(site).bands || C.bands, ZONES = bands.map(b => b.name.toLowerCase().replace('deep ', ''));
+  const i = ['Common', 'Rare', 'Epic', 'Legendary'].indexOf(rar), where = bands.map((b, k) => [k, b.odds[i]]).filter(x => x[1] > 0);
+  const best = where.reduce((a, b) => b[1] > a[1] ? b : a);
+  if (where.length === bands.length) return 'Turns up anywhere on the site.';
+  return `Only found in the ${where.map(x => ZONES[x[0]]).join(', ').replace(/, ([^,]*)$/, ' and $1')}, most often in the ${ZONES[best[0]]}.`;
+}
+function openBook() {
+  const n = SS.ITEMS.filter(it => S.found[it.id]).length;
+  $('booksub').textContent = `${n} of ${SS.ITEMS.length} finds restored across every wreck. Restore all of a wreck's finds to win its trophy for your shop.`;
+  $('bgrid').innerHTML = Object.entries(C.sites).map(([k, st]) => {
+    const its = SS.siteItems(k), m = its.filter(it => S.found[it.id]).length, own = S.owned[k], won = S[st.flag], pct = Math.round(st.boost * 100);
+    const head = `<h3 class="bsite">${st.name}<small>${!own ? `Not yours yet. Buy it in Upgrades for ${st.cost.toLocaleString()} coins. Trophy: ${st.reward} (+${pct}% on every sale).` : won ? `Master of this wreck: ${st.reward} stands in your shop (+${pct}% on every sale).` : `${m} of ${its.length} found. Restore them all to win ${st.reward} (+${pct}% on every sale).`}</small></h3>`;
+    return head + its.map(it => {
+      const f = S.found[it.id];
+      return f ? `<div class="bent"><img src="${SS.thumb(it.id)}" alt=""><div><b>${it.name}</b><span style="color:${SS.COL[it.rar]}">${it.rar}</span><span class="bst" aria-label="Best ${f} of 5 stars">${stars(f)}</span>${S.details[it.id] ? '<span>Hidden detail found</span>' : ''}</div></div>`
+               : `<div class="bent miss"><img src="${SS.thumb(it.id)}" alt=""><div><b>Not found yet</b><span style="color:${SS.COL[it.rar]}">${it.rar}</span><span>${clue(it.rar, k)}</span></div></div>`;
+    }).join('');
+  }).join('');
+  $('book').classList.add('on'); $('bookx').focus();
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-book]')) { SS.ac(); openBook(); } });
+$('bookx').onclick = () => $('book').classList.remove('on');
+$('book').addEventListener('click', e => { if (e.target.id === 'book') $('book').classList.remove('on'); });
+function deskUi() {
+  const bi = SS.siteItems('brig'), n = bi.filter(it => S.found[it.id]).length, d = $('desk');
+  d.classList.toggle('won', S.desk);
+  d.innerHTML = S.desk ? '<span class="deskart"></span>' : `Captain's desk<br>Restore all Merchant Brig finds (${n}/${bi.length})`;
+  d.setAttribute('aria-label', S.desk ? "The captain's carved desk: +10% on every sale. Open the collection book." : `Empty spot for the captain's desk: ${n} of ${bi.length} finds restored. Open the collection book.`);
+  const si = SS.siteItems('sloop'), m = si.filter(it => S.found[it.id]).length, w = $('wheel');
+  w.hidden = !S.owned.sloop; w.classList.toggle('won', S.wheel);
+  w.innerHTML = S.wheel ? '<span class="wheelart"></span>' : `Ship's wheel<br>${m}/${si.length}`;
+  w.setAttribute('aria-label', S.wheel ? "The sloop's wheel: +8% on every sale. Open the collection book." : `Empty spot for the sloop's wheel: ${m} of ${si.length} Pirate Sloop finds restored. Open the collection book.`);
+  $('signsub').textContent = S.desk && S.wheel ? 'Master of two wrecks' : S.wheel ? 'Master of the Pirate Sloop' : S.desk ? 'Master of the Merchant Brig' : 'Seafront curios, freshly salvaged';
+}
+const MASTER = {
+  brig: ['Master of the Merchant Brig', 'deskart', "You restored every find from the Merchant Brig. The captain's carved desk now stands in your shop and adds +10% to every sale."],
+  sloop: ['Master of the Pirate Sloop', 'wheelart', "You restored every find from the Pirate Sloop. The sloop's wheel now hangs in your shop and adds +8% to every sale."]
+};
+SS.checkMaster = () => {
+  const k = Object.keys(C.sites).find(k => S.owned[k] && !S[C.sites[k].flag] && SS.siteItems(k).every(it => S.found[it.id]));
+  if (!k) return;
+  S[C.sites[k].flag] = true; SS.save();
+  const [h, art, p] = MASTER[k] || MASTER.brig;
+  $('masterh').textContent = h; $('masterart').className = art + ' big-desk'; $('masterp').textContent = p + (k === 'brig' && !S.owned.sloop ? ' Next: the Pirate Sloop, in Upgrades.' : '');
+  setTimeout(() => { $('master').classList.add('on'); ching(); setTimeout(ching, 350); }, 1600);
+};
+$('masterx').addEventListener('click', () => $('master').classList.remove('on'));
+
 /* ---------- loop: customers only come while the shop is open on screen ---------- */
 function tick(now) {
   const dt = Math.min(.1, (now - (lastT || now)) / 1000); lastT = now;
@@ -1772,7 +2088,8 @@ const TOOLN = C.tools.map(t => t.name);
 function eff(u, l) {
   const v = u.vals[l];
   switch (u.key) {
-    case 'tank': return `${v} s of air`;
+    case 'tank': return `${v} s of air, safe to ${u.depth[l]} m`;
+    case 'lamp': return ['Dim lamp', 'Bright lamp', 'Floodlight'][l];
     case 'bag': return `${v} slots`;
     case 'fins': return `${Math.round(v * 100)}% speed`;
     case 'line': return `${v}% crumble`;
@@ -1799,12 +2116,26 @@ function render() {
     return `<div class="uc"><h3>${s.name}<span style="font-size:14px;color:var(--soft)">${have ? `Ready: ${have}` : ''}</span></h3><div class="what">${s.what}</div>
       <div class="buy"><button class="btn gold" data-sup="${k}" ${p > S.coins || have >= 3 ? 'disabled' : ''}>Buy · ${p.toLocaleString()}</button><span class="what">${have >= 3 ? 'Carrying the most you can' : 'Used up on your next dive'}</span></div></div>`;
   }).join('');
+  $('sitegrid').innerHTML = Object.entries(C.sites).map(([k, st]) => {
+    const own = S.owned[k], here = S.site === k, its = SS.siteItems(k), n = its.filter(i => S.found[i.id]).length;
+    const what = own ? `${st.blurb} ${n} of ${its.length} finds restored.` : `${st.blurb} ${its.length} finds of its own. Best with a ${st.recTank} s tank.`;
+    const buy = !own ? `<button class="btn gold" data-site="${k}" ${st.cost > S.coins ? 'disabled' : ''}>Buy · ${st.cost.toLocaleString()}</button><span class="prog" aria-hidden="true"><i style="width:${Math.min(100, S.coins / st.cost * 100)}%"></i></span>`
+      : `<button class="btn gold" data-divehere="${k}">${here ? 'Dive' : 'Dive here'}</button>${here ? '<span class="cur">Current site</span>' : ''}`;
+    return `<div class="uc site s-${k}${own ? '' : ' soon'}" id="site-${k}"><div class="dot"></div><div style="flex:1;min-width:0"><b>${st.name}</b><div class="what">${what}</div><div class="buy">${buy}</div></div></div>`;
+  }).join('');
   const a = SS.affordable(); $('gsub').textContent = a ? `${a} you can buy now` : 'sell more finds to afford the next one';
   SS.nav();
 }
 $('gwrap').addEventListener('click', e => {
-  const b = e.target.closest('[data-buy]'), s = e.target.closest('[data-sup]');
-  if (b) {
+  const b = e.target.closest('[data-buy]'), s = e.target.closest('[data-sup]'), st = e.target.closest('[data-site]'), dh = e.target.closest('[data-divehere]');
+  if (st) {
+    const k = st.dataset.site, c = C.sites[k].cost; if (S.owned[k] || c > S.coins) return;
+    S.coins -= c; S.owned[k] = true; S.site = k; SS.save();
+    SS.blip(784, .12, .07); SS.blip(1047, .2, .06, .08); SS.blip(1568, .3, .05, .16, 'sine');
+    render(); const el = $('site-' + k); if (el) el.classList.add('flash');
+  } else if (dh) {
+    S.site = dh.dataset.divehere; SS.save(); SS.show('dive');
+  } else if (b) {
     const k = b.dataset.buy, c = SS.nextCost(k); if (c === null || c > S.coins) return;
     S.coins -= c; S.up[k]++; SS.fillShelves(); SS.save();
     SS.blip(784, .12, .07); SS.blip(1047, .2, .06, .08); SS.blip(1568, .3, .05, .16, 'sine');
