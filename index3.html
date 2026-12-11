@@ -27,6 +27,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async onload="window.__cgReady && window.__cgReady()"></script>
 </head>
 <body>
 <style>
@@ -93,7 +94,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
     <button class="qa" id="qa">Quick ascent<small id="qas">10% chance per item to crumble</small></button>
   </div>
   <div class="intro" id="intro" aria-live="polite"></div>
-  <details class="test" id="test">
+  <details class="test" id="test" hidden>
     <summary>Testing</summary>
     <div class="in">
       <div class="odds" id="odds"></div>
@@ -252,7 +253,22 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 #shop,#gear{position:fixed;inset:0;display:none;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg)}
 #shop.on,#gear.on{display:grid}
 .scene{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,26%);grid-template-rows:auto minmax(0,1fr) 128px;gap:10px 14px;padding:12px max(14px,2.4vw) 0;
-  background:linear-gradient(#2c4d52 0,#24434a 62%,#6b4426 62%,#7d5130 100%)}
+  --deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 84'%3E %3Cpath d='M20 0v14' stroke='%231b2a2e' stroke-width='2'/%3E %3Ccircle cx='20' cy='15' r='3' fill='none' stroke='%23b78a3c' stroke-width='2'/%3E %3Cpath d='M10 26 L20 18 L30 26z' fill='%238a6326' stroke='%233a2a10' stroke-width='1.5'/%3E %3Crect x='9' y='26' width='22' height='4' rx='1' fill='%23b78a3c' stroke='%233a2a10' stroke-width='1'/%3E %3Crect x='11' y='30' width='18' height='30' rx='3' fill='%23ffd77a' stroke='%233a2a10' stroke-width='1.5'/%3E %3Cellipse cx='20' cy='47' rx='5' ry='8' fill='%23fff6c9'/%3E %3Cpath d='M20 38 q3 5 0 10 q-3 -5 0 -10' fill='%23ff9f3a'/%3E %3Cpath d='M15 30v30M25 30v30' stroke='%238a6326' stroke-width='1.5'/%3E %3Crect x='9' y='60' width='22' height='5' rx='1' fill='%23b78a3c' stroke='%233a2a10' stroke-width='1'/%3E %3Cpath d='M13 65 h14 l-3 5 h-8z' fill='%238a6326' stroke='%233a2a10' stroke-width='1'/%3E%3C/svg%3E") calc(50% - 190px) 0/30px 63px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 84'%3E %3Cpath d='M20 0v14' stroke='%231b2a2e' stroke-width='2'/%3E %3Ccircle cx='20' cy='15' r='3' fill='none' stroke='%23b78a3c' stroke-width='2'/%3E %3Cpath d='M10 26 L20 18 L30 26z' fill='%238a6326' stroke='%233a2a10' stroke-width='1.5'/%3E %3Crect x='9' y='26' width='22' height='4' rx='1' fill='%23b78a3c' stroke='%233a2a10' stroke-width='1'/%3E %3Crect x='11' y='30' width='18' height='30' rx='3' fill='%23ffd77a' stroke='%233a2a10' stroke-width='1.5'/%3E %3Cellipse cx='20' cy='47' rx='5' ry='8' fill='%23fff6c9'/%3E %3Cpath d='M20 38 q3 5 0 10 q-3 -5 0 -10' fill='%23ff9f3a'/%3E %3Cpath d='M15 30v30M25 30v30' stroke='%238a6326' stroke-width='1.5'/%3E %3Crect x='9' y='60' width='22' height='5' rx='1' fill='%23b78a3c' stroke='%233a2a10' stroke-width='1'/%3E %3Cpath d='M13 65 h14 l-3 5 h-8z' fill='%238a6326' stroke='%233a2a10' stroke-width='1'/%3E%3C/svg%3E") calc(50% + 190px) 0/30px 63px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E %3Ccircle cx='40' cy='40' r='37' fill='%23c9963f' stroke='%234a3312' stroke-width='2'/%3E %3Ccircle cx='40' cy='40' r='29' fill='%232b6f86' stroke='%234a3312' stroke-width='2'/%3E %3Cpath d='M11 48 q8 -5 16 0 t16 0 t16 0 t16 0 v20 h-64z' fill='%231d5468'/%3E %3Ccircle cx='40' cy='40' r='28' fill='none' stroke='%238fd7e8' stroke-width='2' opacity='.35'/%3E %3Cpath d='M22 30 q10 -14 24 -10' stroke='%23e6fbff' stroke-width='4' fill='none' stroke-linecap='round' opacity='.55'/%3E %3Cpath d='M44 40 q6 -5 12 0 q-6 5 -12 0z M44 40 l-4 -3 v6z' fill='%230f3b4b' opacity='.7'/%3E %3Cg fill='%23ffe3a0' stroke='%234a3312' stroke-width='1'%3E%3Ccircle cx='40' cy='6' r='2.5'/%3E%3Ccircle cx='40' cy='74' r='2.5'/%3E%3Ccircle cx='6' cy='40' r='2.5'/%3E%3Ccircle cx='74' cy='40' r='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5'/%3E%3Ccircle cx='64' cy='16' r='2.5'/%3E%3Ccircle cx='16' cy='64' r='2.5'/%3E%3Ccircle cx='64' cy='64' r='2.5'/%3E%3C/g%3E%3C/svg%3E") max(12px,calc(50% - 330px)) 6px/62px 62px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 70'%3E %3Cg stroke='%23d8c79a' stroke-width='1.2' fill='none' opacity='.75'%3E %3Cpath d='M4 6 q106 70 212 0'/%3E%3Cpath d='M4 6 q106 50 212 0'/%3E%3Cpath d='M4 6 q106 30 212 0'/%3E %3Cpath d='M30 10 l10 34 M60 16 l6 34 M90 20 l2 30 M120 20 l-2 30 M150 16 l-6 34 M180 10 l-10 34'/%3E %3Cpath d='M30 10 l20 26 M60 16 l18 24 M90 20 l16 22 M130 20 l16 22 M160 14 l18 24'/%3E%3C/g%3E %3Ccircle cx='4' cy='6' r='4' fill='%236b4426'/%3E%3Ccircle cx='216' cy='6' r='4' fill='%236b4426'/%3E %3Cg stroke='%233a2a10' stroke-width='1.2'%3E%3Cellipse cx='62' cy='47' rx='9' ry='6' fill='%23e0663f'/%3E%3Cellipse cx='110' cy='54' rx='9' ry='6' fill='%23f0b84a'/%3E%3Cellipse cx='158' cy='47' rx='9' ry='6' fill='%23e0663f'/%3E%3C/g%3E %3Cpath d='M190 30 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z' fill='%23ff9a6b' stroke='%237a3a20' stroke-width='1.2'/%3E %3Cpath d='M28 40 l9 -3 -2 8z M37 37 q8 4 0 10' fill='%237fc6d4' stroke='%231b4a56' stroke-width='1'/%3E%3C/svg%3E") calc(100% - 24px) 2px/190px 60px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 70'%3E %3Cg fill='none' stroke='%231b3438' stroke-width='5' stroke-linecap='round' opacity='.55'%3E %3Ccircle cx='30' cy='10' r='6'/%3E%3Cpath d='M30 16v46M18 26h24M8 44 q4 18 22 18 q18 0 22 -18'/%3E%3Cpath d='M4 48l4 -6 6 4M56 48l-4 -6 -6 4'/%3E%3C/g%3E%3C/svg%3E") calc(50% + 300px) 8px/44px 52px no-repeat;
+  background:var(--deco),
+    radial-gradient(240px 170px at calc(50% - 190px) 52px,#ffd47a2e,#0000 70%),
+    radial-gradient(240px 170px at calc(50% + 190px) 52px,#ffd47a2e,#0000 70%),
+    radial-gradient(70% 50% at 50% 100%,#ffbf6a22,#0000 70%),
+    linear-gradient(#0000 calc(62% - 12px),#a6743f calc(62% - 12px),#c38d55 calc(62% - 9px),#5b3a1d calc(62% - 8px),#3e2714 62%,#0000 62%),
+    linear-gradient(#0000 44%,#c38d5566 44%,#c38d5566 calc(44% + 4px),#3a5a5e calc(44% + 4px),#33525a calc(62% - 12px),#0000 calc(62% - 12px)),
+    repeating-linear-gradient(90deg,#0000 0 30px,#0000001f 30px 32px) 0 0/100% calc(62% - 12px) no-repeat,
+    repeating-linear-gradient(90deg,#0000 0 118px,#0000001a 118px 120px) 0 0/100% 44% no-repeat,
+    repeating-linear-gradient(#0000 0 24px,#00000033 24px 26px,#ffffff0d 26px 27px) 0 100%/100% 38% no-repeat,
+    repeating-linear-gradient(90deg,#0000 0 210px,#00000029 210px 212px) 0 100%/100% 38% no-repeat,
+    linear-gradient(#2f5257 0,#284a50 44%,#33525a 62%,#7a4d28 62%,#8a5a30 100%)}
 .sign{grid-column:1/-1;justify-self:center;background:linear-gradient(#8a5a2b,#6b4220);border:3px solid #d9a85b;border-radius:10px;padding:4px 20px;font:400 clamp(20px,3.2vw,30px)/1.1 'Lilita One',sans-serif;color:#ffe6b0;text-shadow:0 2px 0 #0007;box-shadow:0 6px 16px #0006;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sign small{display:block;font:600 12px Nunito,sans-serif;color:#f3d9a6;text-shadow:none}
 .shelves{align-self:start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 10px;padding:6px 4px 0}
@@ -277,8 +293,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .case .spot::after{background:linear-gradient(#5d7c88,#3a5560);height:6px;bottom:-6px}
 .floor{grid-column:1/-1;position:relative}
 .door{position:absolute;left:0;bottom:18px;width:64px;height:112px;background:linear-gradient(#3a2614,#24170c);border:4px solid #a77a44;border-bottom:0;border-radius:32px 32px 0 0}
-.door::before{content:'';position:absolute;inset:10px 12px 40px;border-radius:20px 20px 4px 4px;background:linear-gradient(#9fe3ee,#5fb4c6);opacity:.55}
-.counter{position:absolute;right:0;bottom:0;width:min(46%,340px);height:66px;background:linear-gradient(#a06a38,#7a4c25);border-top:8px solid #c8915a;border-radius:6px 6px 0 0;box-shadow:0 -4px 14px #0005}
+.door::before{content:'';position:absolute;inset:10px 12px 40px;border-radius:20px 20px 4px 4px;background:linear-gradient(135deg,#d8f6fb 0 18%,#0000 18%) ,linear-gradient(#9fe3ee,#5fb4c6);opacity:.6;box-shadow:inset 0 0 0 3px #6b4a26}
+.door::after{content:'';position:absolute;right:8px;top:62px;width:8px;height:8px;border-radius:50%;background:#f0b84a;box-shadow:0 0 0 2px #5b3a14}
+.counter{position:absolute;right:0;bottom:0;width:min(46%,340px);height:66px;background:linear-gradient(90deg,#0000 0 12px,#00000024 12px 14px,#0000 14px) 0 10px/68px 46px repeat-x,linear-gradient(#ffd08a1a,#0000 40%),linear-gradient(#a06a38,#7a4c25);border-top:8px solid #c8915a;border-radius:6px 6px 0 0;box-shadow:0 -4px 14px #0005}
 .till{position:absolute;right:16px;top:-34px;width:52px;height:34px;background:#3c4a52;border-radius:6px 6px 0 0;border:2px solid #20292e}
 .till::before{content:'';position:absolute;left:6px;right:6px;top:5px;height:9px;background:#9ff0b8;border-radius:2px;opacity:.7}
 .cust{position:absolute;bottom:14px;left:10px;width:74px;height:120px;transition:left 1.2s cubic-bezier(.4,.1,.3,1);will-change:left}
@@ -322,13 +339,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .modal.on{display:grid}
 .modal .cardin input[type=text]{width:100%;background:#0a2328;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:20px;font-weight:800;text-align:center;margin:4px 0 6px;min-height:48px}
 .modal .err{color:#ff9a7a;font-size:14px;min-height:20px;margin:0 0 8px}
-@media (max-width:720px){.scene{grid-template-columns:minmax(0,1fr) 122px;grid-template-rows:auto minmax(0,1fr) 120px;gap:8px}.shelves{gap:18px 8px}.case .cs{grid-template-columns:1fr 1fr;gap:10px 6px}}
+@media (max-width:720px){.scene{--deco:linear-gradient(#0000,#0000);grid-template-columns:minmax(0,1fr) 122px;grid-template-rows:auto minmax(0,1fr) 120px;gap:8px}.shelves{gap:18px 8px}.case .cs{grid-template-columns:1fr 1fr;gap:10px 6px}}
 @media (max-width:480px){.shelves{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px}.spot .pt{font-size:10px;padding:0 5px}.counter{width:54%}.door{width:52px;height:96px}}
 
 @media (max-width:480px){.scr .brand{display:none}.scr .top{gap:8px}}
 @media (max-height:520px){
   .scr .top{padding:4px 12px;gap:6px 12px}.scr .brand{font-size:20px}.scr .godive{min-height:38px;padding:4px 14px}.scr .pill{padding:2px 10px}
-  .scene{grid-template-rows:auto minmax(0,1fr) 92px;padding-top:6px;gap:4px 12px}
+  .scene{--deco:linear-gradient(#0000,#0000);grid-template-rows:auto minmax(0,1fr) 92px;padding-top:6px;gap:4px 12px}
   .sign{font-size:18px;padding:1px 14px}.sign small{display:none}
   .shelves{gap:14px 8px}.spot{max-height:min(17vh,72px)}.case .spot{max-height:min(12vh,52px)}.case{padding:4px 6px 8px}.case h3{font-size:14px}.case .cs{gap:8px 6px}
   .deal{left:8px;top:6px;bottom:6px;max-height:none;width:min(400px,56%);transform:translateY(20px);padding:8px 12px}
@@ -362,7 +379,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .bent b{display:block;font-size:14px;line-height:1.2}
 .bent span{display:block;font-size:12px;color:var(--soft);line-height:1.3}
 .bent .bst{color:var(--brass);letter-spacing:1px}
-@media (max-height:520px){.desk{left:62px;width:110px;height:56px;bottom:8px;font-size:10px;padding:4px}.wheel{left:180px;width:56px;height:56px;bottom:8px;font-size:9px;padding:4px}}
+@media (max-height:520px){.shelves .spot.locked~.spot.locked,.case .spot.locked~.spot.locked{display:none}.shelves{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.case .boost{font-size:10px;margin-bottom:2px}.desk{left:62px;width:110px;height:56px;bottom:8px;font-size:10px;padding:4px}.wheel{left:180px;width:56px;height:56px;bottom:8px;font-size:9px;padding:4px}}
 /* upgrades */
 .gwrap{overflow-y:auto;padding:14px max(14px,3vw) 24px}
 .gwrap h2{font:400 24px/1.1 'Lilita One',sans-serif;margin:8px 0 10px}
@@ -438,6 +455,14 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
     <div class="btns"><button class="big" id="masterx" data-go="shop">See it in the shop</button></div>
   </div>
 </div>
+<div class="modal scr" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welh">
+  <div class="cardin">
+    <span class="tag" id="weltag" style="background:#9ff0f8">Welcome back</span>
+    <h2 id="welh">Welcome back!</h2>
+    <p class="e" id="welp"></p>
+    <div class="btns"><button class="big" id="welx">Let's dive</button></div>
+  </div>
+</div>
 <div class="modal scr" id="namer" role="dialog" aria-modal="true" aria-labelledby="nameh">
   <div class="cardin">
     <h2 id="nameh">Your first customer!</h2>
@@ -497,6 +522,7 @@ window.CFG = {
   sonarRange: 300,                           // how far a ping reaches
   sonarShow: 1.2,                            // seconds a pinged lump's outline stays visible
   digTime: { Common: 0.8, Rare: 1.2, Epic: 1.7, Legendary: 2.3 }, // seconds to dig a lump out
+  legendaryPity: 16,                         // dives at a site without its legendary before one find is sure to be it
   mapLegendaryChance: 0.15,                  // Treasure Map find: legendary instead of epic
   spareTankBoost: 0.5,                       // Spare tank: +50% air for one dive
 
@@ -505,10 +531,10 @@ window.CFG = {
     brig: {
       name: 'The Merchant Brig', cost: 0, recTank: 90, flag: 'desk', boost: 0.10,
       reward: "the captain's carved desk", blurb: 'A merchant ship in the bay, where your aunt used to dive.',
-      pool: { Common: ['pipe', 'bell'], Rare: ['spoon', 'spyglass'], Epic: ['watch', 'dagger'], Legendary: ['crown'] }
+      pool: { Common: ['pipe', 'buttons', 'tankard', 'bell'], Rare: ['spoon', 'spyglass', 'sextant'], Epic: ['watch', 'dagger'], Legendary: ['crown'] }
     },
     sloop: {
-      name: 'The Pirate Sloop', cost: 2500, recTank: 140, flag: 'wheel', boost: 0.08,
+      name: 'The Pirate Sloop', cost: 2000, recTank: 140, flag: 'wheel', boost: 0.08,
       reward: "the sloop's wheel", blurb: 'A small pirate wreck. Its captain\'s cabin is smashed open, and a current in the gully comes and goes.',
       pool: { Common: ['doubloon'], Rare: ['horn'], Epic: ['compass'], Legendary: ['goblet'] },
       bands: [
@@ -524,8 +550,8 @@ window.CFG = {
   },
 
   /* ---- restore ---- */
-  itemValue: { pipe: 18, bell: 34, spoon: 72, spyglass: 96, watch: 260, dagger: 310, crown: 1200,
-               doubloon: 45, horn: 140, compass: 450, goblet: 1900 },   // second line: Pirate Sloop finds
+  itemValue: { pipe: 18, buttons: 22, tankard: 28, bell: 34, spoon: 72, spyglass: 96, sextant: 118, watch: 260, dagger: 310, crown: 1200,
+               doubloon: 40, horn: 120, compass: 380, goblet: 1500 },   // second line: Pirate Sloop finds
   valueBase: 0.45, valuePerStar: 0.14,       // shop value = base value x (0.45 + 0.14 x stars)
   perfectBonus: 0.20,                        // all barnacles perfect: +20%
   detailBonus: 0.25,                         // hidden detail found: +25%
@@ -539,6 +565,7 @@ window.CFG = {
 
   /* ---- shop ---- */
   customerGap: [1.2, 2.6],                   // seconds between customers
+  shelfBoost: 0.04,                          // each Shop shelves level adds 4% to every sale (a fuller shop draws better customers)
   counterMax: 2,                             // counteroffers per customer
   moods: {                                   // max = the most they will pay, as a share of the item's value
     bargain:   { name: 'Bargain hunter', hint: 'Counts every coin.',            max: [0.85, 1.05], open: [0.60, 0.72], likes: null,   weight: 4 },
@@ -553,16 +580,16 @@ window.CFG = {
 
   /* ---- upgrades: value per level (index 0 = what you start with) and cost to reach each next level ---- */
   upgrades: [
-    { key: 'tank',  name: 'Oxygen tank',   what: 'Longer dives, so you can reach the deep trench.', vals: [90, 115, 140, 170, 200],     unit: ' s of air', cost: [120, 260, 520, 1000], depth: [60, 70, 80, 100, 115] }, // depth = rated metres; abyss starts at 79 m
-    { key: 'bag',   name: 'Dive bag',      what: 'More finds per dive.',                            vals: [4, 6, 8, 10],               unit: ' slots',    cost: [100, 300, 800] },
-    { key: 'fins',  name: 'Fins',          what: 'Swim faster and push through currents.',          vals: [1, 1.18, 1.36],              unit: 'x speed',   cost: [150, 420], current: [1, 0.75, 0.55] },
-    { key: 'lamp',  name: 'Headlamp',      what: 'See further in the dark water below the trench.', vals: [100, 150, 210],             unit: '',          cost: [250, 800] },
-    { key: 'line',  name: 'Padded Lining', what: 'Fewer finds crumble on a quick ascent.',          vals: [10, 8, 6, 4, 2],            unit: '% crumble', cost: [80, 200, 450, 900] },
-    { key: 'radar', name: 'Radar',         what: 'Shifts odds from common finds to rarer ones.',    vals: [0, 1, 2, 3, 4, 5],          unit: ' pt rarer', cost: [200, 380, 700, 1300, 2400] },
-    { key: 'tools', name: 'Restore tools', what: 'Bigger brush, faster polishing, fewer taps.',     vals: [1, 2, 3],                   unit: '',          cost: [180, 700] },
-    { key: 'auto',  name: 'Auto-clean',    what: 'Restores repeat finds for you at 3 stars.',       vals: [0, 1, 2],                   unit: '',          cost: [300, 1000] },
-    { key: 'shelf', name: 'Shop shelves',  what: 'More items on sale at once.',                     vals: [4, 5, 6, 7, 8],             unit: ' shelf spots', cost: [90, 250, 600, 1200] },
-    { key: 'case',  name: 'Display case',  what: 'More display spots and a bigger boost.',          vals: [1, 2, 3, 4],                unit: ' spots',    cost: [200, 500, 1100], boost: [1, 1.15, 1.3, 1.5] }
+    { key: 'tank',  name: 'Oxygen tank',   what: 'Longer dives, so you can reach the deep trench.', vals: [90, 115, 140, 170, 200],     unit: ' s of air', cost: [120, 450, 1400, 4500], depth: [60, 70, 80, 100, 115] }, // depth = rated metres; abyss starts at 79 m
+    { key: 'bag',   name: 'Dive bag',      what: 'More finds per dive.',                            vals: [4, 6, 8, 10],               unit: ' slots',    cost: [100, 700, 3000] },
+    { key: 'fins',  name: 'Fins',          what: 'Swim faster and push through currents.',          vals: [1, 1.18, 1.36],              unit: 'x speed',   cost: [150, 1200], current: [1, 0.75, 0.55] },
+    { key: 'lamp',  name: 'Headlamp',      what: 'See further in the dark water below the trench.', vals: [100, 150, 210],             unit: '',          cost: [350, 2600] },
+    { key: 'line',  name: 'Padded Lining', what: 'Fewer finds crumble on a quick ascent.',          vals: [10, 8, 6, 4, 2],            unit: '% crumble', cost: [50, 350, 1300, 4500] },
+    { key: 'radar', name: 'Radar',         what: 'Shifts odds from common finds to rarer ones.',    vals: [0, 1, 2, 3, 4, 5],          unit: ' pt rarer', cost: [250, 900, 2800, 7000, 15000] },
+    { key: 'tools', name: 'Restore tools', what: 'Bigger brush, faster polishing, fewer taps.',     vals: [1, 2, 3],                   unit: '',          cost: [200, 1800] },
+    { key: 'auto',  name: 'Auto-clean',    what: 'Restores repeat finds for you at 3 stars.',       vals: [0, 1, 2],                   unit: '',          cost: [400, 3500] },
+    { key: 'shelf', name: 'Shop shelves',  what: 'More items on sale. A fuller shop adds 4% to every sale per level.',                     vals: [4, 5, 6, 7, 8],             unit: ' shelf spots', cost: [70, 600, 2400, 7000] },
+    { key: 'case',  name: 'Display case',  what: 'More display spots and a bigger boost.',          vals: [1, 2, 3, 4],                unit: ' spots',    cost: [250, 1300, 6000], boost: [1, 1.15, 1.3, 1.5] }
   ],
   radarSplit: [0.5, 0.35, 0.15],             // where each radar point goes: rare / epic / legendary
 
@@ -571,6 +598,8 @@ window.CFG = {
     map:  { name: 'Treasure Map', what: 'Next dive has an epic-or-better find at a marked spot.', dives: 3, min: 300 },
     tank: { name: 'Spare tank',   what: '+50% air on your next dive.',                            dives: 1, min: 60 }
   },
+  unfoundBias: 0.5,                          // a find of a rarity you are missing: half the time it is one you have not found yet
+  storm: { finds: 3, welcomeAfterHours: 1 }, // overnight storm: finds in the cluster; show the welcome-back card after this long away
   earnWindow: 5                              // dives averaged for "current earnings"
 };
 </script>
@@ -586,7 +615,7 @@ window.SS = (() => {
     up: Object.fromEntries(C.upgrades.map(u => [u.key, 0])),
     stock: [], shelf: [], display: [], shopName: '', sold: 0, earned: 0, earnLog: [], earnSince: 0,
     supplies: { map: 0, tank: 0 }, autoOn: true, uid: 1, desk: false,
-    wheel: false, site: 'brig', owned: { brig: true }, sloopSeen: false
+    wheel: false, site: 'brig', owned: { brig: true }, sloopSeen: false, legDry: {}, stormDay: '', storm: { site: '' }, lastSeen: 0
   });
   const S = fresh();
   const okItem = q => q && allIds(q.rar).includes(q.id);
@@ -607,7 +636,7 @@ window.SS = (() => {
     DEALER: C.dealer,
     GLINT: { Common: 'dull', Rare: 'blue glint', Epic: 'violet glint', Legendary: 'golden glint' },
     COL: { Common: '#c3ccd3', Rare: '#4fb3ff', Epic: '#c08bff', Legendary: '#ffc93c' },
-    pickId: r => { const pl = SS.siteCfg().pool, p = pl[r] || pl.Common; return p[Math.floor(Math.random() * p.length)]; },
+    pickId: r => { const pl = SS.siteCfg().pool, p = pl[r] || pl.Common, nu = p.filter(id => !S.found[id] && !S.queue.some(q => q.id === id)); const from = nu.length && Math.random() < C.unfoundBias ? nu : p; return from[Math.floor(Math.random() * from.length)]; },
     siteCfg: k => C.sites[k || S.site] || C.sites.brig,
     siteItems: k => { const ids = Object.values(SS.siteCfg(k).pool).flat(); return (SS.ITEMS || []).filter(i => ids.includes(i.id)); },
     trophyBoost: () => Object.values(C.sites).reduce((t, st) => t + (S[st.flag] ? st.boost : 0), 0),
@@ -636,12 +665,12 @@ window.SS = (() => {
     supplyPrice(k) { const s = C.supplies[k]; return Math.max(s.min, Math.round(SS.avgEarn() * s.dives / 5) * 5); },
     /* shop value of a restored item, before display boost and haggling */
     itemValue(id, stars, perf, det) { return Math.round(C.itemValue[id] * (C.valueBase + C.valuePerStar * stars) * (1 + (perf || 0)) * (det ? 1 + C.detailBonus : 1)); },
-    displayBoost() { const m = SS.U('case').boost[Math.min(SS.lvl('case'), 3)]; return S.display.reduce((t, it) => t + C.displayBoost[it.rar], 0) * m + SS.trophyBoost(); },
+    displayBoost() { const m = SS.U('case').boost[Math.min(SS.lvl('case'), 3)]; return S.display.reduce((t, it) => t + C.displayBoost[it.rar], 0) * m + SS.trophyBoost() + C.shelfBoost * SS.lvl('shelf'); },
     /* move restored items from the back room onto free shelf spots */
     fillShelves() { const n = SS.val('shelf'); while (S.shelf.length < n && S.stock.length) S.shelf.push(S.stock.shift()); },
     addStock(it) { it.uid = S.uid++; S.stock.push(it); SS.fillShelves(); },
-    nextGoal() { let g = null; for (const u of C.upgrades) { const c = SS.nextCost(u.key); if (c !== null && (!g || c < g.cost)) g = { name: u.name, cost: c }; } if (g) g.need = Math.max(0, g.cost - S.coins); return g; },
-    goalText() { const a = SS.affordable(), g = SS.nextGoal(); return a ? `You can afford ${a} upgrade${a > 1 ? 's' : ''}.` : g ? `${g.need} more coins for ${g.name}.` : ''; },
+    nextGoal() { const sl = C.sites.sloop; if (sl && !S.owned.sloop && SS.lvl('tank') >= 2) return { name: sl.name, cost: sl.cost, need: Math.max(0, sl.cost - S.coins) }; let g = null; for (const u of C.upgrades) { const c = SS.nextCost(u.key); if (c !== null && (!g || c < g.cost)) g = { name: u.name, cost: c }; } if (g) g.need = Math.max(0, g.cost - S.coins); return g; },
+    goalText() { const a = SS.affordable(), g = SS.nextGoal(); const big = g && C.sites.sloop && g.name === C.sites.sloop.name && g.need > 0 ? ` ${g.need.toLocaleString()} more coins for ${g.name}.` : ''; return a ? `You can afford ${a} upgrade${a > 1 ? 's' : ''}.${big}` : g ? `${g.need.toLocaleString()} more coins for ${g.name}.` : ''; },
     affordable() { return C.upgrades.filter(u => { const c = SS.nextCost(u.key); return c !== null && c <= S.coins; }).length + Object.entries(C.sites).filter(([k, st]) => !S.owned[k] && st.cost <= S.coins).length; },
     /* navigation shared by every screen header */
     nav() {
@@ -730,13 +759,26 @@ function newDive() {
   loadSite();
   const lumps = [], first = SS.S.dives === 0, firstSloop = SITE === 'sloop' && !SS.S.sloopSeen;
   if (firstSloop) SS.S.sloopSeen = true;
-  const place = (x0, x1, n) => { for (let i = 0; i < n; i++) { let x, tries = 0; do { x = rnd(x0, x1); tries++; } while (tries < 30 && lumps.some(l => Math.abs(l.x - x) < CFG.findSpacing)); const y = floorY(x) - 11; lumps.push(mkLump(x, y, rollRarity(bandAt(y)))); } };
+  const place = (x0, x1, n) => { for (let i = 0; i < n; i++) { let x, tries = 0; do { x = rnd(x0, x1); tries++; } while (tries < 30 && (lumps.some(l => Math.abs(l.x - x) < CFG.findSpacing) || CORAL.some(([a, b]) => x > a - 30 && x < b + 30))); const y = floorY(x) - 11; lumps.push(mkLump(x, y, rollRarity(bandAt(y)))); } };
   if (first) { const l = mkLump(300, floorY(300) - 11, 'Rare'); l.starter = true; lumps.push(l); }
   (SC.finds || CFG.finds).forEach(([x0, x1, n]) => place(x0, x1, n));
   if (SS.S.dives > 0) { SS.S.earnLog.push(SS.S.earnSince); SS.S.earnLog = SS.S.earnLog.slice(-20); SS.S.earnSince = 0; }
   const useMap = SS.S.supplies.map > 0, useTank = SS.S.supplies.tank > 0;
   if (useMap) SS.S.supplies.map--; if (useTank) SS.S.supplies.tank--;
   const air = Math.round(SS.val('tank') * (useTank ? 1 + CFG.spareTankBoost : 1));
+  /* bad-luck guard: after CFG.legendaryPity dives at a site without its legendary found or seen, one find within the tank's depth turns golden */
+  const legId = (SC.pool.Legendary || [])[0], dry = SS.S.legDry || (SS.S.legDry = {});
+  if (legId && !SS.S.found[legId] && !SS.S.queue.some(q => q.id === legId) && (dry[SITE] || 0) >= CFG.legendaryPity) {
+    const ok = lumps.filter(l => !l.starter && (l.y - SURF) / 20 <= SS.U('tank').depth[SS.lvl('tank')]).sort((a, b) => b.y - a.y)[0];
+    if (ok) ok.rar = 'Legendary';
+  }
+  /* overnight storm: a fresh cluster of better finds, marked on the sonar, once a day */
+  let stormHere = false;
+  if (SS.S.storm && SS.S.storm.site === SITE) {
+    const spot = (SC.mapSpots || CFG.mapSpots).filter(m => SS.val('tank') >= m.tank).pop(), cx0 = rnd(...spot.x), best = BANDS[BANDS.length - 1];
+    for (let i = 0; i < CFG.storm.finds; i++) { let x = clamp(cx0 + (i - 1) * 130 + rnd(-20, 20), 300, WW - 60); for (let k = 0; k < 6 && CORAL.some(([a, b]) => x > a - 30 && x < b + 30); k++) x = clamp(x + 70, 300, WW - 60); const l = mkLump(x, floorY(x) - 11, rollRarity(best)); l.storm = true; lumps.push(l); }
+    SS.S.storm = { site: '' }; stormHere = true;
+  }
   if (useMap) {
     const spot = (SC.mapSpots || CFG.mapSpots).filter(m => SS.val('tank') >= m.tank).pop(), x = rnd(...spot.x), r = Math.random() < CFG.mapLegendaryChance ? 'Legendary' : 'Epic';
     const l = mkLump(x, floorY(x) - 11, r); l.map = true; lumps.push(l);
@@ -752,6 +794,7 @@ function newDive() {
   const intro = $('intro');
   if (first) { intro.textContent = "Your aunt left you her boat and a shabby little shop on the seafront. Time to see what's down there."; intro.classList.add('on'); }
   else if (firstSloop) { intro.textContent = "The Pirate Sloop. Treasure lies past the gully, where a current comes and goes: wait for it to go calm, then swim through."; intro.classList.add('on'); }
+  else if (stormHere) { intro.textContent = `Storm finds: last night's storm uncovered ${CFG.storm.finds} finds. They are marked on your sonar.`; intro.classList.add('on'); }
   else if (useMap || useTank) { intro.textContent = [useMap ? 'Treasure Map: an epic-or-better find is marked on your sonar.' : '', useTank ? 'Spare tank: +50% air this dive.' : ''].join(' ').trim(); intro.classList.add('on'); }
   else intro.classList.remove('on');
 }
@@ -825,6 +868,7 @@ function endDive(kind) {
   G.end = kind;
   const kept = G.bag.filter(i => !i.gone);
   SS.S.queue.push(...kept.map(i => ({ id: i.id, rar: i.rar })));
+  { const dry = SS.S.legDry || (SS.S.legDry = {}); dry[SITE] = kept.some(i => i.rar === 'Legendary') ? 0 : (dry[SITE] || 0) + 1; }
   SS.S.dives++; SS.save();
   setTimeout(summary, kind === 'boat' ? 300 : 900);
 }
@@ -876,6 +920,7 @@ $('slots').addEventListener('click', e => { const b = e.target.closest('.slot.fu
 $('qa').onclick = () => { audio(); endDive('quick'); };
 $('again').onclick = () => { audio(); newDive(); };
 $('tobench').onclick = () => { audio(); };
+$('test').hidden = !/[?&]test\b/.test(location.search);
 $('re').onclick = () => { audio(); $('test').open = false; newDive(); };
 $('tcoins').onclick = () => { SS.S.coins += 1000; SS.save(); $('tcoins').textContent = `+1,000 coins (now ${SS.S.coins.toLocaleString()})`; };
 $('wipe').onclick = () => { SS.wipe(); $('test').open = false; newDive(); };
@@ -1019,11 +1064,26 @@ function draw(now, dt) {
   cx.save(); cx.globalAlpha = .07; cx.fillStyle = '#e8fbff';
   for (let i = 0; i < 14; i++) { const x = i * 190 + Math.sin(now / 3000 + i) * 30; cx.beginPath(); cx.moveTo(x, SURF); cx.lineTo(x + 70, SURF); cx.lineTo(x + 260, 820); cx.lineTo(x + 150, 820); cx.fill(); }
   cx.restore();
+  // distant fish schools drifting across mid-water (decoration only)
+  { const x0 = camX - 80, x1 = camX + vw + 80;
+    for (let k = 0; k < 5; k++) {
+      const dir = k % 2 ? -1 : 1, span = WW + 600, sp = 22 + k * 6, hx = ((now / 1000 * sp * dir + k * 977) % span + span) % span - 300, hy = SURF + 160 + k * 150 + Math.sin(now / 2600 + k) * 30;
+      if (hx < x0 - 200 || hx > x1 + 200) continue;
+      cx.fillStyle = SITE === 'sloop' ? ['#f7c35f', '#ff9f80', '#9fe6e0'][k % 3] : ['#bfe9f5', '#f0d27a', '#9fd8c8'][k % 3]; cx.globalAlpha = .45 - k * .05;
+      for (let i = 0; i < 9; i++) { const fx = hx - dir * ((i * 37) % 120) , fy = hy + ((i * 53) % 60) - 30 + Math.sin(now / 400 + i) * 4, w = 7 + (i % 3);
+        cx.beginPath(); cx.ellipse(fx, fy, w, w * .42, 0, 0, 7); cx.moveTo(fx - dir * w * .8, fy); cx.lineTo(fx - dir * w * 1.6, fy - w * .45); cx.lineTo(fx - dir * w * 1.6, fy + w * .45); cx.fill(); }
+    }
+    cx.globalAlpha = 1; }
   cx.fillStyle = '#0d3347'; cx.globalAlpha = .55; cx.beginPath(); cx.moveTo(0, WH);
   for (let x = 0; x <= WW; x += 60) cx.lineTo(x, floorY(x) - 90 - 60 * Math.sin(x / 210)); cx.lineTo(WW, WH); cx.fill(); cx.globalAlpha = 1;
   const sand = cx.createLinearGradient(0, 500, 0, WH); const SAND = SITE === 'sloop' ? ['#d9b98e', '#8f6c58', '#33262a'] : ['#c9b07a', '#8a7650', '#3d3424']; SAND.forEach((c, i) => sand.addColorStop(i / 2, c));
   cx.fillStyle = sand; cx.beginPath(); cx.moveTo(0, WH); for (let x = 0; x <= WW; x += 12) cx.lineTo(x, floorY(x)); cx.lineTo(WW, WH); cx.fill();
   cx.fillStyle = '#00000022'; for (let x = 30; x < WW; x += 97) { cx.beginPath(); cx.ellipse(x, floorY(x) + 18, 26, 8, 0, 0, 7); cx.fill(); }
+  // seabed odds and ends: pebbles, shells and starfish (decoration only)
+  for (let x = 70; x < WW; x += 131) { if (x < camX - 40 || x > camX + vw + 40) continue; const y = floorY(x) + 6, t = (x * 7) % 5;
+    if (t < 2) { cx.fillStyle = '#6d6a5c'; cx.beginPath(); cx.ellipse(x, y, 9, 5, 0, 0, 7); cx.ellipse(x + 11, y + 2, 6, 4, 0, 0, 7); cx.fill(); cx.fillStyle = '#ffffff22'; cx.beginPath(); cx.ellipse(x - 2, y - 2, 4, 2, 0, 0, 7); cx.fill(); }
+    else if (t < 4) { cx.fillStyle = '#f0dcc4'; cx.beginPath(); cx.moveTo(x - 7, y + 3); cx.quadraticCurveTo(x, y - 10, x + 7, y + 3); cx.closePath(); cx.fill(); cx.strokeStyle = '#b59a7c'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x, y + 3); cx.lineTo(x, y - 4); cx.moveTo(x - 3, y + 3); cx.lineTo(x - 2, y - 3); cx.moveTo(x + 3, y + 3); cx.lineTo(x + 2, y - 3); cx.stroke(); }
+    else { cx.fillStyle = SITE === 'sloop' ? '#ff8fb0' : '#ff9a5a'; cx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? 3 : 8; cx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r * .6); } cx.fill(); } }
   if (SITE === 'sloop') drawSloop(now);
   else {
   // wreck
@@ -1058,7 +1118,18 @@ function draw(now, dt) {
   }
   }
   // kelp and coral
-  for (let x = 40; x < 900; x += 37) { const b = floorY(x), h = 60 + (x * 7 % 50); cx.strokeStyle = x % 3 ? '#2e7d4f' : '#3d9460'; cx.lineWidth = 5; cx.beginPath(); cx.moveTo(x, b); cx.quadraticCurveTo(x + Math.sin(now / 900 + x) * 14, b - h / 2, x + Math.sin(now / 700 + x) * 18, b - h); cx.stroke(); }
+  cx.lineCap = 'round';
+  for (let x = 40; x < WW; x += x < 900 ? 37 : 83) { if (x < camX - 60 || x > camX + vw + 60 || CORAL.some(([a, b]) => x > a - 10 && x < b + 10) || (SITE === 'sloop' ? x > 1180 && x < 1820 : x > 960 && x < 1680)) continue;
+    const b = floorY(x), h = 60 + (x * 7 % 50) + (x < 900 ? 0 : x * 13 % 70), sx = Math.sin(now / 900 + x) * 14, tx = Math.sin(now / 700 + x) * 18, col = SITE === 'sloop' ? (x % 3 ? '#3b8a5a' : '#6a9a3a') : (x % 3 ? '#2e7d4f' : '#3d9460');
+    cx.strokeStyle = col; cx.lineWidth = 5; cx.beginPath(); cx.moveTo(x, b); cx.quadraticCurveTo(x + sx, b - h / 2, x + tx, b - h); cx.stroke();
+    cx.fillStyle = col; for (let k = 1; k < 4; k++) { const t = k / 4, px = x + 2 * (1 - t) * t * sx + t * t * tx, py = b - h * t, s = k % 2 ? 1 : -1; cx.beginPath(); cx.ellipse(px + s * 7, py, 8, 3, s * .5 + Math.sin(now / 600 + x + k) * .2, 0, 7); cx.fill(); }
+    cx.fillStyle = '#e9d36a'; cx.beginPath(); cx.arc(x + tx, b - h, 3, 0, 7); cx.fill(); }
+  cx.lineCap = 'butt';
+  // bubble streams from the seabed
+  cx.strokeStyle = '#e8fbff'; cx.lineWidth = 1.2;
+  for (let v = 0; v < 6; v++) { const vx = 520 + v * ((WW - 900) / 5), vb = floorY(vx) - 4; if (vx < camX - 40 || vx > camX + vw + 40) continue;
+    for (let i = 0; i < 6; i++) { const ph = ((now / 1000 * .22 + i / 6 + v * .37) % 1), y = vb - ph * 420, x = vx + Math.sin(ph * 12 + v) * 6; cx.globalAlpha = .45 * (1 - ph); cx.beginPath(); cx.arc(x, y, 2 + ph * 3, 0, 7); cx.stroke(); } }
+  cx.globalAlpha = 1;
   for (const [a, b] of CORAL) for (let x = a; x < b; x += 11) { const y = floorY(x); cx.fillStyle = SITE === 'sloop' ? (x % 22 ? '#e0588f' : '#ffa0c0') : (x % 22 ? '#ff6b57' : '#ff9a5a'); cx.beginPath(); cx.moveTo(x - 6, y + 2); cx.lineTo(x, y - 24 - (x % 13)); cx.lineTo(x + 6, y + 2); cx.fill(); }
   // currents
   for (const c of CURRENTS) {
@@ -1110,6 +1181,7 @@ function draw(now, dt) {
         cx.fillStyle = SS.COL[l.rar]; cx.globalAlpha = k; cx.beginPath(); cx.moveTo(gx, gy - s * 1.8); cx.lineTo(gx + s * .35, gy); cx.lineTo(gx, gy + s * 1.8); cx.lineTo(gx - s * .35, gy); cx.closePath(); cx.moveTo(gx - s * 1.8, gy); cx.lineTo(gx, gy + s * .35); cx.lineTo(gx + s * 1.8, gy); cx.lineTo(gx, gy - s * .35); cx.fill(); cx.globalAlpha = 1; }
       const m = (now - l.mark) / 1000; if (m < CFG.sonarShow && lv < .6) { cx.save(); cx.strokeStyle = '#9ff0f8'; cx.globalAlpha = (1 - m / CFG.sonarShow) * .9; cx.lineWidth = 2.5; cx.shadowColor = '#9ff0f8'; cx.shadowBlur = 8; lumpPath(l); cx.stroke(); cx.restore(); }
       if (l.map) { const pu = 1 + Math.sin(now / 250) * .15; cx.strokeStyle = '#ffc93c'; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(l.x - 12 * pu, l.y - 44 - 12 * pu); cx.lineTo(l.x + 12 * pu, l.y - 44 + 12 * pu); cx.moveTo(l.x + 12 * pu, l.y - 44 - 12 * pu); cx.lineTo(l.x - 12 * pu, l.y - 44 + 12 * pu); cx.stroke(); }
+      if (l.storm) { const pu = 1 + Math.sin(now / 250) * .15; cx.strokeStyle = '#9ff0f8'; cx.lineWidth = 4; cx.beginPath(); cx.arc(l.x, l.y - 46, 10 * pu, 0, 7); cx.moveTo(l.x, l.y - 30); cx.lineTo(l.x, l.y - 36); cx.stroke(); }
       if (l.starter) { const b = Math.sin(now / 300) * 5; cx.fillStyle = '#9ff0f8'; cx.beginPath(); cx.moveTo(l.x, l.y - 26 + b); cx.lineTo(l.x - 9, l.y - 40 + b); cx.lineTo(l.x + 9, l.y - 40 + b); cx.fill(); }
     }
     drawDiver(G.x, G.y, G.face, G.kick, G.hurtCD > .8);
@@ -1118,6 +1190,7 @@ function draw(now, dt) {
     if (G.dig) { const d = G.dig, l = d.l; cx.strokeStyle = SS.COL[l.rar]; cx.lineWidth = 5; cx.lineCap = 'round'; cx.beginPath(); cx.arc(l.x, l.y, l.r + 16, -Math.PI / 2, -Math.PI / 2 + 6.283 * Math.min(1, d.t / d.dur)); cx.stroke(); }
     if (G.y < SURF + 140) label(260, SURF + 96, G.bag.length ? 'Ladder: end dive' : 'Ladder');
     if (SC.tide && G.phase === 'dive' && Math.abs(G.x - 2080) < 700) { const on = tideOn(), left = Math.ceil(on ? SC.tide[1] - G.t % SC.tide[0] : SC.tide[0] - G.t % SC.tide[0]); label(2080, clamp(G.y - 90, SURF + 60, floorY(2080) - 40), on ? `Current: strong (calm in ${left})` : `Current: calm, swim through! (${left})`); }
+    { const st = G.lumps.filter(l => l.storm).sort((a, b) => Math.hypot(a.x - G.x, a.y - G.y) - Math.hypot(b.x - G.x, b.y - G.y))[0]; if (st) label(st.x, st.y - 70, 'Storm find'); }
     if (G.usedMap && G.lumps.some(l => l.map)) { const l = G.lumps.find(l => l.map); label(l.x, l.y - 66, 'Treasure Map'); }
   }
   cx.font = '20px "Lilita One", sans-serif'; cx.textAlign = 'center';
@@ -1173,7 +1246,7 @@ function drawSloop(now) {
 }
 /* buried lumps: seen up close, or briefly after a sonar ping finds them */
 function vis(l, now) {
-  if (l.starter || l.map) return 1;
+  if (l.starter || l.map || l.storm) return 1;
   const rng = l.y >= darkY() ? SS.val('lamp') : CFG.seeRange;
   return clamp((rng - Math.hypot(l.x - G.x, l.y - G.y)) / 60, 0, 1);
 }
@@ -1275,6 +1348,48 @@ function drawCrown(x) {
   [[162, 198], [300, 164], [438, 198]].forEach(([px, py]) => gem(x, px, py, 13, '#f4f0e6'));
   gem(x, 226, 300, 8, '#e0283c'); gem(x, 374, 300, 8, '#e0283c');
 }
+/* Merchant Brig finds added for launch */
+function drawButtons(x) {
+  const btn = (cx0, cy0, r, a) => {
+    x.save(); x.translate(cx0, cy0); x.rotate(a);
+    x.fillStyle = grad(x, -r, -r, r, r, PAL.bronze); x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill();
+    x.fillStyle = grad(x, r, r, -r, -r, PAL.bronze); x.beginPath(); x.arc(0, 0, r * .78, 0, 7); x.fill();
+    x.strokeStyle = PAL.bronze[4]; x.lineWidth = r * .06; x.beginPath(); x.arc(0, 0, r * .62, 0, 7); x.stroke();
+    // a little anchor stamped in the middle
+    x.lineCap = 'round'; x.lineWidth = r * .09; x.beginPath(); x.moveTo(0, -r * .42); x.lineTo(0, r * .36); x.moveTo(-r * .22, -r * .2); x.lineTo(r * .22, -r * .2); x.stroke();
+    x.beginPath(); x.arc(0, r * .1, r * .32, .35, Math.PI - .35); x.stroke();
+    x.beginPath(); x.arc(0, -r * .5, r * .09, 0, 7); x.stroke();
+    x.strokeStyle = '#ffffff66'; x.lineWidth = r * .08; x.beginPath(); x.arc(0, 0, r * .9, 3.6, 4.6); x.stroke();
+    x.restore();
+  };
+  btn(210, 235, 112, .3); btn(392, 260, 96, -.5); btn(300, 410, 104, .9);
+}
+function drawTankard(x) {
+  const P = ['#4e565c', '#c9d1d6', '#eef2f4', '#959fa6', '#4b5257'];
+  x.lineWidth = 34; x.lineCap = 'round'; x.strokeStyle = grad(x, 380, 0, 500, 0, P); x.beginPath(); x.moveTo(392, 220); x.bezierCurveTo(500, 220, 500, 390, 392, 392); x.stroke();
+  x.fillStyle = grad(x, 170, 0, 410, 0, P); x.beginPath(); x.moveTo(180, 200); x.lineTo(400, 200); x.lineTo(414, 450); x.quadraticCurveTo(414, 466, 398, 466); x.lineTo(182, 466); x.quadraticCurveTo(166, 466, 166, 450); x.closePath(); x.fill();
+  x.fillStyle = grad(x, 166, 0, 414, 0, ['#3e464b', '#aeb7bd', '#e3e8eb', '#7d878e', '#3e464b']); [236, 410].forEach(y => x.fillRect(172, y, 236, 18));
+  x.fillStyle = grad(x, 160, 0, 420, 0, P); x.beginPath(); x.ellipse(290, 196, 126, 26, 0, 0, 7); x.fill();
+  x.fillStyle = grad(x, 200, 140, 380, 200, P); x.beginPath(); x.ellipse(290, 182, 106, 30, 0, Math.PI, 0); x.fill();
+  x.fillStyle = grad(x, 380, 130, 440, 190, P); x.beginPath(); x.moveTo(390, 186); x.lineTo(436, 140); x.lineTo(452, 152); x.lineTo(408, 196); x.fill();
+  x.strokeStyle = '#ffffff66'; x.lineWidth = 10; x.beginPath(); x.moveTo(200, 270); x.lineTo(204, 400); x.stroke();
+}
+function drawSextant(x) {
+  // frame: a thick brass sector with a scale arc, an index arm, a small telescope and a wooden handle
+  x.fillStyle = grad(x, 150, 120, 450, 480, PAL.brass);
+  x.beginPath(); x.moveTo(300, 110); x.lineTo(150, 420); x.arc(300, 110, 340, Math.PI * .64, Math.PI * .36, true); x.closePath(); x.fill();
+  x.save(); x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000';
+  x.beginPath(); x.moveTo(300, 190); x.lineTo(214, 382); x.arc(300, 110, 278, Math.PI * .62, Math.PI * .38, true); x.closePath(); x.fill(); x.restore();
+  x.fillStyle = grad(x, 220, 300, 380, 420, PAL.brass); x.beginPath(); x.moveTo(300, 150); x.lineTo(300, 400); x.lineTo(270, 400); x.lineTo(286, 150); x.fill();
+  x.strokeStyle = '#6b4a12'; x.lineWidth = 2; for (let i = 0; i <= 30; i++) { const a = Math.PI * (.64 - .28 * i / 30), r1 = 330, r2 = i % 5 ? 320 : 312; x.beginPath(); x.moveTo(300 + Math.cos(a) * r1, 110 + Math.sin(a) * r1); x.lineTo(300 + Math.cos(a) * r2, 110 + Math.sin(a) * r2); x.stroke(); }
+  x.save(); x.translate(300, 110); x.rotate(.12); x.fillStyle = grad(x, -14, 0, 14, 0, PAL.brass); x.fillRect(-12, 0, 24, 340); x.fillStyle = grad(x, -20, 330, 20, 350, PAL.brass); x.fillRect(-22, 326, 44, 24); x.restore();
+  x.fillStyle = grad(x, 0, 230, 0, 270, PAL.brass); x.beginPath(); x.roundRect(318, 228, 130, 40, 12); x.fill();
+  x.fillStyle = '#245468'; x.beginPath(); x.ellipse(448, 248, 8, 18, 0, 0, 7); x.fill();
+  x.fillStyle = '#9fe3ee'; x.fillRect(252, 196, 30, 44); x.strokeStyle = PAL.brass[0]; x.lineWidth = 4; x.strokeRect(252, 196, 30, 44);
+  x.fillStyle = grad(x, 120, 0, 190, 0, ['#3a210f', '#8a5529', '#b0743d', '#6b3f1c', '#3a210f']); x.beginPath(); x.roundRect(118, 210, 58, 150, 24); x.fill();
+  x.strokeStyle = PAL.brass[3]; x.lineWidth = 10; x.beginPath(); x.moveTo(176, 230); x.lineTo(236, 250); x.moveTo(176, 340); x.lineTo(214, 330); x.stroke();
+  gem(x, 300, 110, 16, '#e3b54f');
+}
 /* Pirate Sloop finds */
 function drawDoubloon(x) {
   const coin = (cx0, cy0, r, a) => {
@@ -1344,8 +1459,11 @@ const DETAILS = {
 const ITEMS = [
   { id: 'pipe', name: 'Clay pipe', rar: 'Common', val: 18, draw: drawPipe, story: "A sailor's pipe, the bowl still stained from his last smoke on deck." },
   { id: 'bell', name: "Ship's bell", rar: 'Common', val: 34, draw: drawBell, story: 'Rung every half hour on the Merchant Brig, until the storm.' },
+  { id: 'buttons', name: 'Bronze buttons', rar: 'Common', val: 22, draw: drawButtons, story: "Off a bosun's coat, each stamped with a tiny anchor." },
+  { id: 'tankard', name: 'Pewter tankard', rar: 'Common', val: 28, draw: drawTankard, story: 'The crew drank to fair winds from it every Sunday.' },
   { id: 'spoon', name: 'Silver spoon', rar: 'Rare', val: 72, draw: drawSpoon, story: "From the officers' table, engraved for the captain." },
   { id: 'spyglass', name: 'Brass spyglass', rar: 'Rare', val: 96, draw: drawSpyglass, story: "The lookout's glass. The lens still catches the light." },
+  { id: 'sextant', name: 'Brass sextant', rar: 'Rare', val: 118, draw: drawSextant, story: "The navigator's pride. Its mirror still holds a sliver of sky." },
   { id: 'watch', name: "Captain's pocket watch", rar: 'Epic', val: 260, draw: drawWatch, story: 'Stopped at 4:12, the hour the brig went down.' },
   { id: 'dagger', name: 'Jewelled dagger', rar: 'Epic', val: 310, draw: drawDagger, story: 'A gift from a trader in the southern seas, never used in anger.' },
   { id: 'crown', name: "The figurehead's crown", rar: 'Legendary', val: 1200, draw: drawCrown, story: "Worn by the carved queen at the brig's prow." },
@@ -1840,7 +1958,7 @@ function render() {
   }
   $('cases').innerHTML = h;
   const b = SS.displayBoost();
-  $('boost').textContent = b ? `+${Math.round(b * 1000) / 10}% on every sale${SS.trophyBoost() ? ' (trophies included)' : ''}` : 'Show a find here to raise every sale';
+  $('boost').textContent = b ? `+${Math.round(b * 1000) / 10}% on every sale${SS.trophyBoost() || SS.lvl('shelf') ? ' (all bonuses)' : ''}` : 'Show a find here to raise every sale';
   $('stock').innerHTML = S.stock.length ? S.stock.map(it => spotHTML(it, 'stock')).join('') : '<span class="none">Nothing waiting. Extra restored finds wait here when the shelves are full.</span>';
   $('roomh').textContent = `Back room (${S.stock.length})`;
   $('sign').firstChild.textContent = S.shopName || 'Your shop'; deskUi();
@@ -1908,22 +2026,39 @@ $('acts').addEventListener('click', e => {
 
 /* ---------- customers ---------- */
 const LOOK = {
-  bargain: { coat: '#4f8a5b', skin: '#e2b48c', hat: null, extra: 'bag' },
-  tourist: { coat: '#f0b84a', skin: '#c98d62', hat: '#ff7a59', extra: 'cam' },
-  collector: { coat: '#7a5bb5', skin: '#f0cfae', hat: '#2a2238', extra: 'mono' }
+  bargain: { coats: ['#4f8a5b', '#6f7f3a', '#3f7a7a', '#8a6a3a'], hat: null },
+  tourist: { coats: ['#f0b84a', '#ff8a6b', '#5fc2e0', '#e86aa0'], hat: '#ff7a59' },
+  collector: { coats: ['#7a5bb5', '#3d4f8a', '#6b2f45', '#2f5a4a'], hat: '#2a2238' }
 };
+const SKIN = ['#f3d2b3', '#e2b48c', '#c98d62', '#a86b43', '#7a4a2c', '#f0c6a0'];
+const HAIR = ['#2b1c12', '#5a3a1e', '#a0662f', '#d9b36a', '#8c8c8c', '#e8e2d6', '#b6452c'];
 function drawCust(m) {
-  const L = LOOK[m];
-  let s = `<ellipse cx="37" cy="117" rx="24" ry="4" fill="#0005"/>
-    <rect x="24" y="86" width="10" height="30" rx="4" fill="#2a3540"/><rect x="40" y="86" width="10" height="30" rx="4" fill="#2a3540"/>
-    <rect x="16" y="42" width="42" height="50" rx="14" fill="${L.coat}" stroke="#0b1f26" stroke-width="2"/>
-    <circle cx="37" cy="26" r="15" fill="${L.skin}" stroke="#0b1f26" stroke-width="2"/>
-    <circle cx="32" cy="25" r="2" fill="#1a1a1a"/><circle cx="42" cy="25" r="2" fill="#1a1a1a"/>
-    <path d="M31 32 q6 4 12 0" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-  if (L.hat && m === 'tourist') s += `<path d="M18 16 q19 -16 38 0 z" fill="${L.hat}" stroke="#0b1f26" stroke-width="2"/><rect x="14" y="14" width="46" height="5" rx="2.5" fill="${L.hat}" stroke="#0b1f26" stroke-width="1.5"/>`;
-  if (m === 'collector') s += `<rect x="24" y="2" width="26" height="12" rx="2" fill="${L.hat}"/><rect x="18" y="12" width="38" height="4" rx="2" fill="${L.hat}"/><circle cx="42" cy="25" r="5" fill="none" stroke="#f0b84a" stroke-width="1.5"/><path d="M47 26 q3 10 -2 18" stroke="#f0b84a" stroke-width="1" fill="none"/>`;
-  if (m === 'tourist') s += `<rect x="28" y="54" width="18" height="12" rx="3" fill="#2a3540"/><circle cx="37" cy="60" r="4" fill="#9fe3ee"/>`;
-  if (m === 'bargain') s += `<rect x="52" y="64" width="16" height="18" rx="4" fill="#c9b98f" stroke="#0b1f26" stroke-width="1.5"/><path d="M55 64 q5 -8 10 0" stroke="#0b1f26" stroke-width="1.5" fill="none"/>`;
+  const L = LOOK[m], r = a => a[Math.floor(Math.random() * a.length)];
+  const coat = r(L.coats), skin = r(SKIN), hair = r(HAIR), pants = r(['#2a3540', '#3b2f2a', '#3d4a5c', '#4a4038']), ink = '#0b1f26';
+  const style = Math.floor(Math.random() * 3);
+  let s = `<ellipse cx="37" cy="117" rx="25" ry="4" fill="#0005"/>
+    <rect x="24" y="84" width="10" height="29" rx="4" fill="${pants}" stroke="${ink}" stroke-width="1.5"/><rect x="40" y="84" width="10" height="29" rx="4" fill="${pants}" stroke="${ink}" stroke-width="1.5"/>
+    <path d="M20 117 q0 -6 8 -6 h6 v6z M40 117 v-6 h6 q8 0 8 6z" fill="#1c1410" stroke="${ink}" stroke-width="1.2"/>
+    <rect x="9" y="46" width="11" height="34" rx="5.5" fill="${coat}" stroke="${ink}" stroke-width="2"/><rect x="54" y="46" width="11" height="34" rx="5.5" fill="${coat}" stroke="${ink}" stroke-width="2"/>
+    <circle cx="14.5" cy="82" r="5" fill="${skin}" stroke="${ink}" stroke-width="1.5"/><circle cx="59.5" cy="82" r="5" fill="${skin}" stroke="${ink}" stroke-width="1.5"/>
+    <path d="M17 56 q0 -16 20 -16 q20 0 20 16 v28 q0 6 -6 6 h-28 q-6 0 -6 -6z" fill="${coat}" stroke="${ink}" stroke-width="2"/>
+    <path d="M37 42 v46" stroke="#0003" stroke-width="2"/><path d="M28 41 l9 10 l9 -10" fill="#f4efe4" stroke="${ink}" stroke-width="1.5"/>
+    <circle cx="37" cy="60" r="1.6" fill="#0006"/><circle cx="37" cy="70" r="1.6" fill="#0006"/>
+    <rect x="33" y="34" width="8" height="8" fill="${skin}" stroke="${ink}" stroke-width="1.5"/>
+    <circle cx="37" cy="25" r="15" fill="${skin}" stroke="${ink}" stroke-width="2"/>`;
+  if (style === 0) s += `<path d="M22 24 q0 -16 15 -16 q15 0 15 16 q-6 -8 -15 -8 q-9 0 -15 8z" fill="${hair}" stroke="${ink}" stroke-width="1.5"/>`;
+  else if (style === 1) s += `<path d="M21 28 q-2 -20 16 -20 q18 0 16 20 q-3 -4 -4 -10 q-12 4 -24 0 q-1 6 -4 10z" fill="${hair}" stroke="${ink}" stroke-width="1.5"/><path d="M21 28 q-3 12 4 16 M53 28 q3 12 -4 16" stroke="${hair}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  else s += `<path d="M23 20 q14 -12 28 0" stroke="${hair}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  s += `<circle cx="31" cy="25" r="2.2" fill="#1a1a1a"/><circle cx="43" cy="25" r="2.2" fill="#1a1a1a"/><circle cx="31.7" cy="24.3" r=".7" fill="#fff"/><circle cx="43.7" cy="24.3" r=".7" fill="#fff"/>
+    <path d="M28 20.5 q3 -2 6 0 M40 20.5 q3 -2 6 0" stroke="#1a1a1a55" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <circle cx="27" cy="30" r="3" fill="#ff7a7a44"/><circle cx="47" cy="30" r="3" fill="#ff7a7a44"/>
+    <path d="M37 26 q2 3 0 4" stroke="#0005" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <path d="M32 33 q5 4 10 0" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if (m === 'tourist') s += `<path d="M20 15 q17 -17 34 0 z" fill="${L.hat}" stroke="${ink}" stroke-width="2"/><rect x="13" y="13" width="48" height="5" rx="2.5" fill="${L.hat}" stroke="${ink}" stroke-width="1.5"/><path d="M24 14 q13 -4 26 0" stroke="#fff8" stroke-width="2" fill="none"/>
+    <path d="M28 42 l9 14 9 -14" stroke="#1b2a30" stroke-width="1.5" fill="none"/><rect x="28" y="54" width="18" height="12" rx="3" fill="#2a3540" stroke="${ink}" stroke-width="1.2"/><circle cx="37" cy="60" r="4" fill="#9fe3ee" stroke="#0b1f26"/><rect x="40" y="55" width="4" height="2" fill="#ffd15a"/>`;
+  if (m === 'collector') s += `<rect x="24" y="0" width="26" height="13" rx="2" fill="${L.hat}" stroke="${ink}" stroke-width="1.5"/><rect x="24" y="8" width="26" height="3" fill="#b78a3c"/><rect x="17" y="12" width="40" height="4" rx="2" fill="${L.hat}" stroke="${ink}" stroke-width="1.2"/><circle cx="43" cy="25" r="5" fill="#ffffff22" stroke="#f0b84a" stroke-width="1.5"/><path d="M48 26 q3 10 -2 18" stroke="#f0b84a" stroke-width="1" fill="none"/>
+    <path d="M30 37 q7 3 14 0" stroke="${hair}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if (m === 'bargain') s += `<path d="M18 14 q19 -9 38 0 l-2 6 q-17 -6 -34 0z" fill="${r(['#c94f3a', '#3a6fb0', '#e0a63a'])}" stroke="${ink}" stroke-width="1.5"/><rect x="54" y="66" width="17" height="19" rx="4" fill="#c9b98f" stroke="${ink}" stroke-width="1.5"/><path d="M57 66 q5 -9 11 0" stroke="${ink}" stroke-width="1.5" fill="none"/><path d="M58 73 h9" stroke="#8a7a50" stroke-width="1.5"/>`;
   $('custsvg').innerHTML = s;
 }
 function spawn() {
@@ -2062,7 +2197,7 @@ SS.checkMaster = () => {
   S[C.sites[k].flag] = true; SS.save();
   const [h, art, p] = MASTER[k] || MASTER.brig;
   $('masterh').textContent = h; $('masterart').className = art + ' big-desk'; $('masterp').textContent = p + (k === 'brig' && !S.owned.sloop ? ' Next: the Pirate Sloop, in Upgrades.' : '');
-  setTimeout(() => { $('master').classList.add('on'); ching(); setTimeout(ching, 350); }, 1600);
+  setTimeout(() => { $('master').classList.add('on'); ching(); setTimeout(ching, 350); SS.happy && SS.happy(); }, 1600);
 };
 $('masterx').addEventListener('click', () => $('master').classList.remove('on'));
 
@@ -2093,10 +2228,10 @@ function eff(u, l) {
     case 'bag': return `${v} slots`;
     case 'fins': return `${Math.round(v * 100)}% speed`;
     case 'line': return `${v}% crumble`;
-    case 'radar': { const o = C.bands[1].odds.slice(), sp = C.radarSplit; o[0] -= v; o[1] += v * sp[0]; o[2] += v * sp[1]; o[3] += v * sp[2]; return `Wreck odds ${o.map(x => Math.round(x * 10) / 10).join(' / ')}`; }
+    case 'radar': { const b = (SS.siteCfg().bands || C.bands)[2], o = b.odds.slice(), sp = C.radarSplit, t = Math.min(v, o[0]); o[0] -= t; o[1] += t * sp[0]; o[2] += t * sp[1]; o[3] += t * sp[2]; if (b.odds[3] === 0) { o[2] += o[3]; o[3] = 0; } if (b.odds[2] === 0) { o[1] += o[2]; o[2] = 0; } return `${b.name} odds ${o.map(x => Math.round(x * 10) / 10).join(' / ')}`; }
     case 'tools': return TOOLN[v - 1];
     case 'auto': return ['Off', 'Commons', 'Commons + rares'][v];
-    case 'shelf': return `${v} shelf spots`;
+    case 'shelf': return `${v} shelf spots, +${Math.round(C.shelfBoost * l * 100)}% sales`;
     case 'case': return `${v} spot${v > 1 ? 's' : ''}, boost x${u.boost[l]}`;
   }
   return v + u.unit;
@@ -2149,6 +2284,38 @@ SS.hooks.gear = render;
 })();
 </script>
 
-<script>SS.show(SS.S.queue.length ? 'bench' : 'dive');</script>
+<script>
+/* ---------- the overnight storm and the welcome-back card ---------- */
+(() => {
+  const S = SS.S, C = window.CFG, $ = id => document.getElementById(id), today = new Date().toDateString(), away = S.lastSeen ? Date.now() - S.lastSeen : 0;
+  let storm = false;
+  if (!S.stormDay) S.stormDay = today;
+  else if (S.dives > 0 && S.stormDay !== today) { S.stormDay = today; S.storm = { site: S.site }; storm = true; }
+  if (S.dives > 0 && (storm || away > C.storm.welcomeAfterHours * 3600e3)) {
+    const st = SS.siteCfg(S.site);
+    $('welh').textContent = `Welcome back to ${S.shopName || 'your shop'}!`;
+    $('weltag').textContent = storm ? 'Overnight storm' : 'Welcome back';
+    $('welp').textContent = storm ? `A storm shifted the sand on ${st.name} last night and uncovered ${C.storm.finds} fresh finds, with better odds than usual. They are marked on your sonar for your next dive there.` : `Your shop missed you. ${SS.goalText() || 'The sea is calm: a good day for a dive.'}`;
+    $('welcome').classList.add('on');
+  }
+  $('welx').onclick = () => { $('welcome').classList.remove('on'); SS.ac(); };
+  const seen = () => { S.lastSeen = Date.now(); SS.save(); };
+  seen(); setInterval(seen, 30000);
+})();
+SS.show(SS.S.queue.length ? 'bench' : 'dive');
+/* ---------- CrazyGames SDK: loading, gameplay start/stop, happytime. Silent anywhere the SDK is missing or disabled. ---------- */
+(() => {
+  let sdk = null, playing = null;
+  const call = f => { try { if (sdk) f(sdk); } catch (e) {} };
+  const isPlaying = () => ['dive', 'bench', 'shop'].includes(SS.screen) && !document.querySelector('.modal.on, .sum.on');
+  const sync = () => { const p = isPlaying(); if (p !== playing) { playing = p; call(s => p ? s.game.gameplayStart() : s.game.gameplayStop()); } };
+  SS.happy = () => call(s => s.game.happytime());
+  window.__cgReady = async () => {
+    try { const S = window.CrazyGames && window.CrazyGames.SDK; if (!S) return; await S.init(); if (S.environment === 'disabled') return; sdk = S; } catch (e) { return; }
+    call(s => s.game.loadingStop()); playing = null; sync(); setInterval(sync, 400);
+  };
+  if (window.CrazyGames && window.CrazyGames.SDK) window.__cgReady();
+})();
+</script>
 </body>
 </html>
