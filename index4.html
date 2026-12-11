@@ -91,7 +91,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   </div>
   <div class="bottom">
     <div class="hint" id="hint" aria-live="polite">Swim down: hold and drag toward where you want to go, or use WASD or the arrow keys.</div>
-    <button class="qa" id="qa">Quick ascent<small id="qas">10% chance per item to crumble</small></button>
+    <button class="qa" id="qa">Quick ascent<small id="qas">10% chance per find to crumble at this depth</small></button>
   </div>
   <div class="intro" id="intro" aria-live="polite"></div>
   <details class="test" id="test" hidden>
@@ -179,7 +179,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div id="bench" class="scr">
   <header class="top">
     <h1 class="brand">Salvage <span>&amp;</span> Shine</h1>
-        <nav class="tabs" aria-label="Places"><button data-go="bench">Workbench<em hidden></em></button><button data-go="shop">Shop<em hidden></em></button><button data-go="gear">Upgrades<em hidden></em></button><button data-book>Book</button></nav>
+        <nav class="tabs" aria-label="Places"><button data-go="bench">Workbench<em hidden></em></button><button data-go="shop">Shop<em hidden></em></button><button data-go="gear">Upgrades<em hidden></em></button><button data-book>Book</button><button data-diver>Diver<em hidden></em></button></nav>
     <div class="rstats">
       <div class="pill" title="Coins"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#f0b84a"/><circle cx="10" cy="10" r="5.5" fill="none" stroke="#a8741c" stroke-width="1.6"/></svg><span data-coins>0</span><span class="sr">coins</span></div>
       <button class="pill" data-book style="cursor:pointer;color:inherit">Found <span><span id="found">0</span>/<span id="foundn">7</span></span></button>
@@ -251,6 +251,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 
 /* shop */
 #shop,#gear{position:fixed;inset:0;display:none;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg)}
+#gear{background:radial-gradient(120% 90% at 50% 0,#14424c 0,#0c2a31 60%,#081d22 100%)}
+.uico{width:38px;height:38px;flex:none;margin-right:8px;vertical-align:middle;background:#0a2328;border-radius:10px;padding:3px;box-shadow:inset 0 0 0 1px #1f4d55}
+#gear .uc{background:linear-gradient(#123e47,#0f343c);box-shadow:0 6px 14px #0004}
+#gear .uc:has(.btn.gold:not([disabled])){box-shadow:0 0 0 1px #f0b84a66,0 6px 14px #0004}
+#gear .uc h3{justify-content:flex-start}#gear .uc h3>span{margin-left:auto}
 #shop.on,#gear.on{display:grid}
 .scene{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,26%);grid-template-rows:auto minmax(0,1fr) 128px;gap:10px 14px;padding:12px max(14px,2.4vw) 0;
   --deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 84'%3E %3Cpath d='M20 0v14' stroke='%231b2a2e' stroke-width='2'/%3E %3Ccircle cx='20' cy='15' r='3' fill='none' stroke='%23b78a3c' stroke-width='2'/%3E %3Cpath d='M10 26 L20 18 L30 26z' fill='%238a6326' stroke='%233a2a10' stroke-width='1.5'/%3E %3Crect x='9' y='26' width='22' height='4' rx='1' fill='%23b78a3c' stroke='%233a2a10' stroke-width='1'/%3E %3Crect x='11' y='30' width='18' height='30' rx='3' fill='%23ffd77a' stroke='%233a2a10' stroke-width='1.5'/%3E %3Cellipse cx='20' cy='47' rx='5' ry='8' fill='%23fff6c9'/%3E %3Cpath d='M20 38 q3 5 0 10 q-3 -5 0 -10' fill='%23ff9f3a'/%3E %3Cpath d='M15 30v30M25 30v30' stroke='%238a6326' stroke-width='1.5'/%3E %3Crect x='9' y='60' width='22' height='5' rx='1' fill='%23b78a3c' stroke='%233a2a10' stroke-width='1'/%3E %3Cpath d='M13 65 h14 l-3 5 h-8z' fill='%238a6326' stroke='%233a2a10' stroke-width='1'/%3E%3C/svg%3E") calc(50% - 190px) 0/30px 63px no-repeat,
@@ -300,7 +305,36 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .till::before{content:'';position:absolute;left:6px;right:6px;top:5px;height:9px;background:#9ff0b8;border-radius:2px;opacity:.7}
 .cust{position:absolute;bottom:14px;left:10px;width:74px;height:120px;transition:left 1.2s cubic-bezier(.4,.1,.3,1);will-change:left}
 .cust svg{width:100%;height:100%;overflow:visible}
+.cust.ready{cursor:pointer}.cust.ready svg{filter:drop-shadow(0 0 5px #ffd34daa)}
+.excl{position:absolute;left:50%;bottom:100%;margin-bottom:6px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:#ffd34d;color:#2a1c08;font:400 24px/32px 'Lilita One',sans-serif;text-align:center;box-shadow:0 0 0 3px #2a1c08,0 4px 10px #0007;animation:exb 1s ease-in-out infinite;transition:background .3s;pointer-events:none}
+@keyframes exb{50%{transform:translateY(-7px)}}
+.cust.impatient .excl{background:#ff7a3c;animation-duration:.42s}
+@media (max-height:520px){.excl{width:26px;height:26px;margin-left:-13px;font-size:19px;line-height:26px}}
 .cust.walk svg{animation:bob .45s ease-in-out infinite}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:8px 0 12px}
+.look{background:#0a2328;border:2px solid #1f4d55;border-radius:14px;padding:8px;text-align:center;color:inherit;font:inherit;cursor:pointer}
+.look canvas{width:100%;height:auto;display:block}
+.look b{display:block;font-size:15px}.look span{display:block;font-size:12px;color:#9fc3c8;min-height:30px}
+.look[aria-pressed=true]{border-color:#f0b84a;box-shadow:0 0 0 2px #f0b84a55}
+.look.locked{cursor:default;opacity:.75}.look.locked canvas{filter:grayscale(1) brightness(.45)}
+.look[data-look=golden]{background:radial-gradient(ellipse at 50% 35%,#4a3a12,#0a2328 70%);border-color:#b88a2e}.look[data-look=golden] b{color:#ffd766}
+.look[data-look=golden].locked{background:#0a2328;border-color:#5a4a22}
+.bset{grid-column:1/-1;margin:6px 0 0;font-size:14px;color:#cfe6ea;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bset b{color:#f4efe4}.bset .done{color:#5fd39a}
+.bgold{background:#0a2328;border:1px solid #6b5420;border-radius:12px;padding:8px 12px;margin:6px 0;color:#f6d36b;font-weight:700;font-size:14px}
+.coinfly{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4 0 18%,#f6c64e 19% 60%,#b07a1c 61%);box-shadow:0 0 0 1.5px #7a4e0f,0 0 10px #ffd46a99;z-index:60;pointer-events:none}
+.spot.pop img{animation:pop .5s cubic-bezier(.3,1.6,.5,1) var(--pd,0ms) both}
+@keyframes pop{0%{transform:translateY(-26px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.fig .flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fffbe8 0,var(--fc) 14%,transparent 45%);mix-blend-mode:screen;animation:flash .7s ease-out forwards;z-index:1}
+@keyframes flash{0%{opacity:0}10%{opacity:.6}100%{opacity:0}}
+.fig .ringfx{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:6px solid var(--fc);pointer-events:none;animation:ringfx .8s ease-out forwards;z-index:1}
+@keyframes ringfx{0%{transform:scale(.4);opacity:1}100%{transform:scale(12);opacity:0;border-width:1px}}
+.cust .lg,.cust .ar{transform-box:fill-box;transform-origin:50% 8%}
+.cust.walk .lg.a,.cust.walk .ar.b{animation:swing .45s ease-in-out infinite alternate}
+.cust.walk .lg.b,.cust.walk .ar.a{animation:swing .45s ease-in-out infinite alternate-reverse}
+@keyframes swing{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){.coinfly,.fig .flash,.fig .ringfx{display:none}.spot.pop img,.cust.walk .lg,.cust.walk .ar{animation:none}}
+
 @keyframes bob{50%{transform:translateY(-4px)}}
 .bubble{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:6px;background:#f4efe4;color:#1a2a30;border-radius:12px;padding:6px 10px;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 4px 10px #0006}
 .bubble:empty{display:none}
@@ -411,7 +445,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div id="shop" class="scr">
   <header class="top">
     <h1 class="brand">Salvage <span>&amp;</span> Shine</h1>
-    <nav class="tabs" aria-label="Places"><button data-go="bench">Workbench<em hidden></em></button><button data-go="shop">Shop<em hidden></em></button><button data-go="gear">Upgrades<em hidden></em></button><button data-book>Book</button></nav>
+    <nav class="tabs" aria-label="Places"><button data-go="bench">Workbench<em hidden></em></button><button data-go="shop">Shop<em hidden></em></button><button data-go="gear">Upgrades<em hidden></em></button><button data-book>Book</button><button data-diver>Diver<em hidden></em></button></nav>
     <div class="rstats">
       <div class="pill" title="Coins"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#f0b84a"/><circle cx="10" cy="10" r="5.5" fill="none" stroke="#a8741c" stroke-width="1.6"/></svg><span data-coins>0</span><span class="sr">coins</span></div>
       <button class="big godive" data-dive>Dive</button>
@@ -422,7 +456,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
     <div class="shelves" id="shelves" aria-label="Shelves"></div>
     <section class="case" aria-label="Display case"><h3>Display case</h3><div class="boost" id="boost"></div><div class="cs" id="cases"></div></section>
     <div class="floor"><div class="door"></div><button class="desk" id="desk" data-book></button><button class="wheel" id="wheel" data-book hidden></button><div class="counter"><div class="till"></div></div>
-      <div class="cust" id="cust" hidden><div class="bubble" id="bub"></div><svg viewBox="0 0 74 120" id="custsvg" aria-hidden="true"></svg></div>
+      <div class="cust" id="cust" hidden aria-label="Customer"><div class="excl" id="excl" hidden aria-hidden="true">!</div><div class="bubble" id="bub"></div><svg viewBox="0 0 74 120" id="custsvg" aria-hidden="true"></svg></div>
     </div>
     <div class="soldout" id="soldout" hidden><h2 id="soh">Sold out!</h2><p id="sop"></p><div class="btns"><button class="big" data-go="gear" id="sogear">Spend it in Upgrades</button><button class="ghost" data-dive>Dive for more</button></div></div>
     <div class="deal" id="deal" role="dialog" aria-labelledby="dwho">
@@ -446,13 +480,21 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
     <div class="btns"><button class="big" id="bookx">Close</button></div>
   </div>
 </div>
+<div class="modal scr" id="diver" role="dialog" aria-modal="true" aria-labelledby="diverh">
+  <div class="cardin bookin">
+    <h2 id="diverh">Your diver</h2>
+    <p class="e" id="diversub">Complete a set in the collection book to unlock a new look.</p>
+    <div class="lgrid" id="lgrid"></div>
+    <div class="btns"><button class="big" id="diverx">Close</button></div>
+  </div>
+</div>
 <div class="modal scr" id="master" role="dialog" aria-modal="true" aria-labelledby="masterh">
   <div class="cardin">
-    <span class="tag" style="background:#ffc93c">Wreck complete</span>
+    <span class="tag" id="mtag" style="background:#ffc93c">Wreck complete</span>
     <h2 id="masterh">Master of the Merchant Brig</h2>
-    <div class="deskart big-desk" id="masterart" aria-hidden="true"></div>
+    <div class="deskart big-desk" id="masterart" aria-hidden="true"></div><canvas id="masterdiver" width="360" height="160" hidden aria-hidden="true" style="display:block;margin:0 auto;width:270px;height:120px"></canvas>
     <p class="e" id="masterp">You restored every find from the Merchant Brig. The captain's carved desk now stands in your shop and adds +10% to every sale.</p>
-    <div class="btns"><button class="big" id="masterx" data-go="shop">See it in the shop</button></div>
+    <div class="btns"><button class="big" id="masterx">See it in the shop</button></div>
   </div>
 </div>
 <div class="modal scr" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welh">
@@ -477,7 +519,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div id="gear" class="scr">
   <header class="top">
     <h1 class="brand">Salvage <span>&amp;</span> Shine</h1>
-    <nav class="tabs" aria-label="Places"><button data-go="bench">Workbench<em hidden></em></button><button data-go="shop">Shop<em hidden></em></button><button data-go="gear">Upgrades<em hidden></em></button><button data-book>Book</button></nav>
+    <nav class="tabs" aria-label="Places"><button data-go="bench">Workbench<em hidden></em></button><button data-go="shop">Shop<em hidden></em></button><button data-go="gear">Upgrades<em hidden></em></button><button data-book>Book</button><button data-diver>Diver<em hidden></em></button></nav>
     <div class="rstats">
       <div class="pill" title="Coins"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#f0b84a"/><circle cx="10" cy="10" r="5.5" fill="none" stroke="#a8741c" stroke-width="1.6"/></svg><span data-coins>0</span><span class="sr">coins</span></div>
       <button class="big godive" data-dive>Dive</button>
@@ -536,12 +578,13 @@ window.CFG = {
     sloop: {
       name: 'The Pirate Sloop', cost: 2000, recTank: 140, flag: 'wheel', boost: 0.08,
       reward: "the sloop's wheel", blurb: 'A small pirate wreck. Its captain\'s cabin is smashed open, and a current in the gully comes and goes.',
-      pool: { Common: ['doubloon'], Rare: ['horn'], Epic: ['compass'], Legendary: ['goblet'] },
+      unfoundBias: 0.35,
+      pool: { Common: ['doubloon', 'key', 'shot', 'bottle', 'dice'], Rare: ['horn', 'earring', 'pistol', 'hourglass', 'scrimshaw'], Epic: ['compass', 'cutlass', 'casket'], Legendary: ['goblet', 'emerald'] },
       bands: [
         { name: 'Reef shelf', y1: 700, odds: [75, 25, 0, 0] },
-        { name: 'Cabin', y1: 1100, odds: [55, 35, 10, 0] },
-        { name: 'Gully', y1: 1700, odds: [40, 36, 20, 4] },
-        { name: 'Blue hole', y1: 99999, odds: [26, 37, 30, 7] }
+        { name: 'Cabin', y1: 1100, odds: [58, 34, 8, 0] },
+        { name: 'Gully', y1: 1700, odds: [46, 36, 16, 2] },
+        { name: 'Blue hole', y1: 99999, odds: [34, 38, 24, 4] }
       ],
       finds: [[300, 800, 2], [1000, 1240, 1], [1270, 1720, 2], [1760, 2300, 3], [2400, 3350, 6]],
       mapSpots: [{ tank: 0, x: [1300, 1700] }, { tank: 140, x: [1800, 2250] }, { tank: 170, x: [2350, 2500] }, { tank: 200, x: [2500, 3300] }],
@@ -551,11 +594,20 @@ window.CFG = {
 
   /* ---- restore ---- */
   itemValue: { pipe: 18, buttons: 22, tankard: 28, bell: 34, spoon: 72, spyglass: 96, sextant: 118, watch: 260, dagger: 310, crown: 1200,
-               doubloon: 40, horn: 120, compass: 380, goblet: 1500 },   // second line: Pirate Sloop finds
+               doubloon: 40, key: 32, shot: 36, bottle: 44, dice: 48, horn: 120, earring: 110, pistol: 150, hourglass: 130, scrimshaw: 140,
+               compass: 380, cutlass: 420, casket: 460, goblet: 1500, emerald: 1800 },   // second line: Pirate Sloop finds
   valueBase: 0.45, valuePerStar: 0.14,       // shop value = base value x (0.45 + 0.14 x stars)
   perfectBonus: 0.20,                        // all barnacles perfect: +20%
   detailBonus: 0.25,                         // hidden detail found: +25%
+  quickDepthMult: [1, 2, 3, 4],              // quick ascent crumble chance × this, by depth band (shallows → deepest)
   quickStars: 3,                             // quick clean and auto-clean finish at 3 stars
+  gunk: {                                    // what covers a lump; the same brush handles all of them
+    weed:  { name: 'Weed and grime', col: '#b6dc8f', str: 1,    snd: 1500, hint: 'Weed and grime. Drag to scrub it off. Once you can see what it is, the rest washes away.' },
+    silt:  { name: 'Sea silt',       col: '#f0deb0', str: 2,    snd: 2600, hint: 'Soft sea silt from the shallows. It wipes away in a few strokes.' },
+    rust:  { name: 'Rust crust',     col: '#ff9a5a', str: .62,  snd: 650,  hint: 'Rust crust: this one is iron. It is tough, so keep scrubbing over the same spots.' },
+    coral: { name: 'Coral crust',    col: '#ffb3a7', str: 1.35, snd: 1100, plateHp: 4.2, hint: 'Coral crust from deep water. Scrub over each coral clump until it cracks off.' }
+  },
+  ironItems: ['dagger', 'key', 'shot', 'pistol', 'cutlass'], // always come up rusted
   dealer: { Common: 6, Rare: 20, Epic: 60, Legendary: 200 }, // lump dealer pays for unrestored lumps
   tools: [                                   // one entry per Restore tools level
     { name: 'Wire brush', brushR: 24, scrub: 0.26, polishR: 32, polish: 0.0046, taps: 3, window: 260 },
@@ -565,6 +617,7 @@ window.CFG = {
 
   /* ---- shop ---- */
   customerGap: [1.2, 2.6],                   // seconds between customers
+  custPatience: 16,                          // seconds a customer waits to be tapped before leaving (the ! turns orange at 60%)
   shelfBoost: 0.04,                          // each Shop shelves level adds 4% to every sale (a fuller shop draws better customers)
   counterMax: 2,                             // counteroffers per customer
   moods: {                                   // max = the most they will pay, as a share of the item's value
@@ -584,7 +637,7 @@ window.CFG = {
     { key: 'bag',   name: 'Dive bag',      what: 'More finds per dive.',                            vals: [4, 6, 8, 10],               unit: ' slots',    cost: [100, 700, 3000] },
     { key: 'fins',  name: 'Fins',          what: 'Swim faster and push through currents.',          vals: [1, 1.18, 1.36],              unit: 'x speed',   cost: [150, 1200], current: [1, 0.75, 0.55] },
     { key: 'lamp',  name: 'Headlamp',      what: 'See further in the dark water below the trench.', vals: [100, 150, 210],             unit: '',          cost: [350, 2600] },
-    { key: 'line',  name: 'Padded Lining', what: 'Fewer finds crumble on a quick ascent.',          vals: [10, 8, 6, 4, 2],            unit: '% crumble', cost: [50, 350, 1300, 4500] },
+    { key: 'line',  name: 'Padded Lining', what: 'Fewer finds crumble on a quick ascent. Deeper ascents risk more.',          vals: [10, 8, 6, 4, 2],            unit: '% crumble', cost: [50, 350, 1300, 4500] },
     { key: 'radar', name: 'Radar',         what: 'Shifts odds from common finds to rarer ones.',    vals: [0, 1, 2, 3, 4, 5],          unit: ' pt rarer', cost: [250, 900, 2800, 7000, 15000] },
     { key: 'tools', name: 'Restore tools', what: 'Bigger brush, faster polishing, fewer taps.',     vals: [1, 2, 3],                   unit: '',          cost: [200, 1800] },
     { key: 'auto',  name: 'Auto-clean',    what: 'Restores repeat finds for you at 3 stars.',       vals: [0, 1, 2],                   unit: '',          cost: [400, 3500] },
@@ -600,7 +653,27 @@ window.CFG = {
   },
   unfoundBias: 0.5,                          // a find of a rarity you are missing: half the time it is one you have not found yet
   storm: { finds: 3, welcomeAfterHours: 1 }, // overnight storm: finds in the cluster; show the welcome-back card after this long away
-  earnWindow: 5                              // dives averaged for "current earnings"
+  earnWindow: 5,                             // dives averaged for "current earnings"
+  /* ---- sets: restore all five finds of a set to unlock a diver look and a coin reward ---- */
+  sets: [
+    { id: 'mess',    site: 'brig',  name: "Crew's mess",     items: ['pipe', 'buttons', 'tankard', 'spoon', 'dagger'],      look: 'deckhand', coins: 200 },
+    { id: 'cabin',   site: 'brig',  name: "Captain's cabin", items: ['bell', 'spyglass', 'sextant', 'watch', 'crown'],      look: 'captain',  coins: 200 },
+    { id: 'plunder', site: 'sloop', name: 'Plunder',         items: ['doubloon', 'key', 'earring', 'casket', 'goblet'],     look: 'gilded',   coins: 800 },
+    { id: 'gundeck', site: 'sloop', name: 'Gun deck',        items: ['shot', 'bottle', 'pistol', 'horn', 'cutlass'],        look: 'gunner',   coins: 800 },
+    { id: 'kestrel', site: 'sloop', name: "Kestrel's cabin", items: ['dice', 'hourglass', 'scrimshaw', 'compass', 'emerald'], look: 'kestrel', coins: 800 }
+  ],
+  /* ---- the long goal: every find restored at five stars ---- */
+  goldLook: 'golden',
+  /* ---- diver looks: suit, its dark and light shades, stripe, fins (near, far), tank (top, bottom) ---- */
+  looks: {
+    classic:  { name: 'Classic',          suit: '#2f7d90', dark: '#1f5866', light: '#3d97ab', stripe: '#ff7a59', fin: ['#ff7a59', '#d0553a'], tank: ['#ffd77a', '#d9952e'] },
+    deckhand: { acc: 'beanie', stripes: true, name: 'Deckhand',         suit: '#2c3e6b', dark: '#1c2848', light: '#3d5590', stripe: '#f4efe4', fin: ['#f0b84a', '#c98f2a'], tank: ['#e9e2d0', '#b9ad90'] },
+    captain:  { acc: 'cap', name: 'Merchant captain', suit: '#6b2a3a', dark: '#4a1a28', light: '#8a3a4e', stripe: '#f0b84a', fin: ['#3d5590', '#2c3e6b'], tank: ['#ffd77a', '#d9952e'] },
+    gilded:   { acc: 'gilt', mask: '#d9a336', name: 'Gilded',           suit: '#2a2630', dark: '#18151c', light: '#3c3644', stripe: '#f6c64e', fin: ['#f6c64e', '#c9962e'], tank: ['#fff3c4', '#d9a336'] },
+    gunner:   { acc: 'bandolier', name: 'Gunner',           suit: '#4a4f55', dark: '#2e3236', light: '#646a72', stripe: '#e0463a', fin: ['#e0463a', '#a8281f'], tank: ['#b9c1c8', '#6c757d'] },
+    kestrel:  { acc: 'tricorn', name: 'Kestrel',          suit: '#0f3a3a', dark: '#082424', light: '#1a5a5a', stripe: '#5fe0a0', fin: ['#2fbf72', '#17824a'], tank: ['#3c3644', '#18151c'] },
+    golden:   { acc: 'master', name: 'Golden diver', suit: '#222a5c', dark: '#11163a', light: '#46529a', stripe: '#f2c14e', fin: ['#f8d873', '#c48f28'], tank: ['#fff3c4', '#d29a2e'] }
+  }
 };
 </script>
 <script>
@@ -615,7 +688,8 @@ window.SS = (() => {
     up: Object.fromEntries(C.upgrades.map(u => [u.key, 0])),
     stock: [], shelf: [], display: [], shopName: '', sold: 0, earned: 0, earnLog: [], earnSince: 0,
     supplies: { map: 0, tank: 0 }, autoOn: true, uid: 1, desk: false,
-    wheel: false, site: 'brig', owned: { brig: true }, sloopSeen: false, legDry: {}, stormDay: '', storm: { site: '' }, lastSeen: 0
+    wheel: false, site: 'brig', owned: { brig: true }, sloopSeen: false, legDry: {}, stormDay: '', storm: { site: '' }, lastSeen: 0,
+    look: 'classic', sets: {}, gold: false, lookSeen: 1, tips: {}
   });
   const S = fresh();
   const okItem = q => q && allIds(q.rar).includes(q.id);
@@ -636,7 +710,7 @@ window.SS = (() => {
     DEALER: C.dealer,
     GLINT: { Common: 'dull', Rare: 'blue glint', Epic: 'violet glint', Legendary: 'golden glint' },
     COL: { Common: '#c3ccd3', Rare: '#4fb3ff', Epic: '#c08bff', Legendary: '#ffc93c' },
-    pickId: r => { const pl = SS.siteCfg().pool, p = pl[r] || pl.Common, nu = p.filter(id => !S.found[id] && !S.queue.some(q => q.id === id)); const from = nu.length && Math.random() < C.unfoundBias ? nu : p; return from[Math.floor(Math.random() * from.length)]; },
+    pickId: r => { const pl = SS.siteCfg().pool, p = pl[r] || pl.Common, nu = p.filter(id => !S.found[id] && !S.queue.some(q => q.id === id)); const from = nu.length && Math.random() < (SS.siteCfg().unfoundBias ?? C.unfoundBias) ? nu : p; return from[Math.floor(Math.random() * from.length)]; },
     siteCfg: k => C.sites[k || S.site] || C.sites.brig,
     siteItems: k => { const ids = Object.values(SS.siteCfg(k).pool).flat(); return (SS.ITEMS || []).filter(i => ids.includes(i.id)); },
     trophyBoost: () => Object.values(C.sites).reduce((t, st) => t + (S[st.flag] ? st.boost : 0), 0),
@@ -767,10 +841,10 @@ function newDive() {
   if (useMap) SS.S.supplies.map--; if (useTank) SS.S.supplies.tank--;
   const air = Math.round(SS.val('tank') * (useTank ? 1 + CFG.spareTankBoost : 1));
   /* bad-luck guard: after CFG.legendaryPity dives at a site without its legendary found or seen, one find within the tank's depth turns golden */
-  const legId = (SC.pool.Legendary || [])[0], dry = SS.S.legDry || (SS.S.legDry = {});
-  if (legId && !SS.S.found[legId] && !SS.S.queue.some(q => q.id === legId) && (dry[SITE] || 0) >= CFG.legendaryPity) {
+  const legMiss = (SC.pool.Legendary || []).filter(id => !SS.S.found[id] && !SS.S.queue.some(q => q.id === id)), dry = SS.S.legDry || (SS.S.legDry = {});
+  if (legMiss.length && (dry[SITE] || 0) >= CFG.legendaryPity) {
     const ok = lumps.filter(l => !l.starter && (l.y - SURF) / 20 <= SS.U('tank').depth[SS.lvl('tank')]).sort((a, b) => b.y - a.y)[0];
-    if (ok) ok.rar = 'Legendary';
+    if (ok) { ok.rar = 'Legendary'; ok.id = legMiss[Math.floor(Math.random() * legMiss.length)]; }   // the guaranteed find is one you are missing
   }
   /* overnight storm: a fresh cluster of better finds, marked on the sonar, once a day */
   let stormHere = false;
@@ -836,7 +910,7 @@ function nearest() { let best = null, bd = 1e9; for (const l of G.lumps) { const
 function grab(l) {
   if (!l || G.phase !== 'dive') return;
   if (G.bag.length >= G.bagMax) { say(G.x, G.y - 44, 'Bag full', '#ff9a7a'); blip(220, .15, 'triangle', .06); G.msg = 'full'; hud(); return; }
-  G.lumps.splice(G.lumps.indexOf(l), 1); G.bag.push({ rar: l.rar, map: !!l.map, id: l.id || SS.pickId(l.rar) });
+  G.lumps.splice(G.lumps.indexOf(l), 1); G.bag.push({ rar: l.rar, map: !!l.map, id: l.id || SS.pickId(l.rar), d: Math.max(0, BANDS.indexOf(bandAt(l.y))) });
   if (l.starter) G.gotStarter = true;
   puff(l.x, l.y, 12, '#c8d7a8', 70); burst(.12, 900, .12);
   const p = { Common: 660, Rare: 784, Epic: 988, Legendary: 1175 }[l.rar]; blip(p, .25, 'triangle', .08); blip(p * 1.5, .3, 'sine', .05, .08);
@@ -853,11 +927,12 @@ function drop(i) {
   const it = G.bag.splice(i, 1)[0], l = mkLump(G.x, G.y, it.rar); l.map = it.map; l.id = it.id; l.vy = 20; G.lumps.push(l);
   say(G.x, G.y - 40, 'Dropped', '#a9c2c4'); blip(330, .12, 'triangle', .05); hud();
 }
+SS.quickChance = () => { const b = bandAt(G ? G.y : 0), i = b ? BANDS.indexOf(b) : BANDS.length - 1, m = CFG.quickDepthMult; return Math.min(90, SS.val('line') * (m[Math.min(i, m.length - 1)] || 1)); };
 function endDive(kind) {
   if (!G || G.phase !== 'dive') return;
   G.phase = 'end';
   if (kind === 'quick') {
-    const ch = SS.val('line') / 100;
+    const ch = SS.quickChance() / 100;
     G.bag.forEach(it => { it.gone = !(it.rar === 'Legendary' || it.map) && Math.random() < ch; });
     burst(.9, 700, .25); blip(300, .9, 'sine', .06, 0, 900);
   } else if (kind === 'blackout') {
@@ -867,7 +942,7 @@ function endDive(kind) {
   } else { burst(.6, 1400, .22, 'highpass'); [523, 659, 784].forEach((f, i) => blip(f, .4, 'triangle', .07, i * .08)); }
   G.end = kind;
   const kept = G.bag.filter(i => !i.gone);
-  SS.S.queue.push(...kept.map(i => ({ id: i.id, rar: i.rar })));
+  SS.S.queue.push(...kept.map(i => ({ id: i.id, rar: i.rar, d: i.d })));
   { const dry = SS.S.legDry || (SS.S.legDry = {}); dry[SITE] = kept.some(i => i.rar === 'Legendary') ? 0 : (dry[SITE] || 0) + 1; }
   SS.S.dives++; SS.save();
   setTimeout(summary, kind === 'boat' ? 300 : 900);
@@ -899,7 +974,7 @@ function hud(full) {
     $('slots').dataset.n = G.bag.length;
     $('slots').innerHTML = Array.from({ length: G.bagMax }, (_, i) => { const it = G.bag[i]; return it ? `<button class="slot full" data-i="${i}" style="--g:${SS.COL[it.rar]}" aria-label="Find ${i + 1}: crusted lump, ${SS.GLINT[it.rar]}. Tap to drop."></button>` : '<span class="slot" aria-hidden="true"></span>'; }).join('');
   }
-  $('qas').textContent = `${SS.val('line')}% chance per item to crumble`; $('qa').disabled = G.phase !== 'dive' || G.y < SURF + 30;
+  $('qas').textContent = `${SS.quickChance()}% chance per find to crumble at this depth`; $('qa').disabled = G.phase !== 'dive' || G.y < SURF + 30;
   let h;
   if (G.phase !== 'dive') h = '';
   else if (p < .25) h = 'Air is low! Swim back to the boat, or use quick ascent.';
@@ -962,39 +1037,134 @@ function lumpPath(l) {
   for (let i = 0; i <= 9; i++) { const a = i / 9 * 6.283, r = l.r * l.pts[i % 9]; const px = l.x + Math.cos(a) * r * 1.15, py = l.y + Math.sin(a) * r * .85; i ? cx.lineTo(px, py) : cx.moveTo(px, py); }
   cx.closePath();
 }
-function drawDiver(x, y, face, kick, hurt) {
-  cx.save(); cx.translate(x, y); cx.scale(face, 1);
-  const k = Math.sin(kick), k2 = Math.sin(kick + Math.PI);
-  cx.lineCap = 'round'; cx.lineJoin = 'round';
-  // legs and long fins, scissor kick with a flexing blade
-  [[k, '#1f5866'], [k2, '#25677a']].forEach(([a, col], i) => {
-    cx.save(); cx.translate(-20, 3 + i * 3); cx.rotate(a * .35);
-    cx.strokeStyle = col; cx.lineWidth = 8; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(-18, 1); cx.stroke();
-    cx.translate(-18, 1); cx.rotate(a * .25);
-    cx.fillStyle = i ? '#ff7a59' : '#e0603f'; cx.beginPath(); cx.moveTo(0, -4); cx.quadraticCurveTo(-14, -6 - a * 4, -28, -9 - a * 7); cx.lineTo(-28, 9 - a * 7); cx.quadraticCurveTo(-14, 6 - a * 4, 0, 4); cx.fill();
-    cx.restore();
+function drawDiver(x, y, face, kick, hurt, c, lookId) {
+  c = c || cx; const L = CFG.looks[lookId || SS.S.look] || CFG.looks.classic;
+  c.save(); c.translate(x, y); c.scale(face, 1);
+  const k = Math.sin(kick), k2 = Math.sin(kick + Math.PI), suit = hurt ? '#c0412c' : L.suit, suitD = hurt ? '#8f2c1d' : L.dark, ink = '#0b1f26';
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  const master = L.acc === 'master';
+  if (master) {                                   // the master restorer swims in a warm golden glow with a trail of stars
+    const pulse = .8 + Math.sin(kick * .6) * .2;
+    c.save(); c.scale(1.35, .62); const au = c.createRadialGradient(4, -6, 4, 4, -6, 46); au.addColorStop(0, `rgba(255,222,120,${.6 * pulse})`); au.addColorStop(.5, `rgba(255,196,80,${.26 * pulse})`); au.addColorStop(1, 'rgba(255,190,70,0)');
+    c.fillStyle = au; c.beginPath(); c.arc(4, -6, 46, 0, 7); c.fill(); c.restore();
+    for (let i = 0; i < 8; i++) {
+      const t = kick * .7 + i * 1.3, sx = -38 - i * 8.5, sy = Math.sin(t) * (5 + i * 1.2) - 2, rr = Math.max(.6, 3.6 - i * .38) * (.75 + .25 * Math.sin(t * 2.3));
+      c.globalAlpha = Math.max(0, .95 - i * .11); c.fillStyle = i % 2 ? '#ffffff' : '#ffd766';
+      c.beginPath(); c.moveTo(sx, sy - rr * 2); c.lineTo(sx + rr * .45, sy); c.lineTo(sx, sy + rr * 2); c.lineTo(sx - rr * .45, sy); c.closePath(); c.moveTo(sx - rr * 2, sy); c.lineTo(sx, sy + rr * .45); c.lineTo(sx + rr * 2, sy); c.lineTo(sx, sy - rr * .45); c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+  // far arm, tucked back along the body
+  c.strokeStyle = suitD; c.lineWidth = 6; c.beginPath(); c.moveTo(10, 0); c.lineTo(0, 9); c.lineTo(-8, 10); c.stroke();
+  // legs: thigh and shin with a knee bend, long flexing fins
+  [[k2, suitD, L.fin[1]], [k, suit, L.fin[0]]].forEach(([a, col, fin], i) => {
+    c.save(); c.translate(-20, 2 + i * 3); c.rotate(a * .32);
+    c.strokeStyle = ink; c.lineWidth = 9.5; c.beginPath(); c.moveTo(0, 0); c.lineTo(-11, 1); c.stroke();
+    c.strokeStyle = col; c.lineWidth = 7.5; c.beginPath(); c.moveTo(0, 0); c.lineTo(-11, 1); c.stroke();
+    c.translate(-11, 1); c.rotate(a * .22 + .08);
+    c.strokeStyle = ink; c.lineWidth = 8; c.beginPath(); c.moveTo(0, 0); c.lineTo(-10, 0); c.stroke();
+    c.strokeStyle = col; c.lineWidth = 6; c.beginPath(); c.moveTo(0, 0); c.lineTo(-10, 0); c.stroke();
+    c.translate(-10, 0); c.rotate(a * .28);
+    c.fillStyle = fin; c.strokeStyle = ink; c.lineWidth = 1.2; c.beginPath(); c.moveTo(2, -4); c.quadraticCurveTo(-14, -6 - a * 4, -30, -10 - a * 8); c.quadraticCurveTo(-27, -a * 7, -30, 10 - a * 8); c.quadraticCurveTo(-14, 6 - a * 4, 2, 4); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle = '#ffffff55'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-4, -1); c.quadraticCurveTo(-16, -3 - a * 4, -27, -5 - a * 8); c.stroke();
+    if (master) { c.strokeStyle = '#7a4e0f'; c.lineWidth = 1; [-1, 1].forEach(v => { c.beginPath(); c.moveTo(-6, v * 2); c.quadraticCurveTo(-17, v * 5 - a * 4, -27, v * 7 - a * 8); c.stroke(); }); }
+    c.restore();
   });
-  // air tank on the back
-  cx.fillStyle = '#f0b84a'; cx.strokeStyle = '#7a4e0f'; cx.lineWidth = 1.5; cx.beginPath(); cx.roundRect(-20, -19, 32, 11, 5.5); cx.fill(); cx.stroke();
-  cx.fillStyle = '#3c4a52'; cx.fillRect(12, -17, 5, 7);
-  cx.strokeStyle = '#2a3540'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(16, -14); cx.quadraticCurveTo(26, -20, 31, -8); cx.stroke();
-  // body: wetsuit with a coral stripe
-  cx.fillStyle = hurt ? '#c0412c' : '#2f7d90'; cx.strokeStyle = '#0b1f26'; cx.lineWidth = 1.5; cx.beginPath(); cx.roundRect(-24, -9, 46, 19, 9.5); cx.fill(); cx.stroke();
-  cx.fillStyle = '#ff7a59'; cx.fillRect(-12, -9, 5, 19); cx.fillStyle = '#ffffff30'; cx.fillRect(-20, -7, 38, 4);
-  // reaching arm
+  // air tank: bands, valve and hose to the mouth
+  const tg = c.createLinearGradient(0, -21, 0, -8); tg.addColorStop(0, L.tank[0]); tg.addColorStop(1, L.tank[1]);
+  c.fillStyle = tg; c.strokeStyle = '#6a420c'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(-21, -20, 33, 12, 6); c.fill(); c.stroke();
+  c.fillStyle = '#ffffff55'; c.beginPath(); c.roundRect(-18, -18.5, 27, 3, 1.5); c.fill();
+  c.fillStyle = master ? '#8a5a12' : '#3c4a52'; c.fillRect(-11, -20, 3, 12); c.fillRect(2, -20, 3, 12);
+  if (master) { c.fillStyle = '#fff8dc'; c.beginPath(); for (let i = 0; i < 10; i++) { const a = i * .628 - 1.571, rr = i % 2 ? 1.6 : 4; c.lineTo(-3.5 + Math.cos(a) * rr, -14 + Math.sin(a) * rr); } c.closePath(); c.fill(); }
+  c.fillStyle = '#8a98a0'; c.strokeStyle = ink; c.lineWidth = 1; c.beginPath(); c.roundRect(11, -17.5, 6, 7, 1.5); c.fill(); c.stroke();
+  c.strokeStyle = '#2a3540'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(16, -12); c.quadraticCurveTo(26, -22, 33, -3); c.stroke();
+  // torso: tapered wetsuit, chest broader than the waist
+  const bg = c.createLinearGradient(0, -10, 0, 11); bg.addColorStop(0, hurt ? '#e0563f' : L.light); bg.addColorStop(1, suitD);
+  c.fillStyle = bg; c.strokeStyle = ink; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(-24, -5); c.quadraticCurveTo(-24, -9, -18, -9); c.lineTo(14, -10); c.quadraticCurveTo(22, -10, 22, -1); c.quadraticCurveTo(22, 10, 13, 10); c.lineTo(-18, 8); c.quadraticCurveTo(-24, 8, -24, 3); c.closePath(); c.fill(); c.stroke();
+  // coral side stripe, weight belt, harness strap
+  c.strokeStyle = L.stripe; c.lineWidth = 3; c.beginPath(); c.moveTo(-22, 1); c.quadraticCurveTo(0, 3, 20, -1); c.stroke();
+  if (L.stripes) { c.strokeStyle = L.stripe; c.lineWidth = 2; [-5, 6].forEach(v => { c.beginPath(); c.moveTo(-21, v); c.quadraticCurveTo(0, v + 2, 20, v - 1); c.stroke(); }); }
+  c.fillStyle = '#26313a'; c.fillRect(-15, -8.5, 5, 16.5); c.fillStyle = '#c9ccd0'; c.fillRect(-14.5, -1.5, 4, 4);
+  c.strokeStyle = '#26313a'; c.lineWidth = 3; c.beginPath(); c.moveTo(4, -10); c.lineTo(10, 9); c.stroke();
+  // near arm reaching forward, with a glove
   const r = Math.sin(kick * .5) * 3;
-  cx.strokeStyle = hurt ? '#c0412c' : '#2f7d90'; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(12, 3); cx.lineTo(24, 9 + r); cx.lineTo(34, 7 + r); cx.stroke();
-  cx.fillStyle = '#e8b48c'; cx.beginPath(); cx.arc(35, 7 + r, 3, 0, 7); cx.fill();
-  // head, hood, mask and snorkel
-  cx.fillStyle = '#21606f'; cx.strokeStyle = '#0b1f26'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(28, -4, 10, 0, 7); cx.fill(); cx.stroke();
-  cx.fillStyle = '#0b1f26'; cx.beginPath(); cx.roundRect(26, -11, 13, 10, 4); cx.fill();
-  cx.fillStyle = '#9fe3ee'; cx.beginPath(); cx.roundRect(28, -9.5, 9.5, 7, 3); cx.fill();
-  cx.fillStyle = '#ffffffaa'; cx.fillRect(30, -8.5, 2.5, 3);
-  cx.strokeStyle = '#ff7a59'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(22, -6); cx.lineTo(22, -18); cx.quadraticCurveTo(22, -21, 25, -21); cx.stroke();
-  // headlamp
-  cx.fillStyle = '#fff3c4'; cx.beginPath(); cx.arc(30, -14, 2.5, 0, 7); cx.fill();
-  cx.restore();
+  c.strokeStyle = ink; c.lineWidth = 8; c.beginPath(); c.moveTo(12, 1); c.lineTo(23, 8 + r); c.lineTo(33, 6 + r); c.stroke();
+  c.strokeStyle = suit; c.lineWidth = 6; c.beginPath(); c.moveTo(12, 1); c.lineTo(23, 8 + r); c.lineTo(33, 6 + r); c.stroke();
+  c.fillStyle = '#1b262c'; c.beginPath(); c.ellipse(36, 6 + r, 4, 3.2, -.2, 0, 7); c.fill();
+  // head: hood, face in the mask, regulator, snorkel, headlamp (the master wears a polished brass helmet instead)
+  if (master) masterHelmet(c, kick, ink); else {
+  c.fillStyle = suitD; c.strokeStyle = ink; c.lineWidth = 1.5; c.beginPath(); c.arc(28, -5, 10.5, 0, 7); c.fill(); c.stroke();
+  c.fillStyle = '#e8b48c'; c.beginPath(); c.ellipse(33, -3, 6, 7, 0, 0, 7); c.fill();
+  c.fillStyle = L.mask || ink; c.beginPath(); c.roundRect(27, -12.5, 14, 10.5, 4); c.fill();
+  const mg = c.createLinearGradient(28, -11, 40, -3); mg.addColorStop(0, '#c8f4fb'); mg.addColorStop(1, '#6fc6d8'); c.fillStyle = mg; c.beginPath(); c.roundRect(29, -11, 10.5, 7.5, 3); c.fill();
+  c.fillStyle = '#1a1a1a'; c.beginPath(); c.arc(35.5, -7, 1.5, 0, 7); c.fill();
+  c.fillStyle = '#ffffffcc'; c.beginPath(); c.roundRect(30.5, -10, 2.5, 3.5, 1); c.fill();
+  c.fillStyle = '#2a3540'; c.beginPath(); c.roundRect(33, 0, 6, 5, 2); c.fill();
+  c.strokeStyle = '#ff7a59'; c.lineWidth = 3; c.beginPath(); c.moveTo(22, -7); c.lineTo(22, -19); c.quadraticCurveTo(22, -22, 25, -22); c.stroke();
+  c.fillStyle = '#3c4a52'; c.beginPath(); c.roundRect(26, -17.5, 7, 4.5, 1.5); c.fill();
+  c.fillStyle = '#fff3c4'; c.beginPath(); c.arc(32, -15.3, 2.2, 0, 7); c.fill();
+  }
+  // signature accessory for each unlockable look
+  c.strokeStyle = ink; c.lineWidth = 1.3;
+  if (L.acc === 'beanie') {
+    c.fillStyle = '#c94f3a'; c.beginPath(); c.moveTo(17, -10); c.quadraticCurveTo(18, -24, 29, -24); c.quadraticCurveTo(40, -24, 40, -12); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#f4efe4'; c.beginPath(); c.roundRect(16, -13, 25, 5, 2.5); c.fill(); c.stroke();
+    c.strokeStyle = '#a03a2a'; c.lineWidth = 1; for (let i = 21; i < 38; i += 4) { c.beginPath(); c.moveTo(i, -14); c.lineTo(i + 1, -22); c.stroke(); }
+    c.fillStyle = '#f4efe4'; c.strokeStyle = ink; c.beginPath(); c.arc(26, -26, 3.6, 0, 7); c.fill(); c.stroke();
+  } else if (L.acc === 'cap') {
+    c.fillStyle = '#1c2848'; c.beginPath(); c.moveTo(17, -12); c.quadraticCurveTo(17, -25, 30, -24); c.quadraticCurveTo(39, -23, 38, -13); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#f6c64e'; c.fillRect(17, -15, 21, 3);
+    c.fillStyle = '#0b1220'; c.beginPath(); c.moveTo(36, -14); c.quadraticCurveTo(46, -14, 47, -10); c.lineTo(36, -11); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#f6c64e'; c.beginPath(); c.arc(29, -19, 2.4, 0, 7); c.fill();
+  } else if (L.acc === 'gilt') {
+    c.strokeStyle = '#f6c64e'; c.lineWidth = 1.6; c.beginPath(); c.roundRect(27, -12.5, 14, 10.5, 4); c.stroke();
+    [[-46, -8 - Math.sin(kick) * 4], [-46, 10 + Math.sin(kick) * 4]].forEach(([gx, gy]) => { c.fillStyle = '#c94f8a'; c.beginPath(); c.arc(gx, gy, 2.6, 0, 7); c.fill(); });
+    c.strokeStyle = '#f6c64e'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(19, -8); c.quadraticCurveTo(14, 2, 9, 4); c.stroke();
+    c.fillStyle = '#f6c64e'; c.strokeStyle = '#7a4e0f'; c.lineWidth = 1; c.beginPath(); c.arc(8, 5, 4.5, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#c94f8a'; c.beginPath(); c.arc(8, 5, 1.8, 0, 7); c.fill();
+    c.fillStyle = '#f6c64e'; [-17, -3].forEach(v => c.fillRect(v, -20, 3, 12));
+  } else if (L.acc === 'bandolier') {
+    c.strokeStyle = '#5a3418'; c.lineWidth = 4.5; c.beginPath(); c.moveTo(-10, -9); c.lineTo(14, 9); c.stroke();
+    c.fillStyle = '#e3b54f'; for (let i = 0; i < 4; i++) { c.save(); c.translate(-6 + i * 6, -6 + i * 4.5); c.rotate(.64); c.fillRect(-1.2, -3, 2.4, 5); c.restore(); }
+    c.fillStyle = '#c8302a'; c.beginPath(); c.moveTo(18, -9); c.quadraticCurveTo(10, -6 + Math.sin(kick) * 2, 6, -2); c.lineTo(9, -10); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(18, -12); c.quadraticCurveTo(28, -17, 38, -12); c.lineTo(38, -9); c.quadraticCurveTo(28, -13, 18, -8); c.closePath(); c.fill();
+  } else if (L.acc === 'tricorn') {
+    c.fillStyle = '#16121a'; c.beginPath(); c.moveTo(12, -14); c.quadraticCurveTo(20, -18, 22, -26); c.quadraticCurveTo(29, -20, 36, -26); c.quadraticCurveTo(38, -18, 46, -14); c.quadraticCurveTo(29, -9, 12, -14); c.fill(); c.stroke();
+    c.strokeStyle = '#f6c64e'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(13, -14); c.quadraticCurveTo(29, -10, 45, -14); c.stroke();
+    c.strokeStyle = '#5fe0a0'; c.lineWidth = 2.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(24, -22); c.quadraticCurveTo(14, -32 + Math.sin(kick) * 2, 4, -30); c.stroke();
+    c.fillStyle = '#f4efe4'; c.beginPath(); c.arc(29, -17, 1.8, 0, 7); c.fill();
+  }
+  c.restore();
 }
+function masterHelmet(c, kick, ink) {
+  // gold piping along the suit and a breastplate collar
+  c.strokeStyle = '#f2c14e'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(-23, -5); c.quadraticCurveTo(-23, -8, -18, -8); c.lineTo(14, -9); c.stroke();
+  c.beginPath(); c.moveTo(13, 9); c.lineTo(-18, 7); c.stroke();
+  const cg = c.createLinearGradient(14, -10, 30, 8); cg.addColorStop(0, '#fff1b8'); cg.addColorStop(.5, '#e2ad3f'); cg.addColorStop(1, '#8a5a12');
+  c.fillStyle = cg; c.strokeStyle = '#5a3a08'; c.lineWidth = 1.2; c.beginPath(); c.ellipse(22, 2, 7, 10, -.35, 0, 7); c.fill(); c.stroke();
+  c.fillStyle = '#5a3a08'; [[19, -5], [25, -3], [26, 6], [19, 8]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, .9, 0, 7); c.fill(); });
+  // air hose from the tank into the back of the helmet
+  c.strokeStyle = '#2a3540'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(12, -15); c.quadraticCurveTo(15, -22, 20, -15); c.stroke();
+  // the helmet: a polished brass dome
+  const hg = c.createRadialGradient(24, -13, 2, 29, -6, 15); hg.addColorStop(0, '#fffbe6'); hg.addColorStop(.35, '#f6d36b'); hg.addColorStop(.8, '#c48f28'); hg.addColorStop(1, '#7a4e0f');
+  c.fillStyle = hg; c.strokeStyle = '#4a3006'; c.lineWidth = 1.5; c.beginPath(); c.arc(29, -6, 13.5, 0, 7); c.fill(); c.stroke();
+  // crest on top: a small crown with a gem
+  c.fillStyle = '#f6d36b'; c.strokeStyle = '#4a3006'; c.lineWidth = 1; c.beginPath(); c.moveTo(22, -18); c.lineTo(23, -25); c.lineTo(26.5, -21); c.lineTo(29.5, -27.5); c.lineTo(32.5, -21); c.lineTo(36, -25); c.lineTo(36.5, -17.5); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#ff4f7b'; c.beginPath(); c.arc(29.5, -20.5, 1.9, 0, 7); c.fill(); c.fillStyle = '#ffffffcc'; c.beginPath(); c.arc(29, -21.1, .6, 0, 7); c.fill();
+  // side porthole
+  c.fillStyle = '#8a5a12'; c.beginPath(); c.arc(22.5, -6, 4.2, 0, 7); c.fill(); c.fillStyle = '#6fc6d8'; c.beginPath(); c.arc(22.5, -6, 2.6, 0, 7); c.fill();
+  // front faceplate: brass ring with rivets, glass, the diver's eye
+  c.fillStyle = '#b07a1c'; c.strokeStyle = '#4a3006'; c.beginPath(); c.arc(35, -5.5, 7.6, 0, 7); c.fill(); c.stroke();
+  const gl = c.createLinearGradient(30, -11, 40, 0); gl.addColorStop(0, '#d8f8ff'); gl.addColorStop(1, '#4fa9c2'); c.fillStyle = gl; c.beginPath(); c.arc(35, -5.5, 5.4, 0, 7); c.fill();
+  c.fillStyle = '#e8b48c'; c.beginPath(); c.arc(36, -4.5, 3.4, 0, 7); c.fill();
+  c.fillStyle = '#1a1a1a'; c.beginPath(); c.arc(37, -5.8, 1.1, 0, 7); c.fill();
+  c.fillStyle = '#ffffffb0'; c.beginPath(); c.ellipse(33, -8.5, 1.6, 2.4, -.6, 0, 7); c.fill();
+  c.fillStyle = '#fff3c4'; for (let i = 0; i < 8; i++) { const a = i * .785; c.beginPath(); c.arc(35 + Math.cos(a) * 6.5, -5.5 + Math.sin(a) * 6.5, .8, 0, 7); c.fill(); }
+  // a glint that sweeps across the dome
+  const gp = (kick * .25) % 6.283, gx2 = 18 + ((Math.sin(gp) + 1) / 2) * 20;
+  c.save(); c.beginPath(); c.arc(29, -6, 13.5, 0, 7); c.clip(); c.globalAlpha = .55; c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(gx2, -20); c.lineTo(gx2 + 3, -20); c.lineTo(gx2 - 4, 8); c.lineTo(gx2 - 7, 8); c.closePath(); c.fill(); c.restore();
+}
+SS.drawDiver = (ctx, lookId, kick) => drawDiver(0, 0, 1, kick || 0, false, ctx, lookId);
 
 /* ---------- loop ---------- */
 let last = 0;
@@ -1043,7 +1213,8 @@ function step(dt, now) {
         if (d.t >= d.dur) { G.dig = null; grab(d.l); }
       }
     }
-    if (G.y < SURF + 42 && G.x > BOAT.x0 && G.x < BOAT.x1 && G.t > 3 && (G.bag.length || G.t > 6)) endDive('boat');
+    if (!G.away && (G.y > SURF + 110 || G.x < BOAT.x0 - 160 || G.x > BOAT.x1 + 160)) G.away = true;   // must leave the ladder before it can end the dive
+    if (G.away && G.y < SURF + 42 && G.x > BOAT.x0 && G.x < BOAT.x1) endDive('boat');
     if (G.o2 <= 0) { G.o2 = 0; endDive('blackout'); }
     const p = G.o2 / G.o2max; if (p < .25 && Math.floor(G.t / .8) !== G.beat) { G.beat = Math.floor(G.t / .8); blip(62, .18, 'sine', .14); blip(55, .18, 'sine', .1, .16); }
     if (bed) bed.gain.setTargetAtTime(SS.muted ? 0 : .05 + Math.min(.06, (G.y - SURF) / 20000), AC.currentTime, .3);
@@ -1449,11 +1620,131 @@ function drawGoblet(x) {
   x.beginPath(); x.ellipse(300, 458, 104, 16, 0, 0, 7); x.fill();
   x.strokeStyle = '#ffffff77'; x.lineWidth = 7; x.beginPath(); x.moveTo(214, 180); x.quadraticCurveTo(212, 260, 260, 300); x.stroke();
 }
+/* Pirate Sloop finds, second batch */
+const IRON = ['#2c3136', '#7d868e', '#b9c1c8', '#5c656d', '#2a2f34'];
+function drawKey(x) { rot(x, -.55, () => {
+  x.lineCap = 'round';
+  x.strokeStyle = grad(x, 130, 240, 250, 360, IRON); x.lineWidth = 30; x.beginPath(); x.arc(190, 300, 58, 0, 7); x.stroke();
+  x.strokeStyle = '#ffffff40'; x.lineWidth = 6; x.beginPath(); x.arc(190, 300, 66, 3.6, 4.6); x.stroke();
+  x.fillStyle = grad(x, 0, 286, 0, 316, IRON); x.beginPath(); x.roundRect(244, 287, 246, 26, 8); x.fill();
+  x.fillStyle = grad(x, 240, 272, 262, 330, IRON); x.beginPath(); x.roundRect(244, 276, 18, 48, 5); x.fill();
+  x.fillStyle = grad(x, 0, 310, 0, 380, IRON); x.beginPath(); x.moveTo(420, 312); x.lineTo(490, 312); x.lineTo(490, 376); x.lineTo(470, 376); x.lineTo(470, 350); x.lineTo(452, 350); x.lineTo(452, 372); x.lineTo(434, 372); x.lineTo(434, 342); x.lineTo(420, 342); x.closePath(); x.fill();
+  x.fillStyle = '#8a4a2a55'; [[320, 296, 14], [390, 302, 10], [170, 252, 12]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); });
+}); }
+function drawShot(x) {
+  x.fillStyle = grad(x, 150, 200, 370, 460, ['#4a2c14', '#9a6233', '#c98a4b', '#7a4a22', '#3a2210']);
+  x.beginPath(); x.moveTo(200, 230); x.quadraticCurveTo(150, 330, 170, 420); x.quadraticCurveTo(250, 480, 350, 430); x.quadraticCurveTo(380, 330, 320, 230); x.quadraticCurveTo(260, 210, 200, 230); x.fill();
+  x.fillStyle = '#5a3418'; x.beginPath(); x.ellipse(260, 228, 66, 20, -.05, 0, 7); x.fill();
+  x.strokeStyle = '#e0c48a'; x.lineWidth = 7; x.lineCap = 'round'; x.beginPath(); x.moveTo(196, 244); x.quadraticCurveTo(260, 262, 324, 242); x.moveTo(296, 250); x.quadraticCurveTo(320, 300, 300, 330); x.stroke();
+  x.strokeStyle = '#3a2210'; x.lineWidth = 2; x.setLineDash([8, 8]); x.beginPath(); x.moveTo(180, 300); x.quadraticCurveTo(170, 380, 200, 430); x.stroke(); x.setLineDash([]);
+  const ball = (bx, by, r) => { const g = x.createRadialGradient(bx - r * .35, by - r * .4, r * .1, bx, by, r); g.addColorStop(0, '#e8edf1'); g.addColorStop(.45, '#8a939b'); g.addColorStop(1, '#3a4048'); x.fillStyle = g; x.beginPath(); x.arc(bx, by, r, 0, 7); x.fill(); };
+  [[370, 420, 30], [420, 392, 26], [408, 448, 28], [462, 432, 24], [350, 466, 22]].forEach(b => ball(...b));
+}
+function drawBottle(x) { rot(x, .38, () => {
+  x.fillStyle = grad(x, 220, 0, 380, 0, ['#0f3a22', '#2e7a4a', '#5fb07a', '#2a6a40', '#0c2e1b']);
+  x.beginPath(); x.moveTo(276, 150); x.lineTo(324, 150); x.lineTo(326, 230); x.quadraticCurveTo(384, 250, 384, 300); x.lineTo(384, 460); x.quadraticCurveTo(384, 480, 364, 480); x.lineTo(236, 480); x.quadraticCurveTo(216, 480, 216, 460); x.lineTo(216, 300); x.quadraticCurveTo(216, 250, 274, 230); x.closePath(); x.fill();
+  x.fillStyle = '#5a3a1e'; x.beginPath(); x.roundRect(278, 118, 44, 38, 6); x.fill();
+  x.fillStyle = '#c98a4b'; x.fillRect(282, 124, 36, 6);
+  x.fillStyle = '#e9dcb8'; x.beginPath(); x.roundRect(232, 330, 136, 92, 8); x.fill();
+  x.strokeStyle = '#8a7a50'; x.lineWidth = 3; x.strokeRect(242, 340, 116, 72);
+  x.fillStyle = '#6b2a1a'; x.textAlign = 'center'; x.font = '700 30px Georgia, serif'; x.fillText('RUM', 300, 388); x.font = 'italic 13px Georgia, serif'; x.fillText('Tortuga', 300, 405);
+  x.strokeStyle = '#ffffff66'; x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.moveTo(234, 300); x.lineTo(234, 450); x.stroke(); x.beginPath(); x.moveTo(288, 160); x.lineTo(288, 222); x.stroke();
+}); }
+function drawDice(x) {
+  const die = (cx0, cy0, s, a, pips) => {
+    x.save(); x.translate(cx0, cy0); x.rotate(a);
+    const top = [[0, -s], [s, -s / 2], [0, 0], [-s, -s / 2]], left = [[-s, -s / 2], [0, 0], [0, s], [-s, s / 2]], right = [[0, 0], [s, -s / 2], [s, s / 2], [0, s]];
+    const face = (pts, col) => { x.fillStyle = col; x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); x.fill(); x.strokeStyle = '#8a7963'; x.lineWidth = 3; x.stroke(); };
+    face(top, '#fffaf0'); face(left, '#e3d6bb'); face(right, '#cdbfa6');
+    const dot = (u, v, f) => { const p = f === 't' ? [(u - v) * s * .5, -s / 2 + (u + v - 1) * s * .25 - 0] : f === 'l' ? [-s + u * s, -s / 2 + u * s / 2 + v * s] : [u * s, -u * s / 2 + v * s];
+      x.fillStyle = '#2a1a12'; x.beginPath(); x.ellipse(p[0], p[1], s * .09, s * .06, 0, 0, 7); x.fill(); };
+    pips.t.forEach(([u, v]) => dot(u, v, 't')); pips.l.forEach(([u, v]) => dot(u, v, 'l')); pips.r.forEach(([u, v]) => dot(u, v, 'r'));
+    x.restore();
+  };
+  die(220, 300, 96, -.12, { t: [[.5, .5]], l: [[.3, .3], [.7, .7]], r: [[.25, .25], [.5, .5], [.75, .75]] });
+  die(390, 350, 84, .2, { t: [[.3, .3], [.7, .7], [.3, .7], [.7, .3]], l: [[.5, .5]], r: [[.25, .25], [.75, .25], [.25, .75], [.75, .75], [.5, .5]] });
+}
+function drawEarring(x) {
+  x.lineCap = 'round';
+  x.strokeStyle = grad(x, 170, 150, 430, 420, PAL.gold); x.lineWidth = 30; x.beginPath(); x.arc(300, 280, 118, -1.25, 4.4); x.stroke();
+  x.strokeStyle = '#ffffff90'; x.lineWidth = 7; x.beginPath(); x.arc(300, 280, 124, 3.5, 4.3); x.stroke();
+  x.strokeStyle = grad(x, 300, 150, 340, 200, PAL.gold); x.lineWidth = 10; x.beginPath(); x.moveTo(336, 168); x.quadraticCurveTo(360, 150, 344, 132); x.stroke();
+  x.strokeStyle = grad(x, 290, 400, 310, 440, PAL.gold); x.lineWidth = 8; x.beginPath(); x.moveTo(300, 398); x.lineTo(300, 430); x.stroke();
+  const g = x.createRadialGradient(286, 450, 4, 300, 466, 40); g.addColorStop(0, '#ffffff'); g.addColorStop(.5, '#f1ece0'); g.addColorStop(1, '#a9a08e'); x.fillStyle = g; x.beginPath(); x.arc(300, 466, 36, 0, 7); x.fill();
+  x.fillStyle = '#ffd1e0aa'; x.beginPath(); x.ellipse(312, 478, 12, 6, .6, 0, 7); x.fill();
+}
+function drawPistol(x) { rot(x, -.16, () => {
+  x.fillStyle = grad(x, 0, 250, 0, 290, IRON); x.beginPath(); x.roundRect(250, 252, 270, 32, 10); x.fill();
+  x.fillStyle = grad(x, 510, 240, 530, 300, PAL.brass); x.beginPath(); x.roundRect(500, 246, 24, 44, 6); x.fill();
+  x.fillStyle = grad(x, 120, 240, 330, 470, ['#3a2210', '#7a4a22', '#a8683a', '#6a3d1c', '#2e1a0c']);
+  x.beginPath(); x.moveTo(380, 278); x.lineTo(300, 300); x.quadraticCurveTo(250, 312, 214, 360); x.quadraticCurveTo(180, 410, 152, 450); x.quadraticCurveTo(140, 470, 170, 478); x.lineTo(214, 470); x.quadraticCurveTo(238, 420, 270, 360); x.quadraticCurveTo(300, 320, 400, 296); x.closePath(); x.fill();
+  x.fillStyle = grad(x, 140, 440, 220, 490, PAL.brass); x.beginPath(); x.moveTo(150, 452); x.quadraticCurveTo(136, 476, 168, 482); x.lineTo(218, 474); x.lineTo(210, 456); x.closePath(); x.fill();
+  x.strokeStyle = grad(x, 270, 320, 330, 380, PAL.brass); x.lineWidth = 7; x.beginPath(); x.moveTo(250, 340); x.quadraticCurveTo(280, 392, 322, 320); x.stroke();
+  x.strokeStyle = '#2a2f34'; x.lineWidth = 6; x.beginPath(); x.moveTo(286, 318); x.lineTo(280, 352); x.stroke();
+  x.fillStyle = grad(x, 260, 210, 330, 290, IRON); x.beginPath(); x.roundRect(262, 240, 74, 48, 8); x.fill();
+  x.strokeStyle = grad(x, 280, 190, 320, 250, IRON); x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(284, 246); x.quadraticCurveTo(268, 214, 296, 200); x.stroke();
+  x.strokeStyle = '#ffffff55'; x.lineWidth = 5; x.beginPath(); x.moveTo(340, 259); x.lineTo(500, 259); x.stroke();
+}); }
+function drawHourglass(x) {
+  const g1 = x.createLinearGradient(220, 0, 380, 0); g1.addColorStop(0, '#9fd3dd55'); g1.addColorStop(.4, '#e8fbff99'); g1.addColorStop(1, '#7fb8c455');
+  x.fillStyle = g1; x.beginPath(); x.moveTo(222, 168); x.quadraticCurveTo(222, 280, 292, 300); x.quadraticCurveTo(222, 320, 222, 432); x.lineTo(378, 432); x.quadraticCurveTo(378, 320, 308, 300); x.quadraticCurveTo(378, 280, 378, 168); x.closePath(); x.fill();
+  x.fillStyle = '#e8c27a'; x.beginPath(); x.moveTo(252, 238); x.quadraticCurveTo(268, 284, 298, 298); x.lineTo(302, 298); x.quadraticCurveTo(332, 284, 348, 238); x.closePath(); x.fill();
+  x.beginPath(); x.moveTo(296, 300); x.lineTo(304, 300); x.lineTo(304, 380); x.lineTo(296, 380); x.fill();
+  x.beginPath(); x.moveTo(232, 430); x.quadraticCurveTo(300, 360, 368, 430); x.closePath(); x.fill();
+  x.strokeStyle = '#ffffffaa'; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.moveTo(240, 186); x.quadraticCurveTo(242, 250, 270, 282); x.stroke();
+  [[180, 150, 240], [180, 430, 240]].forEach(([y0, yy, w]) => { x.fillStyle = grad(x, 0, yy, 0, yy + 30, ['#3a2210', '#9a6233', '#5a3418']); x.beginPath(); x.roundRect(300 - w / 2 - 10, yy - (yy < 300 ? 10 : 0), w + 20, 26, 8); x.fill(); });
+  [196, 300, 404].forEach((px, i) => { x.fillStyle = grad(x, px - 9, 0, px + 9, 0, PAL.brass); x.beginPath(); x.roundRect(px - 9, 166, 18, 266, 6); x.fill(); x.fillStyle = PAL.brass[0]; [200, 260, 340, 400].forEach(yy => { x.beginPath(); x.ellipse(px, yy, 11, 5, 0, 0, 7); x.fill(); }); if (i === 1) return; });
+}
+function drawScrimshaw(x) { rot(x, -.3, () => {
+  x.fillStyle = grad(x, 150, 200, 450, 420, ['#b8a888', '#f6efdf', '#fffaf0', '#e3d6bb', '#a8957a']);
+  x.beginPath(); x.moveTo(150, 340); x.quadraticCurveTo(170, 220, 300, 200); x.quadraticCurveTo(430, 190, 480, 240); x.quadraticCurveTo(470, 300, 430, 330); x.quadraticCurveTo(300, 420, 170, 400); x.quadraticCurveTo(140, 380, 150, 340); x.fill();
+  x.fillStyle = '#d8c7a6'; x.beginPath(); x.ellipse(160, 370, 16, 32, .2, 0, 7); x.fill();
+  x.strokeStyle = '#2a2a3a'; x.lineWidth = 2.5; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(230, 340); x.quadraticCurveTo(300, 360, 380, 330); x.lineTo(370, 312); x.lineTo(240, 322); x.closePath(); x.stroke();
+  x.beginPath(); x.moveTo(300, 318); x.lineTo(300, 236); x.moveTo(340, 316); x.lineTo(340, 252); x.stroke();
+  x.beginPath(); x.moveTo(302, 240); x.quadraticCurveTo(330, 262, 304, 300); x.moveTo(342, 256); x.quadraticCurveTo(366, 276, 342, 306); x.moveTo(298, 246); x.quadraticCurveTo(270, 270, 296, 300); x.stroke();
+  x.beginPath(); for (let i = 0; i < 6; i++) { x.moveTo(210 + i * 34, 356); x.quadraticCurveTo(227 + i * 34, 346, 244 + i * 34, 356); } x.stroke();
+  x.lineWidth = 1.5; x.beginPath(); x.moveTo(300, 236); x.lineTo(314, 242); x.lineTo(300, 248); x.stroke();
+}); }
+function drawCutlass(x) { rot(x, -.62, () => {
+  x.fillStyle = grad(x, 0, 250, 0, 330, PAL.silver);
+  x.beginPath(); x.moveTo(250, 286); x.lineTo(470, 280); x.quadraticCurveTo(540, 278, 560, 240); x.quadraticCurveTo(560, 300, 480, 322); x.lineTo(250, 314); x.closePath(); x.fill();
+  x.strokeStyle = '#ffffffaa'; x.lineWidth = 4; x.beginPath(); x.moveTo(260, 292); x.lineTo(470, 288); x.stroke();
+  x.fillStyle = grad(x, 200, 220, 280, 380, PAL.brass); x.beginPath(); x.moveTo(250, 250); x.quadraticCurveTo(280, 300, 250, 350); x.lineTo(232, 350); x.quadraticCurveTo(250, 300, 232, 250); x.closePath(); x.fill();
+  x.strokeStyle = grad(x, 130, 300, 250, 380, PAL.brass); x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.moveTo(240, 340); x.quadraticCurveTo(180, 380, 128, 318); x.stroke();
+  x.fillStyle = grad(x, 0, 286, 0, 316, ['#2a1a12', '#5a3a26', '#2a1a12']); x.beginPath(); x.roundRect(130, 287, 104, 28, 10); x.fill();
+  x.strokeStyle = '#c9a36a'; x.lineWidth = 3; for (let i = 0; i < 7; i++) { x.beginPath(); x.moveTo(138 + i * 14, 288); x.lineTo(148 + i * 14, 314); x.stroke(); }
+  x.fillStyle = grad(x, 100, 280, 140, 320, PAL.brass); x.beginPath(); x.arc(122, 301, 18, 0, 7); x.fill();
+}); }
+function drawCasket(x) {
+  x.fillStyle = grad(x, 160, 0, 440, 0, ['#3a1d10', '#7a3d1e', '#a85a2a', '#6a3418', '#2e170c']); x.beginPath(); x.roundRect(160, 292, 280, 150, 10); x.fill();
+  x.fillStyle = grad(x, 0, 190, 0, 300, ['#a85a2a', '#7a3d1e', '#4a2412']); x.beginPath(); x.moveTo(160, 300); x.quadraticCurveTo(160, 200, 300, 196); x.quadraticCurveTo(440, 200, 440, 300); x.closePath(); x.fill();
+  [[180, 196, 446], [300, 190, 446], [420, 196, 446]].forEach(([bx]) => { x.fillStyle = grad(x, bx - 12, 0, bx + 12, 0, PAL.gold); x.beginPath(); x.roundRect(bx - 11, bx === 300 ? 194 : 214, 22, bx === 300 ? 250 : 230, 4); x.fill(); });
+  x.fillStyle = grad(x, 0, 290, 0, 304, PAL.gold); x.fillRect(156, 290, 288, 12);
+  x.fillStyle = grad(x, 270, 300, 330, 360, PAL.gold); x.beginPath(); x.roundRect(276, 304, 48, 56, 8); x.fill(); x.fillStyle = '#2a1a0e'; x.beginPath(); x.arc(300, 324, 7, 0, 7); x.fill(); x.fillRect(297, 326, 6, 18);
+  gem(x, 240, 368, 14, '#d0303a'); gem(x, 360, 368, 14, '#2a5fd0'); gem(x, 300, 236, 16, '#2fae5a');
+  x.strokeStyle = '#ffffff55'; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.moveTo(206, 236); x.quadraticCurveTo(240, 212, 280, 206); x.stroke();
+}
+function drawEmerald(x) {
+  x.strokeStyle = grad(x, 250, 100, 350, 200, PAL.gold); x.lineWidth = 7; x.setLineDash([12, 6]); x.beginPath(); x.moveTo(170, 100); x.quadraticCurveTo(300, 260, 430, 100); x.stroke(); x.setLineDash([]);
+  x.fillStyle = grad(x, 170, 170, 430, 470, PAL.gold); x.beginPath(); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + .39; x.lineTo(300 + Math.cos(a) * 150, 330 + Math.sin(a) * 160); } x.closePath(); x.fill();
+  for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + .39; gem(x, 300 + Math.cos(a) * 140, 330 + Math.sin(a) * 150, 9, '#fff3c4'); }
+  const pts = []; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + .39; pts.push([300 + Math.cos(a) * 118, 330 + Math.sin(a) * 128]); }
+  const inner = pts.map(([a, b]) => [300 + (a - 300) * .5, 330 + (b - 330) * .5]);
+  const shades = ['#0c5a32', '#17824a', '#2fbf72', '#8ff0b8', '#2fbf72', '#17824a', '#0a4a2a', '#0c5a32'];
+  pts.forEach((p, i) => { const q = pts[(i + 1) % 8], r = inner[(i + 1) % 8], s2 = inner[i]; x.fillStyle = shades[i]; x.beginPath(); x.moveTo(...p); x.lineTo(...q); x.lineTo(...r); x.lineTo(...s2); x.closePath(); x.fill(); });
+  x.fillStyle = grad(x, 240, 270, 360, 390, ['#5fe0a0', '#1fa060', '#0c6a3a']); x.beginPath(); inner.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); x.fill();
+  x.fillStyle = '#ffffffb0'; x.beginPath(); x.moveTo(262, 286); x.lineTo(300, 272); x.lineTo(286, 300); x.closePath(); x.fill();
+  x.fillStyle = grad(x, 280, 160, 320, 200, PAL.gold); x.beginPath(); x.arc(300, 174, 18, 0, 7); x.fill(); x.fillStyle = '#6b4510'; x.beginPath(); x.arc(300, 174, 8, 0, 7); x.fill();
+}
 const DETAILS = {
   watch: { text: "Engraved on the face: 'To E., come home safe. M.'", draw: x => { x.fillStyle = '#5a4220'; x.textAlign = 'center'; x.font = 'italic 600 14px Georgia, serif'; x.fillText('To E., come home safe', 300, 362); x.fillText('M.', 300, 379); } },
   dagger: { text: "Maker's mark: a tiny anchor, the sign of the Harbour Forge.", draw: x => rot(x, -.6, () => { x.strokeStyle = '#3d454e'; x.lineWidth = 2.4; x.lineCap = 'round'; x.beginPath(); x.moveTo(268, 290); x.lineTo(268, 310); x.moveTo(262, 294); x.lineTo(274, 294); x.moveTo(259, 303); x.quadraticCurveTo(268, 316, 277, 303); x.stroke(); x.beginPath(); x.arc(268, 287, 3, 0, 7); x.stroke(); }) },
   compass: { text: "Scratched under the needle: the sloop's name, 'Kestrel'.", draw: x => { x.fillStyle = '#5a4220'; x.textAlign = 'center'; x.font = 'italic 700 13px Georgia, serif'; x.fillText('Kestrel', 300, 372); } },
   goblet: { text: "Engraved under the rim: the crew's pact, 'Share alike'.", draw: x => { x.fillStyle = '#6b4510'; x.textAlign = 'center'; x.font = '700 11px Georgia, serif'; x.fillText('· SHARE · ALIKE ·', 300, 186); } },
+  cutlass: { text: 'Thirteen small notches along the spine, one for every ship the Kestrel took.', draw: x => rot(x, -.62, () => { x.strokeStyle = '#3d454e'; x.lineWidth = 2.5; for (let i = 0; i < 13; i++) { x.beginPath(); x.moveTo(280 + i * 14, 280); x.lineTo(284 + i * 14, 287); x.stroke(); } }) },
+  casket: { text: "Scratched inside the lid: 'For Anne, when I come home rich'.", draw: x => { x.fillStyle = '#f6d36b'; x.textAlign = 'center'; x.font = 'italic 700 13px Georgia, serif'; x.fillText('For Anne', 300, 262); } },
+  emerald: { text: "Tiny letters on the setting: 'The Kestrel's Eye'.", draw: x => { x.fillStyle = '#6b4510'; x.textAlign = 'center'; x.font = '700 10px Georgia, serif'; x.fillText("· KESTREL'S · EYE ·", 300, 484); } },
   crown: { text: "Inscribed on the band: 'Regina Maris', queen of the sea.", draw: x => { x.fillStyle = '#6b4510'; x.textAlign = 'center'; x.font = '700 10px Georgia, serif'; x.fillText('· REGINA · MARIS ·', 300, 391); } }
 };
 const ITEMS = [
@@ -1470,6 +1761,17 @@ const ITEMS = [
   { id: 'doubloon', name: 'Gold doubloons', rar: 'Common', val: 45, draw: drawDoubloon, story: "Two coins the sea fused together, from the crew's shared purse." },
   { id: 'horn', name: 'Powder horn', rar: 'Rare', val: 140, draw: drawHorn, story: 'Carved from an ox horn and capped in brass to keep the powder dry.' },
   { id: 'compass', name: "Captain's brass compass", rar: 'Epic', val: 450, draw: drawCompass, story: 'It still points true, if a little stubbornly.' },
+  { id: 'key', name: 'Iron cabin key', rar: 'Common', val: 32, draw: drawKey, story: 'It opened the captain\'s cabin. Nobody else on board had one.' },
+  { id: 'shot', name: 'Pouch of lead shot', rar: 'Common', val: 36, draw: drawShot, story: 'Musket balls in a stitched leather pouch, ready for the next fight.' },
+  { id: 'bottle', name: 'Rum bottle', rar: 'Common', val: 44, draw: drawBottle, story: 'Still corked. The crew must have been saving it for something.' },
+  { id: 'dice', name: 'Bone dice', rar: 'Common', val: 48, draw: drawDice, story: 'Carved by hand below decks. One of them is suspiciously lucky.' },
+  { id: 'earring', name: 'Gold hoop earring', rar: 'Rare', val: 110, draw: drawEarring, story: 'A sailor wore gold to pay for his own burial, wherever the sea left him.' },
+  { id: 'pistol', name: 'Flintlock pistol', rar: 'Rare', val: 150, draw: drawPistol, story: "The bosun's pistol. Brass on the grip, salt in the barrel." },
+  { id: 'hourglass', name: 'Ship\'s hourglass', rar: 'Rare', val: 130, draw: drawHourglass, story: 'Turned every half hour to keep the watch. The sand never ran out.' },
+  { id: 'scrimshaw', name: 'Scrimshaw tooth', rar: 'Rare', val: 140, draw: drawScrimshaw, story: 'A whale tooth etched with the Kestrel under full sail.' },
+  { id: 'cutlass', name: 'Captain\'s cutlass', rar: 'Epic', val: 420, draw: drawCutlass, story: 'Captain Kestrel never drew it in anger. She never needed to.' },
+  { id: 'casket', name: 'Jewel casket', rar: 'Epic', val: 460, draw: drawCasket, story: 'Small enough to hide, heavy enough to matter.' },
+  { id: 'emerald', name: "The Kestrel's Eye", rar: 'Legendary', val: 1800, draw: drawEmerald, story: 'The emerald that gave the sloop its fortune and its curse.' },
   { id: 'goblet', name: 'Jewelled goblet', rar: 'Legendary', val: 1900, draw: drawGoblet, story: 'The captain drank from it the night the Kestrel took a treasure ship.' }
 ];
 ITEMS.forEach(i => { i.val = CFG.itemValue[i.id]; });
@@ -1485,11 +1787,12 @@ SS.thumb = id => {
 };
 
 /* ---------- layers ---------- */
-const itemC = mk(), grimeC = mk(), tarnC = mk(), scratchC = mk(), scratchM = mk(), shadowC = mk(), sheenC = mk(), detailC = mk(), patinaC = mk();
+const itemC = mk(), grimeC = mk(), tarnC = mk(), scratchC = mk(), scratchM = mk(), shadowC = mk(), sheenC = mk(), detailC = mk(), patinaC = mk(), coralC = mk();
 const tarnSmall = document.createElement('canvas'); tarnSmall.width = tarnSmall.height = GRID;
 const ix = itemC.getContext('2d', { willReadFrequently: true }), gx = grimeC.getContext('2d', { willReadFrequently: true });
 let itemA = null, cells = new Uint8Array(GRID * GRID), tarn = new Float32Array(GRID * GRID), tarn0 = 1, tarnSum = 1, tarnDirty = true, scrDirty = true;
-let samples = [], lastGrime = null;
+let samples = [], lastGrime = null, plates = [], coralD = null;
+const kx = coralC.getContext('2d', { willReadFrequently: true });
 let cur = null, tool = SS.val('tools');
 const T = () => CFG.tools[tool - 1];
 let parts = [], texts = [], shake = 0, grimeFade = 1;
@@ -1525,32 +1828,129 @@ function newLump(entry) {
   }
   bs.forEach(b => { b.max = b.hp = T().taps; });
   const dx = detailC.getContext('2d'); dx.clearRect(0, 0, WS, WS); if (DETAILS[item.id]) { dx.save(); DETAILS[item.id].draw(dx); dx.restore(); }
-  buildGrime();
-  cur = { item, q: entry, phase: 'scrub', bs, scratches: 0, perfect: 0, left: 1, polish: 0, t: 0, revealed: false };
-  grimeFade = 1;
+  const gunk = gunkFor(entry, item);
+  buildGrime(gunk);
+  cur = { item, q: entry, phase: 'scrub', bs, scratches: 0, perfect: 0, left: 1, polish: 0, t: 0, revealed: false, gunk };
+  grimeFade = 1; if (scrubBP) scrubBP.frequency.value = CFG.gunk[gunk].snd;
+  say(300, 74, CFG.gunk[gunk].name, CFG.gunk[gunk].col);
   ui();
 }
-function buildGrime() {
+/* the gunk a lump comes up in: iron rusts, the shallows silt up, deep water grows coral */
+function gunkFor(e, item) {
+  if (e.gunk && CFG.gunk[e.gunk]) return e.gunk;
+  let g;
+  if (!S.restored && !Object.keys(S.found).length) g = 'weed';
+  else if (CFG.ironItems.includes(item.id)) g = 'rust';
+  else {
+    const d = typeof e.d === 'number' ? e.d : { Common: 0, Rare: 1, Epic: 2, Legendary: 2 }[item.rar], r = Math.random();
+    g = d <= 0 ? (r < .55 ? 'silt' : 'weed') : d === 1 ? (r < .25 ? 'silt' : r < .7 ? 'weed' : 'coral') : (r < .6 ? 'coral' : 'weed');
+  }
+  e.gunk = g; SS.save(); return g;
+}
+const blob = (c, x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+function buildGrime(kind) {
+  kind = kind || 'weed';
   gx.clearRect(0, 0, WS, WS); gx.globalCompositeOperation = 'source-over';
-  for (const r of [10, 22]) for (let a = 0; a < 16; a++) gx.drawImage(itemC, Math.cos(a / 16 * 6.283) * r, Math.sin(a / 16 * 6.283) * r);
+  const dil = kind === 'silt' ? [12, 26] : kind === 'rust' ? [8, 18] : [10, 22];
+  for (const r of dil) for (let a = 0; a < 16; a++) gx.drawImage(itemC, Math.cos(a / 16 * 6.283) * r, Math.sin(a / 16 * 6.283) * r);
   gx.fillStyle = '#000';
-  for (let k = 0, n = 0; k < 600 && n < 26; k++) { const x = rnd(60, 540), y = rnd(60, 540); if (alphaAt(x, y) < 100) continue; n++; gx.beginPath(); gx.arc(x, y, rnd(18, 40), 0, 7); gx.fill(); }
+  const br = kind === 'silt' ? [26, 46] : kind === 'rust' ? [12, 26] : [18, 40], bn = kind === 'rust' ? 44 : 26;
+  for (let k = 0, n = 0; k < 900 && n < bn; k++) { const x = rnd(60, 540), y = rnd(60, 540); if (alphaAt(x, y) < 100) continue; n++; blob(gx, x, y, rnd(...br)); }
   gx.globalCompositeOperation = 'source-atop';
-  gx.fillStyle = '#4b5a3a'; gx.fillRect(0, 0, WS, WS);
-  const cols = ['#3b4a2e', '#5c6b44', '#6f6a4a', '#2f3a26', '#7c7d58', '#8a8466', '#55603d'];
-  for (let i = 0; i < 1500; i++) { gx.globalAlpha = rnd(.5, .95); gx.fillStyle = cols[i % cols.length]; gx.beginPath(); gx.arc(rnd(0, WS), rnd(0, WS), rnd(2, 10), 0, 7); gx.fill(); }
-  gx.globalAlpha = .9; gx.fillStyle = '#d6cfbd';
-  for (let i = 0; i < 160; i++) { gx.beginPath(); gx.arc(rnd(0, WS), rnd(0, WS), rnd(1, 3.2), 0, 7); gx.fill(); }
-  gx.strokeStyle = '#2c5638'; gx.lineCap = 'round';
-  for (let i = 0; i < 46; i++) { const x = rnd(40, 560), y = rnd(40, 560); gx.lineWidth = rnd(2, 4.5); gx.beginPath(); gx.moveTo(x, y); gx.bezierCurveTo(x + rnd(-30, 30), y - rnd(10, 40), x + rnd(-40, 40), y - rnd(30, 60), x + rnd(-30, 30), y - rnd(40, 80)); gx.stroke(); }
-  gx.globalAlpha = 1;
+  const dots = (n, cols, r0, r1, a0, a1) => { for (let i = 0; i < n; i++) { gx.globalAlpha = rnd(a0, a1); gx.fillStyle = cols[i % cols.length]; blob(gx, rnd(0, WS), rnd(0, WS), rnd(r0, r1)); } gx.globalAlpha = 1; };
+  if (kind === 'silt') {
+    gx.fillStyle = '#b49c72'; gx.fillRect(0, 0, WS, WS);
+    dots(1400, ['#c8b088', '#a68d63', '#d9c7a0', '#9b8258', '#bfa77c', '#e3d4b0'], 2, 9, .35, .75);
+    gx.lineCap = 'round';
+    for (let y = 30; y < WS; y += rnd(18, 28)) {            // ripple marks left by the current
+      const ph = rnd(0, 6), amp = rnd(3, 6);
+      for (const [off, col, a] of [[3, '#7f6a47', .45], [0, '#efe3c4', .6]]) {
+        gx.globalAlpha = a; gx.strokeStyle = col; gx.lineWidth = 2.2; gx.beginPath();
+        for (let x = 0; x <= WS; x += 10) { const yy = y + off + Math.sin(x / 34 + ph) * amp; x ? gx.lineTo(x, yy) : gx.moveTo(x, yy); }
+        gx.stroke();
+      }
+    }
+    gx.globalAlpha = .95;
+    for (let i = 0; i < 46; i++) {                            // shell bits
+      const x = rnd(40, 560), y = rnd(40, 560), r = rnd(3, 6.5), a = rnd(0, 6.28);
+      gx.fillStyle = ['#f6eee2', '#f3cbb9', '#e8dcc6'][i % 3]; gx.beginPath(); gx.arc(x, y, r, a, a + Math.PI); gx.fill();
+      gx.strokeStyle = '#b79f80'; gx.lineWidth = .8; for (let k = 1; k < 4; k++) { const t = a + Math.PI * k / 4; gx.beginPath(); gx.moveTo(x, y); gx.lineTo(x + Math.cos(t) * r, y + Math.sin(t) * r); gx.stroke(); }
+    }
+    gx.fillStyle = '#77736a'; for (let i = 0; i < 26; i++) blob(gx, rnd(40, 560), rnd(40, 560), rnd(2.5, 5));
+    gx.globalAlpha = 1;
+  } else if (kind === 'rust') {
+    gx.fillStyle = '#7b3a1a'; gx.fillRect(0, 0, WS, WS);
+    dots(1700, ['#8f4420', '#a9541f', '#5c2a12', '#c06a2a', '#7a3516', '#d08436', '#4a2410'], 2, 9, .6, .95);
+    gx.lineCap = 'round';
+    for (let i = 0; i < 34; i++) {                            // orange drip streaks
+      const x = rnd(40, 560), y = rnd(40, 520), L = rnd(18, 60);
+      gx.globalAlpha = rnd(.45, .7); gx.strokeStyle = i % 3 ? '#d9822e' : '#f0a24a'; gx.lineWidth = rnd(2, 4);
+      gx.beginPath(); gx.moveTo(x, y); gx.bezierCurveTo(x + rnd(-4, 4), y + L * .3, x + rnd(-5, 5), y + L * .7, x + rnd(-3, 3), y + L); gx.stroke();
+    }
+    for (let i = 0; i < 140; i++) {                           // flakes
+      const x = rnd(20, 580), y = rnd(20, 580), r = rnd(3, 8), n = 3 + (i % 3);
+      gx.globalAlpha = .75; gx.fillStyle = i % 4 ? '#3d1d0c' : '#e8a858'; gx.beginPath();
+      for (let k = 0; k < n; k++) { const a = k / n * 6.28 + rnd(-.4, .4), rr = r * rnd(.6, 1.1); k ? gx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr) : gx.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+      gx.closePath(); gx.fill();
+    }
+    gx.fillStyle = '#2a1408'; gx.globalAlpha = .8; for (let i = 0; i < 90; i++) blob(gx, rnd(20, 580), rnd(20, 580), rnd(1.2, 2.8));
+    gx.globalAlpha = 1;
+  } else if (kind === 'coral') {
+    gx.fillStyle = '#857470'; gx.fillRect(0, 0, WS, WS);
+    dots(1100, ['#9a8784', '#7a6b6a', '#a8958f', '#6f6260', '#b39c94'], 2, 8, .4, .8);
+    gx.globalAlpha = .7; gx.fillStyle = '#e9ddd2'; for (let i = 0; i < 120; i++) blob(gx, rnd(0, WS), rnd(0, WS), rnd(1, 2.6));
+    gx.globalAlpha = 1;
+  } else {
+    gx.fillStyle = '#4b5a3a'; gx.fillRect(0, 0, WS, WS);
+    dots(1500, ['#3b4a2e', '#5c6b44', '#6f6a4a', '#2f3a26', '#7c7d58', '#8a8466', '#55603d'], 2, 10, .5, .95);
+    gx.globalAlpha = .9; gx.fillStyle = '#d6cfbd';
+    for (let i = 0; i < 160; i++) blob(gx, rnd(0, WS), rnd(0, WS), rnd(1, 3.2));
+    gx.strokeStyle = '#2c5638'; gx.lineCap = 'round';
+    for (let i = 0; i < 46; i++) { const x = rnd(40, 560), y = rnd(40, 560); gx.lineWidth = rnd(2, 4.5); gx.beginPath(); gx.moveTo(x, y); gx.bezierCurveTo(x + rnd(-30, 30), y - rnd(10, 40), x + rnd(-40, 40), y - rnd(30, 60), x + rnd(-30, 30), y - rnd(40, 80)); gx.stroke(); }
+    gx.globalAlpha = 1;
+  }
   const v = gx.createRadialGradient(300, 260, 60, 300, 300, 330); v.addColorStop(0, '#ffffff10'); v.addColorStop(1, '#00000080');
   gx.fillStyle = v; gx.fillRect(0, 0, WS, WS);
   gx.globalCompositeOperation = 'source-over';
   const d = gx.getImageData(0, 0, WS, WS).data; samples = [];
   for (let y = 2; y < WS; y += 5) for (let x = 2; x < WS; x += 5) { const p = y * WS + x; if (d[p * 4 + 3] > 200) samples.push(p); }
   lastGrime = d;
+  buildCoral(kind === 'coral', d);
   makeShadow(grimeC);
+}
+/* coral grows in clumps on top of the film; each clump takes a few passes, then cracks off whole */
+function buildCoral(on, d) {
+  kx.clearRect(0, 0, WS, WS); plates = []; coralD = null;
+  if (!on) return;
+  const PALS = [['#f28b82', '#d9606b', '#ffc9bf'], ['#f3d6b6', '#d2ab86', '#fff3e2'], ['#c98bd9', '#9c63b5', '#efd0f7'], ['#ff9f6b', '#dc7443', '#ffd5b8']];
+  for (let k = 0, minD = 64; k < 1200 && plates.length < 13; k++) {
+    if (k === 600) minD = 50;
+    const x = rnd(50, 550), y = rnd(50, 550); if (d[((y | 0) * WS + (x | 0)) * 4 + 3] < 220) continue;
+    if (plates.some(p => Math.hypot(p.x - x, p.y - y) < minD)) continue;
+    const r = rnd(28, 42); plates.push({ x, y, r, hp: r * CFG.gunk.coral.plateHp, max: r * CFG.gunk.coral.plateHp, dead: false, seed: Math.random() * 6, pal: PALS[plates.length % PALS.length] });
+  }
+  for (const p of plates) {
+    const [base, dark, lite] = p.pal;
+    kx.fillStyle = dark; for (let i = 0; i < 12; i++) { const a = rnd(0, 6.28), rr = rnd(0, p.r * .55); blob(kx, p.x + Math.cos(a) * rr, p.y + Math.sin(a) * rr + 2, p.r * rnd(.35, .5)); }
+    kx.fillStyle = base; for (let i = 0; i < 12; i++) { const a = rnd(0, 6.28), rr = rnd(0, p.r * .5); blob(kx, p.x + Math.cos(a) * rr, p.y + Math.sin(a) * rr, p.r * rnd(.3, .45)); }
+    for (let i = 0; i < 16; i++) {                            // knobs with a lit top
+      const a = rnd(0, 6.28), rr = p.r * rnd(.25, .8), x = p.x + Math.cos(a) * rr, y = p.y + Math.sin(a) * rr, s = rnd(3.5, 7.5);
+      kx.fillStyle = dark; blob(kx, x + 1, y + 1.5, s); kx.fillStyle = base; blob(kx, x, y, s); kx.fillStyle = lite; blob(kx, x - s * .3, y - s * .35, s * .45);
+    }
+    kx.fillStyle = '#3a1e1e55'; for (let i = 0; i < 22; i++) { const a = rnd(0, 6.28), rr = rnd(0, p.r * .75); blob(kx, p.x + Math.cos(a) * rr, p.y + Math.sin(a) * rr, rnd(.8, 1.8)); }
+  }
+  kx.globalCompositeOperation = 'destination-in'; kx.drawImage(grimeC, 0, 0); kx.globalCompositeOperation = 'source-over';
+  coralD = kx.getImageData(0, 0, WS, WS).data;
+}
+function crackPlate(p) {
+  p.dead = true;
+  kx.globalCompositeOperation = 'destination-out'; kx.fillStyle = '#000'; kx.beginPath();
+  for (let k = 0; k < 14; k++) { const a = k / 14 * 6.283, rr = p.r * rnd(1.05, 1.3); k ? kx.lineTo(p.x + Math.cos(a) * rr, p.y + Math.sin(a) * rr) : kx.moveTo(p.x + Math.cos(a) * rr, p.y + Math.sin(a) * rr); }
+  kx.closePath(); kx.fill(); kx.globalCompositeOperation = 'source-over';
+  gx.globalCompositeOperation = 'destination-out'; blob(gx, p.x, p.y, p.r * .9); gx.globalCompositeOperation = 'source-over';
+  coralD = kx.getImageData(0, 0, WS, WS).data;
+  for (const c of p.pal) spawn(p.x, p.y, 6, c, 'chip', 260);
+  burst(.14, 1600, .2); blip(320, .09, 'square', .05); blip(190, .14, 'triangle', .06, .03); shake = Math.max(shake, 4);
 }
 function makeShadow(src) {
   const sx = shadowC.getContext('2d'); sx.clearRect(0, 0, WS, WS); sx.save();
@@ -1559,13 +1959,13 @@ function makeShadow(src) {
 }
 
 /* ---------- sound ---------- */
-let AC = null, scrubG = null, polG = null, polO = null, noiseBuf = null, lastScrub = 0, lastPol = 0;
+let scrubBP = null, AC = null, scrubG = null, polG = null, polO = null, noiseBuf = null, lastScrub = 0, lastPol = 0;
 function audio() {
   const a = SS.ac(); if (!a || AC) return; AC = a;
   try {
     noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const src = AC.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
-    const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1500; bp.Q.value = .7;
+    const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = cur && CFG.gunk[cur.gunk] ? CFG.gunk[cur.gunk].snd : 1500; bp.Q.value = .7; scrubBP = bp;
     scrubG = AC.createGain(); scrubG.gain.value = 0; src.connect(bp); bp.connect(scrubG); scrubG.connect(AC.destination); src.start();
     polO = AC.createOscillator(); polO.type = 'sine'; polO.frequency.value = 900; polG = AC.createGain(); polG.gain.value = 0; polO.connect(polG); polG.connect(AC.destination); polO.start();
   } catch (e) { noiseBuf = null; }
@@ -1598,19 +1998,25 @@ const say = (x, y, t, col) => texts.push({ x, y, t, col, life: 0 });
 const R = () => T().brushR, PW = 200;
 const shown = () => Math.min(1, cur.polish / .97);
 function scrubLine(a, b, dt) {
-  const d = Math.hypot(b.x - a.x, b.y - a.y), r = R(), n = Math.max(1, Math.ceil(d / (r * .35))), str = T().scrub;
+  const G = CFG.gunk[cur.gunk] || CFG.gunk.weed, d = Math.hypot(b.x - a.x, b.y - a.y), r = R(), n = Math.max(1, Math.ceil(d / (r * .35))), str = Math.min(1, T().scrub * G.str);
   gx.globalCompositeOperation = 'destination-out';
   for (let i = 1; i <= n; i++) {
     const x = a.x + (b.x - a.x) * i / n, y = a.y + (b.y - a.y) * i / n, g = gx.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, `rgba(0,0,0,${str})`); g.addColorStop(1, 'rgba(0,0,0,0)'); gx.fillStyle = g; gx.fillRect(x - r, y - r, r * 2, r * 2);
   }
   gx.globalCompositeOperation = 'source-over';
-  if (Math.random() < .35 && d > 2) spawn(b.x, b.y, 2, ['#5c6b44', '#7c7d58', '#8fd0d8'][Math.floor(Math.random() * 3)], 'fleck', 120);
+  if (plates.length) {
+    const hit = d / n * T().scrub / CFG.tools[0].scrub;
+    for (let i = 1; i <= n; i++) { const x = a.x + (b.x - a.x) * i / n, y = a.y + (b.y - a.y) * i / n;
+      for (const p of plates) if (!p.dead && Math.hypot(p.x - x, p.y - y) < p.r + r * .5) { p.hp -= hit; if (p.hp <= 0) crackPlate(p); } }
+  }
+  const FL = { weed: ['#5c6b44', '#7c7d58', '#8fd0d8'], silt: ['#d9c7a0', '#bfa77c', '#f4ece0'], rust: ['#c06a2a', '#7a3516', '#e8a858'], coral: ['#a8958f', '#e9ddd2', '#8fd0d8'] }[cur.gunk] || ['#5c6b44'];
+  if (Math.random() < (cur.gunk === 'silt' ? .6 : .35) && d > 2) spawn(b.x, b.y, cur.gunk === 'silt' ? 3 : 2, FL[Math.floor(Math.random() * 3)], cur.gunk === 'rust' ? 'chip' : 'fleck', cur.gunk === 'rust' ? 90 : 120);
   setG(scrubG, Math.min(.22, d / Math.max(dt, .008) / 4000)); lastScrub = performance.now();
 }
 function checkGrime() {
   lastGrime = gx.getImageData(0, 0, WS, WS).data; let n = 0;
-  for (const p of samples) if (lastGrime[p * 4 + 3] > 60) n++;
+  for (const p of samples) if (lastGrime[p * 4 + 3] > 60 || (coralD && coralD[p * 4 + 3] > 60)) n++;
   cur.left = samples.length ? n / samples.length : 0;
   if (cur.left <= .12 && cur.phase === 'scrub') { grimeFade = .999; spawn(300, 300, 46, '#9fe3ee', 'drop', 340); burst(.35, 900, .12); startReveal(); }
   else ui(true);
@@ -1638,10 +2044,10 @@ function scratch(b) {
 }
 function startReveal() {
   cur.phase = 'reveal'; cur.t = 0; cur.revealed = true; cur.known = !!S.found[cur.item.id];
-  if (cur.known) setTimeout(() => { if (cur && cur.revealed && cur.phase !== 'done') say(300, 540, 'Already found: quick clean unlocked', '#5fd39a'); }, 700);
   const it = cur.item, col = RAR[it.rar].c;
   $('btag').textContent = cur.known ? it.rar : it.rar + ' · New find'; $('btag').style.background = col; $('bname').textContent = it.name; $('bname').style.color = col;
   $('banner').classList.add('on'); fanfare(it.rar);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ['flash', 'ringfx'].concat(it.rar === 'Common' ? [] : ['ringfx']).forEach((k, i) => setTimeout(() => { const d = document.createElement('div'); d.className = k; d.style.setProperty('--fc', col); $('fig').appendChild(d); setTimeout(() => d.remove(), 1000); }, i * 140));
   spawn(300, 300, it.rar === 'Legendary' ? 90 : it.rar === 'Epic' ? 50 : 22, col, 'spark', it.rar === 'Common' ? 200 : 360);
   ui();
 }
@@ -1672,10 +2078,10 @@ function starsFor() {
 }
 function takeOffBench(entry) { const i = S.queue.indexOf(entry); if (i >= 0) S.queue.splice(i, 1); }
 function finish(quick) {
-  if (!cur || cur.phase === 'done' || (quick && !(cur.revealed && cur.known))) return;
+  if (!cur || cur.phase === 'done' || (quick && !S.found[cur.item.id])) return;
   const it = cur.item; let stars;
   if (quick) {
-    stars = CFG.quickStars; gx.clearRect(0, 0, WS, WS); makeShadow(itemC); cur.bs.forEach(b => b.dead = true);
+    stars = CFG.quickStars; gx.clearRect(0, 0, WS, WS); kx.clearRect(0, 0, WS, WS); plates = []; coralD = null; makeShadow(itemC); cur.bs.forEach(b => b.dead = true);
     for (let i = 0; i < tarn.length; i++) tarn[i] *= .3; tarnDirty = true;
   } else stars = starsFor();
   cur.phase = 'done'; cur.stars = stars; setG(scrubG, 0); setG(polG, 0);
@@ -1684,7 +2090,7 @@ function finish(quick) {
   if (gotDet) S.details[it.id] = true;
   S.restored++; S.found[it.id] = Math.max(prev, stars);
   SS.addStock({ id: it.id, rar: it.rar, stars, det: !!gotDet, val: value });
-  takeOffBench(cur.q); SS.save(); if (!prev && SS.checkMaster) SS.checkMaster();
+  takeOffBench(cur.q); SS.save(); if (SS.checkMaster) SS.checkMaster();
   $('cbest').textContent = !prev ? 'Added to your collection' : stars > prev ? `New best! Up from ${prev}★` : `Your best: ${prev}★`;
   $('cbest').className = 'best' + (!prev || stars > prev ? ' new' : '');
   const extras = [];
@@ -1750,13 +2156,13 @@ function ui(light) {
   const pn = ph === 'polish' ? starsFor() : ph === 'done' ? cur.stars : 0;
   if (pn !== ui.pn) { ui.pn = pn; const pv = $('pv'); pv.innerHTML = pn ? '<b>' + '\u2605'.repeat(pn) + '</b>' + '\u2605'.repeat(5 - pn) : ''; pv.setAttribute('aria-label', pn ? pn + ' of 5 stars' : ''); }
   if (light) { $('finish').disabled = !(ph === 'polish' && shown() >= .5); return; }
-  const can = !!(cur.revealed && cur.known && ph !== 'done'), canSell = !cur.revealed && ph !== 'done';
-  $('rhint').textContent = HINTS[ph] + (ph === 'scrub' ? ` Or sell it as it is to the lump dealer for ${SS.DEALER[cur.item.rar]} coins.` : '') + (cur.revealed && ph !== 'done' && ph !== 'reveal' ? (cur.known ? ' Already in your collection, so you can quick clean it.' : ' New find: restore it by hand to add it to your collection.') : '');
+  const kn = !!S.found[cur.item.id], can = kn && ph !== 'done', canSell = !cur.revealed && ph !== 'done';
+  $('rhint').textContent = (ph === 'scrub' && CFG.gunk[cur.gunk] ? CFG.gunk[cur.gunk].hint : HINTS[ph]) + (ph === 'scrub' ? ` Or sell it as it is to the lump dealer for ${SS.DEALER[cur.item.rar]} coins.` : '') + (ph !== 'done' && ph !== 'reveal' && (cur.revealed || kn) ? (kn ? ' Already in your collection, so you can quick clean it.' : ' New find: restore it by hand to add it to your collection.') : '');
   $('sell').disabled = !canSell; $('sell').textContent = canSell ? `Sell unrestored (+${SS.DEALER[cur.item.rar]})` : 'Sell unrestored';
   $('quick').title = can ? 'Finish now at 3 stars' : 'Only for items already in your collection';
   $('finish').disabled = !(ph === 'polish' && shown() >= .5);
   $('quick').disabled = !can;
-  $('quick').textContent = ph === 'done' ? 'Quick clean (3★)' : !cur.revealed ? 'Quick clean: reveal first' : cur.known ? 'Quick clean (3★)' : 'New find: no quick clean';
+  $('quick').textContent = ph === 'done' || kn ? 'Quick clean (3★)' : !cur.revealed ? 'Quick clean: repeat finds only' : 'New find: no quick clean';
   $('quick').classList.toggle('ready', can);
 }
 function setTool(t) {
@@ -1795,6 +2201,45 @@ $('lumps').addEventListener('click', e => {
 });
 
 /* ---------- canvas, input, loop ---------- */
+/* tools and clutter around the restoring mat, drawn once into the bench background (decoration only) */
+function benchProps(b, W, H, mx, mw) {
+  const side = mx - 16; if (side < 90) return;
+  const k = Math.max(.6, Math.min(1.5, Math.min(side / 190, H / 420))), ink = '#2a1a0e', sh = (x, y, rx) => { b.fillStyle = '#0000004d'; b.beginPath(); b.ellipse(x, y, rx, rx * .28, 0, 0, 7); b.fill(); };
+  b.save(); b.lineJoin = 'round'; b.lineCap = 'round';
+  // left: wooden bucket of sea water with a scrub brush
+  const tall = H >= 320;
+  let x = side * .48, y = tall ? H * .62 : H * .5;
+  b.save(); b.translate(x, y); b.scale(k, k); sh(0, 52, 58);
+  b.fillStyle = '#8a5a30'; b.strokeStyle = ink; b.lineWidth = 2.5; b.beginPath(); b.moveTo(-44, -30); b.lineTo(44, -30); b.lineTo(36, 50); b.lineTo(-36, 50); b.closePath(); b.fill(); b.stroke();
+  b.strokeStyle = '#00000033'; b.lineWidth = 2; [-20, 0, 20].forEach(v => { b.beginPath(); b.moveTo(v, -30); b.lineTo(v * .85, 50); b.stroke(); });
+  b.strokeStyle = '#8f98a0'; b.lineWidth = 5; [-14, 34].forEach(v => { b.beginPath(); b.moveTo(-44 + (v + 30) * .1, v); b.lineTo(44 - (v + 30) * .1, v); b.stroke(); });
+  b.fillStyle = '#3a9fb8'; b.strokeStyle = ink; b.lineWidth = 2; b.beginPath(); b.ellipse(0, -30, 44, 11, 0, 0, 7); b.fill(); b.stroke();
+  b.fillStyle = '#bff0f8aa'; b.beginPath(); b.ellipse(-12, -32, 16, 3.5, 0, 0, 7); b.fill();
+  b.save(); b.translate(18, -44); b.rotate(.5); b.fillStyle = '#c98a4a'; b.strokeStyle = ink; b.beginPath(); b.roundRect(-8, -40, 16, 46, 6); b.fill(); b.stroke(); b.fillStyle = '#e9d9a8'; for (let i = -6; i <= 6; i += 3) b.fillRect(i - .8, 6, 1.6, 9); b.restore();
+  b.restore();
+  // left, lower: a damp rag
+  if (tall) {
+  x = side * .5; y = H * .9; b.save(); b.translate(x, y); b.scale(k, k);
+  b.fillStyle = '#d8cfb4'; b.strokeStyle = ink; b.lineWidth = 2; b.beginPath(); b.moveTo(-40, 4); b.quadraticCurveTo(-30, -16, -6, -10); b.quadraticCurveTo(14, -20, 36, -6); b.quadraticCurveTo(44, 8, 20, 12); b.quadraticCurveTo(-4, 18, -40, 4); b.fill(); b.stroke();
+  b.strokeStyle = '#a89c7c'; b.lineWidth = 1.5; b.beginPath(); b.moveTo(-26, 2); b.quadraticCurveTo(-6, -6, 18, 2); b.stroke(); b.restore();
+  }
+  // right: polish tin, chisel and mallet
+  x = W - side * .5; y = tall ? H * .55 : H * .45; b.save(); b.translate(x, y); b.scale(k, k); sh(0, 22, 40);
+  b.fillStyle = '#c9963f'; b.strokeStyle = ink; b.lineWidth = 2; b.beginPath(); b.roundRect(-34, -6, 68, 26, 6); b.fill(); b.stroke();
+  b.fillStyle = '#e0b25a'; b.beginPath(); b.ellipse(0, -6, 34, 9, 0, 0, 7); b.fill(); b.stroke();
+  b.fillStyle = '#7a2f2a'; b.beginPath(); b.ellipse(0, -6, 20, 5, 0, 0, 7); b.fill();
+  b.fillStyle = '#f3e3b8'; b.beginPath(); b.roundRect(-18, 2, 36, 12, 3); b.fill();
+  b.fillStyle = '#7a2f2a'; b.font = '700 9px Nunito, sans-serif'; b.textAlign = 'center'; b.fillText('SHINE', 0, 11.5);
+  b.restore();
+  if (tall) { x = W - side * .55; y = H * .82; b.save(); b.translate(x, y); b.scale(k, k); b.rotate(-.25);
+  b.fillStyle = '#8f98a0'; b.strokeStyle = ink; b.lineWidth = 2; b.beginPath(); b.moveTo(-50, -3); b.lineTo(-8, -3); b.lineTo(-8, 3); b.lineTo(-50, 3); b.lineTo(-58, 0); b.closePath(); b.fill(); b.stroke();
+  b.fillStyle = '#b5713a'; b.beginPath(); b.roundRect(-8, -6, 36, 12, 5); b.fill(); b.stroke();
+  b.rotate(.6); b.translate(14, 30); b.fillStyle = '#8a5a30'; b.beginPath(); b.roundRect(-4, -34, 8, 50, 3); b.fill(); b.stroke(); b.fillStyle = '#6b4426'; b.beginPath(); b.roundRect(-16, -44, 32, 16, 4); b.fill(); b.stroke();
+  b.restore(); }
+  // a few shells and sand flecks knocked off earlier finds
+  b.fillStyle = '#c9b07a88'; for (let i = 0; i < 26; i++) { const sx = (i * 97) % W, sy = (i * 53) % H; if (sx > mx - 10 && sx < mx + mw + 10) continue; b.beginPath(); b.arc(sx, sy, 1 + (i % 3) * .7, 0, 7); b.fill(); }
+  b.restore();
+}
 const cv = $('rc'), cx = cv.getContext('2d'), fig = $('fig');
 let W = 0, H = 0, dpr = 1, sc = 1, ox = 0, oy = 0, bg = null;
 function resize() {
@@ -1805,6 +2250,8 @@ function resize() {
   b.fillStyle = grad(b, 0, 0, 0, H, ['#6b4426', '#7d5130', '#5e3a20']); b.fillRect(0, 0, W, H);
   b.strokeStyle = '#00000040'; b.lineWidth = 2; for (let y = 34; y < H; y += 68) { b.beginPath(); b.moveTo(0, y); b.lineTo(W, y); b.stroke(); }
   b.strokeStyle = '#ffffff12'; b.lineWidth = 1; for (let i = 0; i < 70; i++) { const y = rnd(0, H), x = rnd(0, W); b.beginPath(); b.moveTo(x, y); b.bezierCurveTo(x + 60, y + rnd(-4, 4), x + 120, y + rnd(-4, 4), x + 200, y); b.stroke(); }
+  b.strokeStyle = '#00000030'; b.lineWidth = 2; for (let y = 34, r = 0; y < H + 68; y += 68, r++) for (let x = (r % 2) * 170 - 60; x < W; x += 340) { b.beginPath(); b.moveTo(x, y - 68); b.lineTo(x, y); b.stroke(); }
+  benchProps(b, W, H, ox, WS * sc);
   const l = b.createRadialGradient(W / 2, H * .45, 20, W / 2, H / 2, Math.max(W, H) * .7); l.addColorStop(0, '#ffe9b830'); l.addColorStop(1, '#00000070'); b.fillStyle = l; b.fillRect(0, 0, W, H);
 }
 const figObs = new ResizeObserver(resize); figObs.observe(fig);
@@ -1832,7 +2279,7 @@ function frame() {
   if (SS.screen !== 'bench' || !bg) return;
   if (now - lastScrub > 80) setG(scrubG, 0); if (now - lastPol > 80) setG(polG, 0);
   if (cur && cur.phase === 'reveal') { cur.t += dt; if (cur.t > 1.9) { cur.phase = cur.bs.some(b => !b.dead) ? 'chip' : 'polish'; $('banner').classList.remove('on'); ui(); } }
-  if (grimeFade < 1) { grimeFade -= dt * 2.5; if (grimeFade <= 0) { grimeFade = 1; gx.clearRect(0, 0, WS, WS); makeShadow(itemC); } }
+  if (grimeFade < 1) { grimeFade -= dt * 2.5; if (grimeFade <= 0) { grimeFade = 1; gx.clearRect(0, 0, WS, WS); kx.clearRect(0, 0, WS, WS); plates = []; coralD = null; makeShadow(itemC); } }
   if (tarnDirty) {
     const tx = tarnSmall.getContext('2d'), im = tx.createImageData(GRID, GRID);
     for (let i = 0; i < tarn.length; i++) im.data[i * 4 + 3] = Math.min(255, tarn[i] * 250);
@@ -1873,7 +2320,16 @@ function frame() {
       else if (cur.phase === 'chip' && b.last && now - b.last < win + PW) { const p = Math.sin((now - b.last - win) / PW * Math.PI); cx.fillStyle = '#5fd39a30'; cx.beginPath(); cx.arc(b.x, b.y, b.r + 6, 0, 7); cx.fill(); cx.strokeStyle = '#5fd39a'; cx.lineWidth = 5 + 3 * p; cx.beginPath(); cx.arc(b.x, b.y, b.r + 6 + 3 * p, 0, 7); cx.stroke(); }
       else if (cur.phase === 'chip') { cx.strokeStyle = '#ffffff55'; cx.lineWidth = 2; cx.beginPath(); cx.arc(b.x, b.y, b.r + 5 + Math.sin(now / 200 + b.seed) * 2, 0, 7); cx.stroke(); }
     }
-    if (grimeFade > 0) { cx.globalAlpha = grimeFade; cx.drawImage(grimeC, 0, 0); cx.globalAlpha = 1; }
+    if (grimeFade > 0) {
+      cx.globalAlpha = grimeFade; cx.drawImage(grimeC, 0, 0);
+      if (plates.length) {
+        cx.drawImage(coralC, 0, 0); cx.strokeStyle = '#2a1414'; cx.lineCap = 'round';
+        for (const p of plates) { if (p.dead || p.hp > p.max * .8) continue; const k = 1 - p.hp / p.max, n = Math.ceil(k * 7);
+          cx.lineWidth = 1.2 + k * 1.6;
+          for (let i = 0; i < n; i++) { const a = p.seed * 2 + i * 2.39, m = p.r * (.45 + .4 * k); cx.beginPath(); cx.moveTo(p.x + Math.cos(a) * 4, p.y + Math.sin(a) * 4); cx.lineTo(p.x + Math.cos(a + .25) * m * .55, p.y + Math.sin(a + .25) * m * .55); cx.lineTo(p.x + Math.cos(a - .1) * m, p.y + Math.sin(a - .1) * m); cx.stroke(); } }
+      }
+      cx.globalAlpha = 1;
+    }
     if (hover && (cur.phase === 'scrub' || cur.phase === 'polish')) { cx.strokeStyle = cur.phase === 'scrub' ? '#bff3f8aa' : '#fff3c4aa'; cx.lineWidth = 2; cx.setLineDash([6, 6]); cx.beginPath(); cx.arc(hover.x, hover.y, cur.phase === 'scrub' ? R() : T().polishR, 0, 7); cx.stroke(); cx.setLineDash([]); }
     if (cur.phase === 'scrub' && Math.random() < dt * 2.2 && lastGrime && samples.length) {
       const p = samples[Math.floor(Math.random() * samples.length)];
@@ -1908,7 +2364,8 @@ SS.hooks.bench = () => {
   if (n) say(300, cur ? 80 : 300, `Auto-clean restored ${n} repeat find${n > 1 ? 's' : ''}`, '#5fd39a');
 };
 SS.hooks.wiped = () => { cur = null; tool = 1; };
-if (location.search.includes('test')) { window.__cur = () => cur; window.__fin = () => finish(false); }
+SS.benchGunk = () => cur && cur.phase === 'scrub' ? cur.gunk : '';
+if (location.search.includes('test')) { window.__cur = () => cur; window.__fin = () => finish(false); window.__rev = () => startReveal(); window.__ui = () => ui(); window.__plates = () => plates; window.__lump = i => newLump(S.queue[i]); }
 makePatina(); requestAnimationFrame(frame);
 })();
 </script>
@@ -1936,13 +2393,16 @@ SS.blip = blip;
 let sel = null, cust = null, timer = 0, lastT = 0, visitCoins = 0;
 const MAXSHELF = SS.U('shelf').vals.at(-1), MAXCASE = SS.U('case').vals.at(-1);
 const find = uid => { for (const k of ['shelf', 'display', 'stock']) { const i = S[k].findIndex(x => x.uid === uid); if (i >= 0) return { k, i, it: S[k][i] }; } return null; };
+const firstSeen = new Map(); let firstSeenReady = false;
 function spotHTML(it, where) {
   if (!it) return '';
+  const now = performance.now(), born = firstSeen.has(it.uid) ? firstSeen.get(it.uid) : (firstSeen.set(it.uid, firstSeenReady ? now : -1e9), firstSeen.get(it.uid)), age = now - born, fresh = age < 500;
   const busy = cust && cust.uid === it.uid, p = where === 'display' ? `${stars(it.stars)}` : `${priceFor(it)}`;
-  return `<button class="spot${sel === it.uid ? ' sel' : ''}${busy ? ' busy' : ''}" data-uid="${it.uid}" style="--g:${SS.COL[it.rar]}" aria-pressed="${sel === it.uid}" aria-label="${nameOf(it.id)}, ${it.rar}, ${it.stars} stars, worth about ${priceFor(it)} coins"><i class="rk"></i><img src="${SS.thumb(it.id)}" alt=""><span class="pt">${where === 'display' ? p : p + ' c'}</span></button>`;
+  return `<button class="spot${sel === it.uid ? ' sel' : ''}${busy ? ' busy' : ''}${fresh ? ' pop' : ''}" data-uid="${it.uid}" style="--g:${SS.COL[it.rar]}${fresh ? `;--pd:-${Math.round(age)}ms` : ''}" aria-pressed="${sel === it.uid}" aria-label="${nameOf(it.id)}, ${it.rar}, ${it.stars} stars, worth about ${priceFor(it)} coins"><i class="rk"></i><img src="${SS.thumb(it.id)}" alt=""><span class="pt">${where === 'display' ? p : p + ' c'}</span></button>`;
 }
 const priceFor = it => Math.round(it.val * (1 + SS.displayBoost()));
 function render() {
+  if (render.done) firstSeenReady = true; render.done = true;
   SS.fillShelves();
   const n = SS.val('shelf'), cn = SS.val('case');
   let h = '';
@@ -2004,7 +2464,7 @@ function autoSell(list) {
   let total = 0;
   for (const it of list) { const f = find(it.uid); if (!f || (cust && cust.uid === it.uid)) continue; const v = autoPrice(it); S[f.k].splice(f.i, 1); SS.earn(v); S.sold++; visitCoins += v; total += v; }
   if (!total) return;
-  sel = null; SS.fillShelves(); SS.save(); ching(); floaty(`+${total} coins`); render();
+  sel = null; SS.fillShelves(); SS.save(); ching(); floaty(`+${total} coins`); coinFly(document.querySelector('.counter'), total); render();
   if (!S.shopName && S.sold >= 1) setTimeout(openNamer, 700);
 }
 function move(to) {
@@ -2037,10 +2497,10 @@ function drawCust(m) {
   const coat = r(L.coats), skin = r(SKIN), hair = r(HAIR), pants = r(['#2a3540', '#3b2f2a', '#3d4a5c', '#4a4038']), ink = '#0b1f26';
   const style = Math.floor(Math.random() * 3);
   let s = `<ellipse cx="37" cy="117" rx="25" ry="4" fill="#0005"/>
-    <rect x="24" y="84" width="10" height="29" rx="4" fill="${pants}" stroke="${ink}" stroke-width="1.5"/><rect x="40" y="84" width="10" height="29" rx="4" fill="${pants}" stroke="${ink}" stroke-width="1.5"/>
-    <path d="M20 117 q0 -6 8 -6 h6 v6z M40 117 v-6 h6 q8 0 8 6z" fill="#1c1410" stroke="${ink}" stroke-width="1.2"/>
-    <rect x="9" y="46" width="11" height="34" rx="5.5" fill="${coat}" stroke="${ink}" stroke-width="2"/><rect x="54" y="46" width="11" height="34" rx="5.5" fill="${coat}" stroke="${ink}" stroke-width="2"/>
-    <circle cx="14.5" cy="82" r="5" fill="${skin}" stroke="${ink}" stroke-width="1.5"/><circle cx="59.5" cy="82" r="5" fill="${skin}" stroke="${ink}" stroke-width="1.5"/>
+    <g class="lg a"><rect x="24" y="84" width="10" height="29" rx="4" fill="${pants}" stroke="${ink}" stroke-width="1.5"/><path d="M20 117 q0 -6 8 -6 h6 v6z" fill="#1c1410" stroke="${ink}" stroke-width="1.2"/></g>
+    <g class="lg b"><rect x="40" y="84" width="10" height="29" rx="4" fill="${pants}" stroke="${ink}" stroke-width="1.5"/><path d="M40 117 v-6 h6 q8 0 8 6z" fill="#1c1410" stroke="${ink}" stroke-width="1.2"/></g>
+    <g class="ar a"><rect x="9" y="46" width="11" height="34" rx="5.5" fill="${coat}" stroke="${ink}" stroke-width="2"/><circle cx="14.5" cy="82" r="5" fill="${skin}" stroke="${ink}" stroke-width="1.5"/></g>
+    <g class="ar b"><rect x="54" y="46" width="11" height="34" rx="5.5" fill="${coat}" stroke="${ink}" stroke-width="2"/><circle cx="59.5" cy="82" r="5" fill="${skin}" stroke="${ink}" stroke-width="1.5"/></g>
     <path d="M17 56 q0 -16 20 -16 q20 0 20 16 v28 q0 6 -6 6 h-28 q-6 0 -6 -6z" fill="${coat}" stroke="${ink}" stroke-width="2"/>
     <path d="M37 42 v46" stroke="#0003" stroke-width="2"/><path d="M28 41 l9 10 l9 -10" fill="#f4efe4" stroke="${ink}" stroke-width="1.5"/>
     <circle cx="37" cy="60" r="1.6" fill="#0006"/><circle cx="37" cy="70" r="1.6" fill="#0006"/>
@@ -2077,8 +2537,22 @@ function spawn() {
   void el.offsetWidth; el.style.transition = ''; el.style.left = 'calc(100% - min(46%, 340px) - 40px)';
   blip(880, .1, .04); blip(1175, .14, .04, .1);
   render();
-  setTimeout(() => { if (!cust || cust.phase !== 'walk') return; el.classList.remove('walk'); cust.phase = 'offer'; $('bub').textContent = 'Hmm…'; openDeal(); }, 1300);
+  setTimeout(() => { if (!cust || cust.phase !== 'walk') return; el.classList.remove('walk'); waitFor(); }, 1300);
 }
+/* the customer waits at the counter with a "!" until the player taps them */
+function waitFor() {
+  const el = $('cust'); cust.phase = 'wait'; cust.waited = 0; cust.patience = S.sold ? C.custPatience : 60;
+  el.classList.add('ready'); el.classList.remove('impatient'); $('excl').hidden = false; $('bub').textContent = '';
+  el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', 'Customer ready to buy. Tap to hear their offer.');
+  blip(1320, .08, .04); blip(1760, .1, .035, .08);
+}
+function unready() { const el = $('cust'); el.classList.remove('ready', 'impatient'); $('excl').hidden = true; el.removeAttribute('role'); el.removeAttribute('tabindex'); el.setAttribute('aria-label', 'Customer'); }
+function talk() {
+  if (!cust || cust.phase !== 'wait') return;
+  SS.ac && SS.ac(); unready(); cust.phase = 'offer'; $('bub').textContent = 'Hmm…'; openDeal();
+}
+$('cust').addEventListener('click', talk);
+$('cust').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); talk(); } });
 function openDeal() {
   const it = find(cust.uid); if (!it) { leave(''); return; }
   const mood = C.moods[cust.m];
@@ -2117,18 +2591,32 @@ $('dcnt').onclick = () => {
 function sold(price, word) {
   const f = find(cust.uid); if (!f) { leave(''); return; }
   S[f.k].splice(f.i, 1); SS.earn(price); S.sold++; visitCoins += price; SS.fillShelves(); SS.save();
-  ching(); floaty(`+${price} coins`);
+  ching(); floaty(`+${price} coins`); coinFly($('cust'), price);
   const first = S.sold === 1 && !S.shopName;
   leave(word || 'Thank you!');
   if (first) setTimeout(openNamer, 900);
 }
 function leave(say, angry) {
-  $('deal').classList.remove('on');
+  $('deal').classList.remove('on'); unready();
   if (!cust) return; cust.phase = 'leave';
   $('bub').textContent = say || ''; const el = $('cust');
   setTimeout(() => { el.classList.add('walk'); el.style.left = '-90px'; }, angry ? 350 : 500);
   setTimeout(() => { el.hidden = true; el.classList.remove('walk'); cust = null; timer = rnd(...C.customerGap); render(); }, 1700);
   render();
+}
+/* coins arc from a spot in the shop to the coin counter */
+function coinFly(from, total) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const to = document.querySelector('#shop .pill[title="Coins"]') || document.querySelector('.pill[title="Coins"]'); if (!from || !to) return;
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), n = Math.max(3, Math.min(12, Math.round(Math.sqrt(total) / 1.5)));
+  const x0 = a.left + a.width / 2, y0 = a.top + a.height * .35, x1 = b.left + 16, y1 = b.top + b.height / 2;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div'); c.className = 'coinfly'; document.body.appendChild(c);
+    const dx = (Math.random() - .5) * 60, up = 60 + Math.random() * 60, mx = (x0 + x1) / 2 + dx, my = Math.min(y0, y1) - up;
+    const anim = c.animate([{ transform: `translate(${x0 + dx * .3}px,${y0}px) scale(.6)`, opacity: 0 }, { transform: `translate(${x0 + dx}px,${y0 - 30}px) scale(1.1)`, opacity: 1, offset: .15 },
+      { transform: `translate(${mx}px,${my}px) scale(1)`, offset: .55 }, { transform: `translate(${x1}px,${y1}px) scale(.55)`, opacity: .9 }], { duration: 750 + i * 25, delay: i * 55, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'both' });
+    anim.onfinish = () => { c.remove(); if (i === n - 1) { to.classList.remove('bump'); void to.offsetWidth; to.classList.add('bump'); } if (i % 2 === 0) blip(1200 + i * 60, .05, .025, 0, 'triangle'); };
+  }
 }
 function floaty(t) {
   const d = document.createElement('div'); d.className = 'floaty'; d.textContent = t;
@@ -2165,12 +2653,17 @@ function openBook() {
   $('bgrid').innerHTML = Object.entries(C.sites).map(([k, st]) => {
     const its = SS.siteItems(k), m = its.filter(it => S.found[it.id]).length, own = S.owned[k], won = S[st.flag], pct = Math.round(st.boost * 100);
     const head = `<h3 class="bsite">${st.name}<small>${!own ? `Not yours yet. Buy it in Upgrades for ${st.cost.toLocaleString()} coins. Trophy: ${st.reward} (+${pct}% on every sale).` : won ? `Master of this wreck: ${st.reward} stands in your shop (+${pct}% on every sale).` : `${m} of ${its.length} found. Restore them all to win ${st.reward} (+${pct}% on every sale).`}</small></h3>`;
-    return head + its.map(it => {
+    const sets = C.sets.filter(t => t.site === k), entry = it => {
       const f = S.found[it.id];
       return f ? `<div class="bent"><img src="${SS.thumb(it.id)}" alt=""><div><b>${it.name}</b><span style="color:${SS.COL[it.rar]}">${it.rar}</span><span class="bst" aria-label="Best ${f} of 5 stars">${stars(f)}</span>${S.details[it.id] ? '<span>Hidden detail found</span>' : ''}</div></div>`
                : `<div class="bent miss"><img src="${SS.thumb(it.id)}" alt=""><div><b>Not found yet</b><span style="color:${SS.COL[it.rar]}">${it.rar}</span><span>${clue(it.rar, k)}</span></div></div>`;
-    }).join('');
+    };
+    return head + sets.map(t => { const have = t.items.filter(id => S.found[id]).length, done = S.sets[t.id];
+      return `<p class="bset"><b>${t.name} · ${have}/${t.items.length}</b><span class="${done ? 'done' : ''}">${done ? `Complete: ${C.looks[t.look].name} look unlocked` : `Reward: ${C.looks[t.look].name} diver look + ${t.coins} coins`}</span></p>` + t.items.map(id => entry(its.find(i => i.id === id))).join(''); }).join('')
+      + its.filter(it => !sets.some(t => t.items.includes(it.id))).map(entry).join('');
   }).join('');
+  const g = SS.ITEMS.filter(it => S.found[it.id] >= 5).length;
+  $('bgrid').insertAdjacentHTML('afterbegin', `<p class="bgold">${S.gold ? 'Master restorer: every find restored at five stars. The Golden diver look is yours.' : `Gold standard: ${g} of ${SS.ITEMS.length} finds restored at five stars. Restore every one flawlessly to unlock the Golden diver look.`}</p>`);
   $('book').classList.add('on'); $('bookx').focus();
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-book]')) { SS.ac(); openBook(); } });
@@ -2185,31 +2678,71 @@ function deskUi() {
   w.hidden = !S.owned.sloop; w.classList.toggle('won', S.wheel);
   w.innerHTML = S.wheel ? '<span class="wheelart"></span>' : `Ship's wheel<br>${m}/${si.length}`;
   w.setAttribute('aria-label', S.wheel ? "The sloop's wheel: +8% on every sale. Open the collection book." : `Empty spot for the sloop's wheel: ${m} of ${si.length} Pirate Sloop finds restored. Open the collection book.`);
-  $('signsub').textContent = S.desk && S.wheel ? 'Master of two wrecks' : S.wheel ? 'Master of the Pirate Sloop' : S.desk ? 'Master of the Merchant Brig' : 'Seafront curios, freshly salvaged';
+  $('signsub').textContent = S.gold ? 'Master restorer' : S.desk && S.wheel ? 'Master of two wrecks' : S.wheel ? 'Master of the Pirate Sloop' : S.desk ? 'Master of the Merchant Brig' : 'Seafront curios, freshly salvaged';
 }
 const MASTER = {
   brig: ['Master of the Merchant Brig', 'deskart', "You restored every find from the Merchant Brig. The captain's carved desk now stands in your shop and adds +10% to every sale."],
   sloop: ['Master of the Pirate Sloop', 'wheelart', "You restored every find from the Pirate Sloop. The sloop's wheel now hangs in your shop and adds +8% to every sale."]
 };
+const awards = [];
+function showAward() {
+  if (!awards.length || $('master').classList.contains('on')) return;
+  const a = awards.shift();
+  $('mtag').textContent = a.tag; $('masterh').textContent = a.h; $('masterp').textContent = a.p;
+  $('masterart').hidden = !a.art; if (a.art) $('masterart').className = a.art + ' big-desk';
+  const dc = $('masterdiver'); dc.hidden = !a.look;
+  if (a.look) { const x = dc.getContext('2d'); x.clearRect(0, 0, 360, 160); x.save(); x.translate(205, 84); x.scale(2.5, 2.5); SS.drawDiver(x, a.look, .6); x.restore(); }
+  $('masterx').textContent = a.btn; $('masterx').dataset.next = a.go || '';
+  $('master').classList.add('on'); ching(); setTimeout(ching, 350); SS.happy && SS.happy();
+}
 SS.checkMaster = () => {
+  const queued = [];
+  for (const t of C.sets) if (!S.sets[t.id] && t.items.every(id => S.found[id])) {
+    S.sets[t.id] = true; SS.earn(t.coins);
+    queued.push({ tag: 'Set complete', h: t.name, p: `You restored the whole ${t.name} set. The ${C.looks[t.look].name} diver look is unlocked, and a collector paid ${t.coins} coins for the full story.`, look: t.look, btn: 'Try it on', go: 'diver' });
+  }
   const k = Object.keys(C.sites).find(k => S.owned[k] && !S[C.sites[k].flag] && SS.siteItems(k).every(it => S.found[it.id]));
-  if (!k) return;
-  S[C.sites[k].flag] = true; SS.save();
-  const [h, art, p] = MASTER[k] || MASTER.brig;
-  $('masterh').textContent = h; $('masterart').className = art + ' big-desk'; $('masterp').textContent = p + (k === 'brig' && !S.owned.sloop ? ' Next: the Pirate Sloop, in Upgrades.' : '');
-  setTimeout(() => { $('master').classList.add('on'); ching(); setTimeout(ching, 350); SS.happy && SS.happy(); }, 1600);
+  if (k) { S[C.sites[k].flag] = true; const [h, art, p] = MASTER[k] || MASTER.brig;
+    queued.push({ tag: 'Wreck complete', h, art, p: p + (k === 'brig' && !S.owned.sloop ? ' Next: the Pirate Sloop, in Upgrades.' : ''), btn: 'See it in the shop', go: 'shop' }); }
+  if (!S.gold && SS.ITEMS.every(it => S.found[it.id] >= 5)) { S.gold = true;
+    queued.push({ tag: 'Master restorer', h: 'Every find, flawless', p: 'You restored every find from every wreck at five stars. The Golden diver look is yours, and your shop sign says so.', look: C.goldLook, btn: 'Try it on', go: 'diver' }); }
+  if (!queued.length) return;
+  SS.save(); awards.push(...queued); setTimeout(showAward, 1600);
 };
-$('masterx').addEventListener('click', () => $('master').classList.remove('on'));
+$('masterx').addEventListener('click', e => { const go = e.currentTarget.dataset.next; $('master').classList.remove('on'); if (go === 'diver') openDiver(); else if (go === 'shop') SS.show('shop'); setTimeout(showAward, 400); });
+/* ---------- diver looks ---------- */
+const lookOwned = id => id === 'classic' || C.sets.some(t => t.look === id && S.sets[t.id]) || (id === C.goldLook && S.gold);
+const lookHow = id => { const t = C.sets.find(t => t.look === id); return id === 'classic' ? 'Your first wetsuit.' : t ? `Complete the ${t.name} set (${C.sites[t.site].name}).` : 'Restore every find at five stars.'; };
+function openDiver() {
+  const ids = Object.keys(C.looks), n = ids.filter(lookOwned).length;
+  $('diversub').textContent = `${n} of ${ids.length} looks unlocked. Complete sets in the collection book to unlock more.`;
+  $('lgrid').innerHTML = ids.map(id => { const own = lookOwned(id);
+    return `<button class="look${own ? '' : ' locked'}" data-look="${id}" aria-pressed="${S.look === id}" ${own ? '' : 'aria-disabled="true"'}><canvas width="240" height="110"></canvas><b>${C.looks[id].name}</b><span>${own ? (S.look === id ? 'Wearing it' : 'Tap to wear') : lookHow(id)}</span></button>`; }).join('');
+  $('lgrid').querySelectorAll('.look').forEach(b => { const x = b.querySelector('canvas').getContext('2d'); x.save(); x.translate(140, 58); x.scale(1.75, 1.75); SS.drawDiver(x, b.dataset.look, .6); x.restore(); });
+  S.lookSeen = n; SS.save(); diverBadge();
+  $('diver').classList.add('on'); $('diverx').focus();
+}
+function diverBadge() { const n = Object.keys(C.looks).filter(lookOwned).length; document.querySelectorAll('[data-diver] em').forEach(e => { e.hidden = n <= S.lookSeen; e.textContent = 'new'; }); }
+$('lgrid').addEventListener('click', e => { const b = e.target.closest('.look'); if (!b || !lookOwned(b.dataset.look)) return; S.look = b.dataset.look; SS.save(); ching(); openDiver(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-diver]')) { SS.ac(); openDiver(); } });
+$('diverx').onclick = () => $('diver').classList.remove('on');
+$('diver').addEventListener('click', e => { if (e.target.id === 'diver') $('diver').classList.remove('on'); });
+SS.diverBadge = diverBadge; setInterval(diverBadge, 2000); diverBadge();
 
 /* ---------- loop: customers only come while the shop is open on screen ---------- */
 function tick(now) {
   const dt = Math.min(.1, (now - (lastT || now)) / 1000); lastT = now;
   if (SS.screen === 'shop' && !cust && !$('namer').classList.contains('on') && S.shelf.length) { timer -= dt; if (timer <= 0) spawn(); }
+  if (SS.screen === 'shop' && cust && cust.phase === 'wait' && !document.querySelector('.modal.on')) {
+    cust.waited += dt;
+    if (cust.waited > cust.patience * .6 && !$('cust').classList.contains('impatient')) { $('cust').classList.add('impatient'); blip(520, .12, .04); }
+    if (cust.waited >= cust.patience || !find(cust.uid)) leave(['Never mind.', 'Too slow!', 'I’ll come back.'][Math.floor(Math.random() * 3)], true);
+  }
   requestAnimationFrame(tick);
 }
 document.querySelectorAll('[data-dive]').forEach(b => { b.onclick = () => SS.show('dive'); });
 SS.hooks.shop = () => { visitCoins = 0; if (!cust) timer = Math.min(timer, 1.2); render(); if (S.sold && !S.shopName) setTimeout(openNamer, 400); };
-SS.hooks.wipedShop = () => { sel = null; cust = null; $('cust').hidden = true; $('deal').classList.remove('on'); };
+SS.hooks.wipedShop = () => { sel = null; cust = null; $('cust').hidden = true; unready(); $('deal').classList.remove('on'); };
 requestAnimationFrame(tick);
 })();
 </script>
@@ -2236,11 +2769,23 @@ function eff(u, l) {
   }
   return v + u.unit;
 }
+const UICON = {
+  tank: '<rect x="14" y="8" width="20" height="34" rx="10" fill="#f0b84a" stroke="#6a420c" stroke-width="2"/><rect x="20" y="3" width="8" height="7" rx="2" fill="#8a98a0" stroke="#2a3540" stroke-width="1.5"/><rect x="14" y="18" width="20" height="4" fill="#3c4a52"/><path d="M18 14v20" stroke="#fff8" stroke-width="3" stroke-linecap="round"/>',
+  bag: '<path d="M10 18h28l-3 24H13z" fill="#4f8a5b" stroke="#1f3a24" stroke-width="2" stroke-linejoin="round"/><path d="M10 18 l4 -8 h20 l4 8" fill="none" stroke="#1f3a24" stroke-width="2"/><path d="M13 24h22M14 31h20" stroke="#2f5a38" stroke-width="2"/><circle cx="24" cy="10" r="3" fill="#f0b84a"/>',
+  fins: '<path d="M8 40 q2 -20 12 -30 l6 4 q-4 14 -8 28z" fill="#ff7a59" stroke="#7a2a1a" stroke-width="2" stroke-linejoin="round"/><path d="M22 42 q4 -20 16 -28 l5 5 q-6 12 -12 25z" fill="#e0603f" stroke="#7a2a1a" stroke-width="2" stroke-linejoin="round"/>',
+  lamp: '<path d="M24 24 L44 12 v24z" fill="#fff3c455"/><rect x="6" y="16" width="18" height="16" rx="5" fill="#3c4a52" stroke="#0b1f26" stroke-width="2"/><circle cx="22" cy="24" r="6" fill="#fff3c4" stroke="#b78a3c" stroke-width="2"/>',
+  line: '<rect x="8" y="12" width="32" height="26" rx="6" fill="#c9b98f" stroke="#5a4a2a" stroke-width="2"/><path d="M12 20h24M12 26h24M12 32h24" stroke="#a89668" stroke-width="2" stroke-dasharray="3 3"/><circle cx="24" cy="25" r="5" fill="#d9cfb4" stroke="#5a4a2a" stroke-width="1.5"/>',
+  radar: '<circle cx="24" cy="24" r="18" fill="#0f3a44" stroke="#9ff0f8" stroke-width="2"/><circle cx="24" cy="24" r="11" fill="none" stroke="#9ff0f855" stroke-width="1.5"/><path d="M24 24 L38 14 A18 18 0 0 1 42 24z" fill="#9ff0f877"/><circle cx="31" cy="30" r="2.5" fill="#ffc93c"/>',
+  tools: '<path d="M10 38 l16 -16" stroke="#8a5a30" stroke-width="6" stroke-linecap="round"/><rect x="24" y="8" width="16" height="16" rx="3" transform="rotate(45 32 16)" fill="#8f98a0" stroke="#2a3540" stroke-width="2"/><path d="M27 14 l10 10 M30 11 l10 10" stroke="#e9d9a8" stroke-width="2"/>',
+  auto: '<circle cx="24" cy="24" r="16" fill="#3c4a52" stroke="#0b1f26" stroke-width="2"/><circle cx="24" cy="24" r="10" fill="#9fe3ee" stroke="#0b1f26" stroke-width="2"/><path d="M24 16 a8 8 0 1 1 -7 4" fill="none" stroke="#2f7d90" stroke-width="3" stroke-linecap="round"/><path d="M14 18 l3 3 3 -4" fill="none" stroke="#2f7d90" stroke-width="3" stroke-linecap="round"/>',
+  shelf: '<rect x="6" y="20" width="36" height="5" rx="2" fill="#b07a43" stroke="#4a2c14" stroke-width="1.5"/><rect x="6" y="38" width="36" height="5" rx="2" fill="#b07a43" stroke="#4a2c14" stroke-width="1.5"/><circle cx="14" cy="14" r="5" fill="#f0b84a"/><rect x="22" y="9" width="7" height="11" rx="2" fill="#4fb3ff"/><path d="M33 20 l3 -10 l3 10z" fill="#c08bff"/><rect x="12" y="29" width="10" height="9" rx="2" fill="#c3ccd3"/><circle cx="32" cy="33" r="5" fill="#ffc93c"/>',
+  case: '<rect x="8" y="8" width="32" height="32" rx="5" fill="#bfe9ff33" stroke="#cfeffd" stroke-width="2"/><path d="M8 30h32" stroke="#cfeffd88" stroke-width="2"/><circle cx="24" cy="20" r="7" fill="#f6d36b" stroke="#7a4e0f" stroke-width="1.5"/><path d="M13 12 l6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+};
 function render() {
   $('ugrid').innerHTML = C.upgrades.map(u => {
     const l = SS.lvl(u.key), cost = SS.nextCost(u.key), max = cost === null, pips = u.vals.length - 1;
     return `<div class="uc${max ? ' max' : ''}" id="u-${u.key}">
-      <h3>${u.name}<span class="pips" aria-label="Level ${l} of ${pips}">${Array.from({ length: pips }, (_, i) => `<i class="${i < l ? 'f' : ''}"></i>`).join('')}</span></h3>
+      <h3><svg class="uico" viewBox="0 0 48 48" aria-hidden="true">${UICON[u.key] || ''}</svg>${u.name}<span class="pips" aria-label="Level ${l} of ${pips}">${Array.from({ length: pips }, (_, i) => `<i class="${i < l ? 'f' : ''}"></i>`).join('')}</span></h3>
       <div class="what">${u.what}</div>
       <div class="eff">${max ? `<b>${eff(u, l)}</b>` : `${eff(u, l)} → <b>${eff(u, l + 1)}</b>`}</div>
       <div class="buy">${max ? 'Fully upgraded' : `<button class="btn gold" data-buy="${u.key}" ${cost > S.coins ? 'disabled' : ''}>Buy · ${cost.toLocaleString()}</button><span class="prog" aria-hidden="true"><i style="width:${Math.min(100, S.coins / cost * 100)}%"></i></span>`}</div>
@@ -2315,6 +2860,103 @@ SS.show(SS.S.queue.length ? 'bench' : 'dive');
     call(s => s.game.loadingStop()); playing = null; sync(); setInterval(sync, 400);
   };
   if (window.CrazyGames && window.CrazyGames.SDK) window.__cgReady();
+})();
+</script>
+<style>
+/* first-time tips: one bubble at a time, pointing at the control it explains */
+.tipbox{position:fixed;z-index:40;width:min(300px,calc(100vw - 24px));background:#fff8e6;color:#2a1c08;border:2px solid #e3b54f;border-radius:14px;padding:10px 12px 10px;box-shadow:0 10px 30px #000a;font:600 14px/1.35 system-ui,sans-serif;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;pointer-events:none}
+.tipbox.on{opacity:1;transform:none;pointer-events:auto}
+.tipbox b{display:block;font-size:15px;margin-bottom:3px;color:#8a5a12}
+.tipbox p{margin:0 0 8px}.tipbox::before{content:'';display:table}.tipbox p+button{margin-top:-2px}
+.tipbox button{display:block;margin-left:auto;background:#e3b54f;color:#2a1c08;border:0;border-radius:999px;padding:5px 14px;font:700 14px system-ui,sans-serif;cursor:pointer}
+.tipbox button:focus-visible{outline:3px solid #2a1c08;outline-offset:2px}
+.tipbox::after{content:'';position:absolute;left:var(--ax,50%);width:14px;height:14px;background:#fff8e6;border:2px solid #e3b54f;transform:translateX(-50%) rotate(45deg)}
+.tipbox.up::after{bottom:-9px;border-top:0;border-left:0}
+.tipbox.down::after{top:-9px;border-bottom:0;border-right:0}
+.tipbox.over::after{display:none}
+.tipbox.side::after{left:auto;right:-9px;top:50%;transform:translateY(-50%) rotate(45deg);border-left:0;border-bottom:0}
+.tipring{box-shadow:0 0 0 3px #ffd36b,0 0 16px 4px #ffd36b99!important;animation:tipring 1.2s ease-in-out infinite;position:relative;z-index:2}
+@keyframes tipring{50%{box-shadow:0 0 0 3px #ffd36b,0 0 4px 1px #ffd36b55}}
+@media (max-height:520px){.tipbox{font-size:13px;padding:7px 10px;width:min(270px,calc(100vw - 24px))}.tipbox b{font-size:14px}.tipbox p{margin-bottom:5px}}
+</style>
+<div class="tipbox" id="tipbox" role="status" aria-live="polite"><b id="tiph"></b><p id="tipp"></p><button id="tipok">Got it</button></div>
+<script>
+/* ---------- first-time tips: each shows once, the first time its control matters ---------- */
+(() => {
+  const SS = window.SS, S = SS.S, $ = id => document.getElementById(id), q = s => document.querySelector(s);
+  if (!S.tips || typeof S.tips !== 'object') S.tips = {};
+  const on = id => { const e = $(id); return e && e.classList.contains('on'); };
+  const usable = e => e && !e.disabled && !e.hidden && e.offsetParent !== null;
+  const TIPS = [
+    { id: 'mat', scr: 'bench', el: () => $('rc'), at: 'over', ring: false, when: () => on('s-scrub'),
+      h: 'Scrub the lump', t: 'Hold and drag across the lump to brush off the weed and grime. Once you can make out what it is, the rest washes away.' },
+    ...['silt', 'rust', 'coral'].map(k => ({ id: 'gunk_' + k, scr: 'bench', el: () => $('rc'), at: 'over', ring: false, when: () => S.tips.mat && SS.benchGunk && SS.benchGunk() === k,
+      h: CFG.gunk[k].name, t: { silt: 'Silt is soft. A few quick strokes and it is gone.', rust: 'Rust is tough. Same brush, but it takes more scrubbing, so work over each patch until the metal shows.', coral: 'Coral grows in clumps. Scrub over a clump a few times and it cracks off in one piece.' }[k] })),
+    { id: 'quick', scr: 'bench', el: () => $('quick'), when: () => usable($('quick')),
+      h: 'Quick clean', t: 'You already own this find, so you can skip the work: Quick clean restores it for you at 3 stars. Restore it by hand if you want more stars and a better price.' },
+    { id: 'sell', scr: 'bench', el: () => $('sell'), when: () => S.tips.mat && usable($('sell')),
+      h: 'Sell unrestored', t: 'Not worth your time? Sell the lump as it is to the dealer for a few coins. A restored find sells for far more.' },
+    { id: 'tools', scr: 'bench', el: () => q('#bench .seg'), when: () => on('s-chip') || on('s-polish'),
+      h: 'Your tools', t: 'Switch tools here. Better tools clean faster and knock barnacles off in fewer taps. Unlock them in Upgrades.' },
+    { id: 'finish', scr: 'bench', el: () => $('finish'), when: () => usable($('finish')),
+      h: 'Finish', t: 'Keep polishing to earn more stars (shown above), then press Finish to send it to your shop. More stars, higher price.' },
+    { id: 'cust', scr: 'shop', el: () => $('cust'), anchor: () => $('excl'), ring: false, when: () => $('cust').classList.contains('ready'),
+      h: 'A customer!', t: 'Tap them to hear their offer. Don’t keep them waiting: when the ! turns orange, they’re about to leave.' },
+    { id: 'deal', scr: 'shop', el: () => q('#deal .btns'), at: 'down', when: () => on('deal'),
+      h: 'A customer offer', t: 'Accept takes their offer. Counter: slide to the price you want, then press Counter. Ask a little more and they often agree; ask too much and they walk out. Decline sends them away.' },
+    { id: 'case', scr: 'shop', el: () => q('#shop .case'), when: () => S.sold >= 1 && !on('deal') && (S.shelf.length + S.stock.length) > 1,
+      h: 'Display case', t: 'Finds in the display case are not for sale, but they raise the price of everything else you sell. Tap a find, then "Put in display case". Rarer finds give a bigger boost.' },
+    { id: 'autosell', scr: 'shop', el: () => q('[data-act="sellall"]'), when: () => S.tips.case && !on('deal') && usable(q('[data-act="sellall"]')),
+      h: 'Auto-sell', t: 'In a hurry? Auto-sell sells everything at once, but for less than haggling with customers.' }
+  ];
+  const box = $('tipbox'); let cur = null, ringEl = null, shownAt = 0;
+  const blocked = () => !!q('.modal.on') || !!q('.soldout:not([hidden])') && SS.screen === 'shop';
+  function hide(mark) {
+    if (!cur) return;
+    if (mark) { S.tips[cur.id] = 1; SS.save(); }
+    if (ringEl) ringEl.classList.remove('tipring');
+    box.classList.remove('on'); cur = null; ringEl = null;
+  }
+  function place() {
+    if (!cur) return;
+    const el = (cur.anchor || cur.el)(); if (!el) return;
+    const r = el.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = Math.max(12, Math.min(vw - bw - 12, r.left + r.width / 2 - bw / 2)), y, cls;
+    const side = cur.at === 'over' ? r.left + r.width / 2 - Math.min(r.width, r.height) * .48 - bw - 16 : -1;
+    if (side >= 8) { x = side; y = Math.max(8, r.top + r.height / 2 - bh / 2); cls = 'side'; }
+    else if (cur.at === 'over') { y = Math.max(8, r.top + Math.min(r.height * .04, 20)); cls = 'over'; }
+    else if (cur.at === 'down' && r.bottom + bh + 14 < vh - 4) { y = r.bottom + 14; cls = 'down'; }
+    else if (r.top - bh - 14 > 4) { y = r.top - bh - 14; cls = 'up'; }
+    else { y = Math.min(vh - bh - 8, r.bottom + 14); cls = 'down'; }
+    box.className = 'tipbox on ' + cls; box.style.left = x + 'px'; box.style.top = y + 'px';
+    box.style.setProperty('--ax', Math.max(18, Math.min(bw - 18, r.left + r.width / 2 - x)) + 'px');
+  }
+  function show(t) {
+    cur = t; shownAt = Date.now();
+    $('tiph').textContent = t.h; $('tipp').textContent = t.t;
+    ringEl = t.ring === false ? null : t.el(); if (ringEl) ringEl.classList.add('tipring');
+    box.classList.add('on'); place();
+  }
+  function tick() {
+    if (cur) {
+      const el = cur.el();
+      if (SS.screen !== cur.scr || blocked() || !el || el.offsetParent === null || !cur.when()) hide(false);
+      else place();
+      return;
+    }
+    if (blocked()) return;
+    for (const t of TIPS) {
+      if (S.tips[t.id] || t.scr !== SS.screen) continue;
+      const el = t.el(); if (!el || el.offsetParent === null || !t.when()) continue;
+      show(t); return;
+    }
+  }
+  $('tipok').onclick = () => hide(true);
+  /* using the control itself also counts as having read the tip */
+  addEventListener('pointerdown', e => { if (cur && Date.now() - shownAt > 400) { const el = cur.el(); if (el && el.contains(e.target)) hide(true); } }, true);
+  addEventListener('resize', place);
+  setInterval(tick, 350);
+  SS.tipsReset = () => { S.tips = {}; SS.save(); };
 })();
 </script>
 </body>
